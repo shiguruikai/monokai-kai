@@ -953,24 +953,16 @@
       }
     },
     {
-      "name": "[sql]",
+      // SQL の文法は a.b の形をすべて「データベース名.テーブル名」とするが、
+      // 実際には「別名.列名」が多い。他の言語のメンバーアクセスにそろえ、
+      // 左側は白のまま、右側をプロパティの色にする。
+      "name": "[sql] 修飾された名前の右側（別名.列名 の列名）",
       "scope": [
-        "source.sql"
+        "source.sql constant.other.table-name.sql"
       ],
       "settings": {
         "foreground": "#ace8ff",
         "fontStyle": ""
-      }
-    },
-    {
-      "name": "[sql] データーベース名、テーブル名",
-      "scope": [
-        "source.sql constant.other.database-name.sql",
-        "source.sql constant.other.table-name.sql"
-      ],
-      "settings": {
-        "foreground": "#78dce8",
-        "fontStyle": "bold"
       }
     },
     {
