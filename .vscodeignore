@@ -1,8 +1,6 @@
-.agents/**
-.editorconfig
-.gitignore
-.vscode-test/**
-.vscode/**
-AGENTS.md
-examples/**
-vsc-extension-quickstart.md
+# 既定ですべて除外し、パッケージに含めるファイルだけを ! で指定する。
+# package.json と README.md は vsce が常に含める。
+**
+!themes/**
+!CHANGELOG.md
+!LICENSE.md
