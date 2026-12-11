@@ -64,6 +64,11 @@
     "variable.parameter": {
       "foreground": "#fc9867"
     },
+    "decorator": {
+      "foreground": "#e6b422",
+      "italic": false,
+      "bold": false
+    },
     "annotation": {
       "foreground": "#e6b422",
       "italic": false,
@@ -326,7 +331,14 @@
         "punctuation.definition.attribute.rust",
         "punctuation.definition.decorator",
         "storage.type.annotation",
-        "support.other.attribute entity.other.attribute"
+        "support.other.attribute entity.other.attribute",
+        // TS のデコレーター名、PowerShell・Rust・C++ の属性
+        "meta.decorator variable.other.readwrite",
+        "meta.decorator entity.name.function",
+        "support.function.attribute.powershell",
+        "meta.attribute.powershell punctuation.section.bracket",
+        "meta.attribute.rust",
+        "punctuation.section.attribute"
       ],
       "settings": {
         "foreground": "#e6b422",
@@ -488,7 +500,9 @@
     {
       "name": "パラメータ変数",
       "scope": [
-        "variable.parameter"
+        "variable.parameter",
+        // アノテーションの名前付き引数 (Java)
+        "meta.declaration.annotation constant.other.key"
       ],
       "settings": {
         "foreground": "#fc9867",
@@ -604,7 +618,10 @@
         "keyword.operator.namespace.rust",
         "keyword.operator.navigation.groovy",
         "keyword.operator.class.php",
-        "punctuation.access.module"
+        "punctuation.access.module",
+        // Rust の属性の中の括弧と区切り（属性の色を引き継がない）
+        "meta.attribute.rust punctuation.brackets.round",
+        "meta.attribute.rust punctuation.comma"
       ],
       "settings": {
         "foreground": "#dfdfdf",
