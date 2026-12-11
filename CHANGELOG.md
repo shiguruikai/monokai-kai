@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-12
+
 ### 修正
 
 - CSSのフォント名やPHPの組み込み定数を、クラス名の色ではなく定数の紫にする。
@@ -93,7 +95,8 @@
 
 - 最初のリリース
 
-[Unreleased]: https://github.com/shiguruikai/monokai-kai/compare/v1.2.2...HEAD
+[Unreleased]: https://github.com/shiguruikai/monokai-kai/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/shiguruikai/monokai-kai/compare/v1.2.2...v1.3.0
 [1.2.2]: https://github.com/shiguruikai/monokai-kai/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/shiguruikai/monokai-kai/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/shiguruikai/monokai-kai/compare/v1.1.2...v1.2.0
