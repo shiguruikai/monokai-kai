@@ -61,6 +61,9 @@
     "builtinConstant.readonly.builtin": {
       "foreground": "#ff6188"
     },
+    // 「variable 型で parameter 修飾子を持つトークン」を指す。引数（parameter 型）は
+    // このルールではなく、TextMate の variable.parameter への読み替えで橙になる。
+    // parameter と書くと、Pylance の self, cls（superType が parameter）まで橙になる。
     "variable.parameter": {
       "foreground": "#fc9867"
     },
