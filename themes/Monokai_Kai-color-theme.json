@@ -322,6 +322,7 @@
         "storage.type.object",
         "support.class",
         "support.type.object",
+        "meta.tag.custom entity.name.tag",
         "entity.other.inherited-class"
       ],
       "settings": {
@@ -956,11 +957,8 @@
       }
     },
     {
-      "name": "[Angular Template] 赤いやつ",
+      "name": "[Angular Template] 補間とブロックの括弧 {{ }}, @if () { }",
       "scope": [
-        // 独自のタグ名
-        "text.html.derivative meta.tag.custom entity.name.tag.html",
-        // {{, }}
         "text.html.derivative punctuation.definition.block.ts"
       ],
       "settings": {
@@ -996,16 +994,6 @@
       "settings": {
         "foreground": "#ab9df2",
         "fontStyle": ""
-      }
-    },
-    {
-      "name": "[Angular Template] 変数",
-      "scope": [
-        "text.html.derivative expression.ng variable"
-      ],
-      "settings": {
-        "foreground": "#cfcfcf",
-        "fontStyle": "bold"
       }
     }
   ]
