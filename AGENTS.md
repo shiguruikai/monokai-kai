@@ -49,8 +49,8 @@ VSCode同梱の「Dark (Visual Studio)」をベースにしつつ、Monokai風�
 6. **タグ付けと push**:
    - `git tag -a vX.X.X -m "vX.X.X"` で、パッケージを作成したコミットに注釈付きタグを付ける。
    - `git push origin master` と `git push origin vX.X.X` でリモートに反映する。
-7. **マーケットプレイスへの公開**: `pnpm dlx @vscode/vsce publish --packagePath monokai-kai-X.X.X.vsix` で、手順5で確認したファイルを公開する。
-   - パーソナルアクセストークンの作成方法は[公式ドキュメント](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#get-a-personal-access-token)に従う。
+7. **マーケットプレイスへの公開**: [Marketplace の管理ページ](https://marketplace.visualstudio.com/manage)で拡張機能の「Update」を選び、手順5で確認した `monokai-kai-X.X.X.vsix` をアップロードする。
+   - 公開されたことは、`pnpm dlx @vscode/vsce show shiguruikai.monokai-kai` で確認できる。反映には数分かかることがある。
 
 ## 注意事項
 
