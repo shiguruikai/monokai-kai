@@ -1,86 +1,81 @@
 """
-*Detailed* documentation for the `example` module.
-This sample demonstrates **Monokai Kai** theme features.
+Sample module for **Monokai Kai** with *italic* and `code` text.
 
-:see: http://example.com
+See: https://example.com
 """
 
-from dataclasses import dataclass
-from typing import TypeVar, Generic, Optional, Protocol
-from enum import IntEnum
-import warnings
+import os
+import re
+from abc import ABC
+from dataclasses import dataclass, replace
+from enum import Enum
+from typing import ClassVar, Final, Protocol, TypeVar
+from warnings import deprecated
 
+MAX_COUNT: Final = 0xff
 T = TypeVar("T")
 
 
-@dataclass(frozen=True)
-class UserRecord:
-    """
-    Data structure representing a user record.
-    :since: 1.0.0
-    """
+class Status(Enum):
+    """Status of a user."""
 
-    id: int
-    username: str
-    active: bool = True
+    ACTIVE = "active"
+    LEGACY = "legacy"
+    """Deprecated: Use :attr:`ACTIVE` instead."""
 
 
 class Printable(Protocol[T]):
-    """
-    Interface for objects that can be printed.
-    :template T: The type of the content to print.
-    """
+    """A type that can format a value."""
 
-    def print_content(self, content: T) -> None:
+    def print(self, value: T) -> str:
         """
-        Prints the content.
-        :param content: The **content** to print.
+        Formats a value.
+
+        :param value: The value to format.
+        :return: The formatted text.
         """
         ...
 
 
-class Example(Generic[T]):
-    """
-    Main example class demonstrating various Python features.
-    """
+@dataclass(frozen=True)
+class User:
+    """An immutable user record."""
 
-    # Static version identifier
-    VERSION: str = "1.2.0"
+    id: int
+    name: str
+    status: Status | None = None
 
-    def __init__(self, name: str):
+
+class Base(ABC):
+    """Abstract base class."""
+
+
+class Example(Base, Printable[T]):
+    VERSION: Final = "1.2.3"
+    count: ClassVar[int] = 0
+
+    def __init__(self, name: str) -> None:
         self._name = name
-        self.status = AppStatus.ACTIVE
+        Example.count += 1
 
-    @property
-    def name(self) -> str:
-        """The name property."""
-        return self._name
+    def print(self, value: T) -> str:
+        pattern = re.compile(r"^v?(\d+)\.[0-9a-z]+$", re.IGNORECASE)
+        label = "valid" if pattern.match(Example.VERSION) else "invalid"
+        return f"{self._name}: {value} ({label}, {1.5e-3})\n"
 
-    def print_message(self, message: str, count: int = 1) -> int:
-        """
-        Prints a formatted message.
-
-        :param message: The message to *display*.
-        :param count: Optional repetition count.
-        :return: The length of the printed message.
-        :deprecated: Use `logging.info()` instead.
-        """
-        # Simple line comment
-        version: float = 1.0
-        template: str = f"{self._name}: {message} (v{version})"
-
-        print(template)
-        return len(template)
+    @deprecated("Use print() instead.")
+    def legacy_print(self, value: T) -> None:
+        print(self.print(value))
 
     @staticmethod
-    def log_static() -> None:
-        """Static helper method."""
-        print(f"Static call from {Example.VERSION}")
+    def create() -> "Example[User]":
+        return Example[User](os.path.basename("/tmp/example"))
 
 
-class AppStatus(IntEnum):
-    """Application status enumeration."""
-
-    ACTIVE = 0
-    INACTIVE = 1
-    PENDING = 2  # @deprecated
+if __name__ == "__main__":
+    # Line comment: https://example.com
+    user = User(1, "Kai", Status.ACTIVE)
+    example = Example.create()
+    for n in filter(lambda n: n % 2 != 0, [1, 2, 3]):
+        example.legacy_print(replace(user, id=n))
+    print(user.status.value.upper() if user.status else None, max(MAX_COUNT, Example.count), True)

@@ -1,51 +1,31 @@
--- Simple comment
+-- Line comment: https://example.com
 /*
-   Block comment:
-   Example SQL script for Monokai Kai.
-
-   -- http://example.com
-*/
-
--- DDL: Create Table
+ * Block comment: https://example.com/docs
+ */
 CREATE TABLE users (
-    user_id INT PRIMARY KEY AUTO_INCREMENT,
-    username VARCHAR(50) NOT NULL UNIQUE,
-    email VARCHAR(255) DEFAULT 'example@example.com',
-    status ENUM('active', 'inactive') DEFAULT 'active',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  id INTEGER PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  status VARCHAR(16) DEFAULT 'active'
 );
 
--- DDL: Create Posts Table
 CREATE TABLE posts (
-    post_id INT PRIMARY KEY AUTO_INCREMENT,
-    author_id INT,
-    title VARCHAR(100),
-    content TEXT,
-    FOREIGN KEY (author_id) REFERENCES users(user_id)
+  id INTEGER PRIMARY KEY,
+  user_id INTEGER REFERENCES users (id),
+  title TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Index
-CREATE INDEX idx_status ON users(status);
+INSERT INTO users (id, name, status)
+VALUES (1, 'Kai', 'active'), (2, 'Legacy', NULL);
 
--- DML: Insert
-INSERT INTO users (username, email)
-VALUES ('monokai_user', 'monokai@example.com'),
-       ('kai_tester', 'kai@example.com');
-
--- DML: Select with Joins and Functions
-SELECT
-    u.user_id,
-    UPPER(u.username) AS display_name,
-    COUNT(p.post_id) AS total_posts
-FROM users u
-LEFT JOIN posts p ON u.user_id = p.author_id
-WHERE u.status = 'active'
-  AND u.created_at > '2026-01-01'
-GROUP BY u.user_id
-HAVING total_posts > 5
-ORDER BY total_posts DESC
+SELECT u.name, UPPER(u.status) AS status, COUNT(p.id) AS post_count
+FROM public.users AS u
+LEFT JOIN posts AS p ON p.user_id = u.id
+WHERE u.status IS NOT NULL AND u.id <= 255
+GROUP BY u.name, u.status
+HAVING COUNT(p.id) > 0
+ORDER BY post_count DESC
 LIMIT 10;
 
--- Update and Delete
-UPDATE users SET status = 'inactive' WHERE user_id = 42;
-DELETE FROM users WHERE last_login < DATE_SUB(NOW(), INTERVAL 1 YEAR);
+UPDATE users SET status = 'inactive' WHERE name LIKE 'Leg%';
+DELETE FROM users WHERE status IS NULL;

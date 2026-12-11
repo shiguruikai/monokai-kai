@@ -1,51 +1,89 @@
-// Doc comment: Example Go file.
+/*
+ * Block comment: https://example.com/docs
+ */
+
+// Package main is a sample for **Monokai Kai** with *italic* and `code` text.
+//
+// See https://example.com.
 package main
 
 import (
 	"fmt"
-	"strings"
+	"math"
+	"path"
+	"regexp"
+	"slices"
 )
 
-const MaxCount = 100
+const MaxCount = 0xff
 
-type Printable interface {
-	Print(message string)
+// Status is the status of a [User].
+type Status int
+
+const (
+	StatusActive Status = iota
+	// Deprecated: Use StatusActive instead.
+	StatusLegacy
+)
+
+// Printable is a type that can format a value.
+type Printable[T any] interface {
+	// Print formats value and returns the formatted text.
+	Print(value T) string
 }
 
-// User struct for data storage
+// User is an immutable user record.
 type User struct {
-	ID       int    `json:"id"`
-	Username string `json:"username"`
-	Active   bool
+	ID     int     `json:"id"`
+	Name   string  `json:"name"`
+	Status *Status `json:"status,omitempty"`
 }
 
-// Example struct with Generics (Go 1.18+)
+type Base struct{}
+
+const Version = "1.2.3"
+
+var count = 0
+
 type Example[T any] struct {
-	Name string
-	Data T
+	Base
+	name string
 }
 
-var prefix = "GO"
+var _ Printable[User] = (*Example[User])(nil)
 
-func (e *Example[T]) Print(message string) {
-	// Simple comment
-	version := 1
-	fmt.Printf("%s_%s: %s (v%d)\n", prefix, e.Name, message, version)
-	
-	items := []string{"apple", "banana"}
-	for _, item := range items {
-		fmt.Println(strings.ToUpper(item))
+func NewExample[T any](name string) *Example[T] {
+	count++
+	return &Example[T]{name: name}
+}
+
+func (e *Example[T]) Print(value T) string {
+	pattern := regexp.MustCompile(`(?i)^v?(\d+)\.[0-9a-z]+$`)
+	label := "invalid"
+	if pattern.MatchString(Version) {
+		label = "valid"
 	}
+	return fmt.Sprintf("%s: %v (%s, %g)\n", e.name, value, label, 1.5e-3)
 }
 
-func GlobalFunc(param int) int {
-	return param * 2
+// LegacyPrint prints value.
+//
+// Deprecated: Use [Example.Print] instead.
+func (e *Example[T]) LegacyPrint(value T) {
+	fmt.Println(e.Print(value))
+}
+
+func Create() *Example[User] {
+	return NewExample[User](path.Base("/tmp/example"))
 }
 
 func main() {
-	ex := &Example[int]{
-		Name: "Gopher",
-		Data: 42,
+	// Line comment: https://example.com
+	active := StatusActive
+	user := User{ID: 1, Name: "Kai", Status: &active}
+	example := Create()
+	for _, id := range slices.DeleteFunc([]int{1, 2, 3}, func(n int) bool { return n%2 == 0 }) {
+		example.LegacyPrint(User{ID: id, Name: user.Name, Status: user.Status})
 	}
-	ex.Print("Hello Go!")
+	fmt.Println(user.Status == nil, true, math.Max(MaxCount, float64(count)))
 }

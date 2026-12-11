@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Monokai Kai 1.2.3</title>
+  <!-- Comment: https://example.com/docs -->
+  <link rel="stylesheet" href="example.css">
+  <style>
+    .card { max-width: 50%; }
+  </style>
+</head>
+<body>
+  <main id="app">
+    <h1>Monokai Kai <small>1.2.3</small></h1>
+    <example-card class="card" data-id="1" aria-label="User Kai">
+      <h2 class="card__title">Kai</h2>
+      <p>Status: <strong>active</strong>, tags: <em>dark</em>, <em>monokai</em></p>
+      <a href="https://example.com" target="_blank">Homepage</a>
+    </example-card>
+    <form action="/users" method="post">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" placeholder="Legacy" required>
+      <button type="submit" disabled>Save</button>
+    </form>
+  </main>
+  <p>&copy; 2026 Monokai Kai</p>
+  <script src="example.js" defer></script>
+  <script>
+    const MAX_COUNT = 0xff;
+    document.querySelector("#app")?.setAttribute("data-max", `${MAX_COUNT}`);
+  </script>
+</body>
+</html>

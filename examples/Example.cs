@@ -1,67 +1,75 @@
 /*
- * http://example.com
- */
-/**
- * Doc comment: Example C# file.
+ * Block comment: https://example.com/docs
  */
 using System;
-using System.Collections.Generic;
+using System.Text.RegularExpressions;
 
-namespace ExampleNamespace
+namespace MonokaiKai;
+
+/// <summary>Status of a <see cref="User"/>.</summary>
+public enum Status
 {
-    public class Base {}
+  Active,
+  /// <summary>Use <see cref="Active"/> instead.</summary>
+  [Obsolete("Use Active instead.")]
+  Legacy,
+}
 
-    public interface IPrintable
+/// <summary>A type that can format a value.</summary>
+/// <typeparam name="T">The type of the value.</typeparam>
+public interface IPrintable<T>
+{
+  /// <summary>Formats a value.</summary>
+  /// <param name="value">The value to format.</param>
+  /// <returns>The formatted text.</returns>
+  string Print(T value);
+}
+
+/// <summary>An immutable user record.</summary>
+public record User(int Id, string Name, Status? Status);
+
+public abstract class Base { }
+
+/// <summary>Sample class for <b>Monokai Kai</b> with <i>italic</i> and <c>code</c> text.</summary>
+/// <seealso href="https://example.com"/>
+public sealed class Example<T> : Base, IPrintable<T>
+{
+  public const int MaxCount = 0xff;
+  public const string Version = "1.2.3";
+  public static int Count { get; private set; }
+  private readonly string name;
+
+  public Example(string name)
+  {
+    this.name = name;
+    Count++;
+  }
+
+  public string Print(T value)
+  {
+    var pattern = new Regex(@"^v?(\d+)\.[0-9a-z]+$", RegexOptions.IgnoreCase);
+    var label = pattern.IsMatch(Version) ? "valid" : "invalid";
+    return $"{this.name}: {value} ({label}, {1.5e-3})\n";
+  }
+
+  /// <summary>Prints a value.</summary>
+  [Obsolete("Use Print instead.")]
+  public void LegacyPrint(T value) => Console.WriteLine(Print(value));
+
+  public static Example<User> Create() => new("Example".ToLowerInvariant());
+}
+
+public static class Program
+{
+  public static void Main()
+  {
+    // Line comment: https://example.com
+    var user = new User(1, "Kai", Status.Active);
+    var example = Example<User>.Create();
+    foreach (var id in Array.FindAll(new[] { 1, 2, 3 }, n => n % 2 != 0))
     {
-        void Print(string message);
+      example.LegacyPrint(user with { Id = id });
     }
-
-    [Obsolete("Use NewExample class instead")]
-    public class OldExample {}
-
-    /// <summary>
-    /// Record for immutable data.
-    /// </summary>
-    public record UserRecord(string Username, int Id, bool IsActive);
-
-    public class Example<T> : Base, IPrintable where T : class
-    {
-        public static readonly int MaxCount = 100;
-        private static string _prefix = "CS";
-
-        /// <summary>
-        /// Property comment.
-        /// </summary>
-        public string Name { get; set; }
-
-        public Example(string name)
-        {
-            Name = name; // Property
-        }
-
-        [Obsolete("Use Print(string message)")]
-        public void OldPrint() => Print("Old");
-
-        public void Print(string message)
-        {
-            // Simple comment
-            var version = 1;
-            Console.WriteLine($"{_prefix}_{Name}: {message} {version}");
-
-            var list = new List<string> { message };
-        }
-
-        public static void StaticMethod()
-        {
-            Console.WriteLine("Static call");
-        }
-    }
-
-    public enum AppStatus
-    {
-        Active,
-        Inactive,
-        [Obsolete]
-        Pending
-    }
+    Console.WriteLine(string.Join(" ", user.Status, null, true, Math.Max(Example<User>.MaxCount, Example<User>.Count)));
+  }
 }

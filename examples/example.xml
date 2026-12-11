@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="example.css"?>
+<!-- Comment: https://example.com/docs -->
+<!DOCTYPE project [
+  <!ENTITY homepage "https://example.com">
+]>
+<project xmlns="https://example.com/schema" xmlns:meta="https://example.com/meta" version="1.2.3">
+  <name>Monokai Kai</name>
+  <meta:homepage>&homepage;</meta:homepage>
+  <settings maxCount="255" ratio="1.5e-3" private="true"/>
+  <tags>
+    <tag>dark</tag>
+    <tag>monokai</tag>
+  </tags>
+  <users>
+    <user id="1" status="active">Kai</user>
+    <user id="2">Legacy</user>
+  </users>
+  <description><![CDATA[Characters like <, > and & are not escaped here.]]></description>
+</project>

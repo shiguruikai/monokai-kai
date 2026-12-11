@@ -1,99 +1,75 @@
-/**
- * *Detailed* documentation for the `Example` module.
- * This sample demonstrates **Monokai Kai** theme features.
- *
- * @module ExampleModule
- * @author monokai-kai
- * @see {@link http://github.com/monokai-kai}
- * @see http://example.com
+/*
+ * Block comment: https://example.com/docs
  */
 
-
 /**
- * Base class for examples.
+ * Sample module for **Monokai Kai** with *italic* and `code` text.
+ * @module example
+ * @see https://example.com
  */
-export class Base {}
+import * as path from "node:path";
 
-/**
- * Dummy Component decorator.
- */
-export function Component(config: any) {
-    return (target: any) => {};
+export const MAX_COUNT = 0xff;
+
+/** Status of a {@link User}. */
+export enum Status {
+  Active = "active",
+  /** @deprecated Use {@link Status.Active} instead. */
+  Legacy = "legacy",
 }
 
-/**
- * Data structure representing a user record.
- * @since 1.0.0
- */
-export type UserRecord = {
-    readonly id: number;
-    username: string;
-    /** @deprecated Use `status` instead */
-    active?: boolean;
-};
-
-/**
- * Interface for objects that can be printed.
- * @template T The type of the content to print.
- */
-export interface Printable<T = string> {
-    /**
-     * Prints the content.
-     * @param content The **content** to print.
-     */
-    print(content: T): void;
+/** A type that can format a value. */
+export interface Printable<T> {
+  /**
+   * Formats a value.
+   * @param value - The value to format.
+   * @returns The formatted text.
+   */
+  print(value: T): string;
 }
 
-/**
- * Main example class demonstrating various TS features.
- */
-@Component({
-    selector: 'app-example'
-})
-export class Example<T extends Base> extends Base implements Printable<string> {
-    /** Static version identifier. */
-    public static readonly VERSION: string = "1.2.0";
+/** An immutable user record. */
+export type User = Readonly<{ id: number; name: string; status?: Status }>;
 
-    private _name: string;
-    public status: AppStatus = AppStatus.Active;
-
-    constructor(name: string) {
-        super();
-        this._name = name;
-    }
-
-    /**
-     * Prints a formatted message.
-     * @param message The message to *display*.
-     * @param count Optional repetition count.
-     * @returns The length of the printed message.
-     * @deprecated Use `logger.info()` instead.
-     */
-    public print(message: string, count: number = 1): number {
-        // Simple line comment
-        /* Block comment */
-        const version: number = 1.0;
-        const regex: RegExp = /^[a-z0-9_-]+$/i;
-        const template: string = `${this._name}: ${message} (v${version}), ${regex}`;
-
-        console.log(template);
-        return template.length;
-    }
-
-    /**
-     * Static helper method.
-     */
-    public static logStatic(): void {
-        console.info("Static call from " + Example.VERSION);
-    }
+/** Class decorator. */
+function sealed(target: Function): void {
+  Object.seal(target.prototype);
 }
 
-/**
- * Application status enumeration.
- */
-export enum AppStatus {
-    Active = 0,
-    Inactive = 1,
-    /** @deprecated */
-    Pending = 2
+abstract class Base {}
+
+@sealed
+export class Example<T> extends Base implements Printable<T> {
+  static readonly VERSION = "1.2.3";
+  static count = 0;
+  private name: string;
+
+  constructor(name: string) {
+    super();
+    this.name = name;
+    Example.count++;
+  }
+
+  print(value: T): string {
+    const pattern = /^v?(\d+)\.[0-9a-z]+$/i;
+    const label = pattern.test(Example.VERSION) ? "valid" : "invalid";
+    return `${this.name}: ${value} (${label}, ${1.5e-3})\n`;
+  }
+
+  /** @deprecated Use {@link Example.print} instead. */
+  legacyPrint(value: T): void {
+    console.log(this.print(value));
+  }
+
+  static create(): Example<User> {
+    return new Example<User>(path.basename("/tmp/example"));
+  }
 }
+
+// Line comment: https://example.com
+const user: User = { id: 1, name: "Kai", status: Status.Active };
+const example = Example.create();
+for (const id of [1, 2, 3].filter((n) => n % 2 !== 0)) {
+  example.legacyPrint({ ...user, id });
+}
+console.log(user.status?.toUpperCase() ?? null, Math.max(MAX_COUNT, Example.count), true, undefined);

@@ -1,0 +1,56 @@
+/*
+ * Block comment: https://example.com/docs
+ */
+@use "sass:math";
+
+// Line comment: variables and a map
+$accent: #ff6188;
+$radius: 4px;
+$colors: (active: #a9dc76, legacy: #858585);
+
+%reset {
+  margin: 0;
+}
+
+@mixin bordered($width: 1px) {
+  border: $width solid $accent !important;
+}
+
+body {
+  @extend %reset;
+  font-family: "Fira Code", monospace;
+  color: rgb(223 223 223 / 90%);
+}
+
+#app > .card {
+  @include bordered;
+  padding: math.div($radius, 2) 1.5em;
+
+  &:hover .card__title,
+  &[data-id="1"]::before {
+    content: "\2022";
+    color: white;
+  }
+
+  @each $status, $color in $colors {
+    &--#{$status} {
+      color: $color;
+    }
+  }
+
+  @if $radius > 2px {
+    border-radius: $radius * 2;
+  } @else {
+    border-radius: 0;
+  }
+}
+
+a:not(:visited) + small ~ p {
+  text-decoration: underline wavy;
+}
+
+@media (min-width: 768px) {
+  .card {
+    max-width: 50%;
+  }
+}

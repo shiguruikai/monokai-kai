@@ -1,0 +1,29 @@
+{
+  "name": "Monokai Kai",
+  "version": "1.2.3",
+  "private": true,
+  "maxCount": 255,
+  "ratio": 1.5e-3,
+  "homepage": "https://example.com",
+  "released": "2026-05-14T10:51:09+09:00",
+  "description": "A dark theme\nwith \"Monokai\" colors.",
+  "tags": [
+    "dark",
+    "monokai"
+  ],
+  "defaults": {
+    "status": "active"
+  },
+  "users": [
+    {
+      "id": 1,
+      "name": "Kai",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "name": "Legacy",
+      "status": null
+    }
+  ]
+}

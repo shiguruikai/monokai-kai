@@ -1,61 +1,51 @@
-# Monokai Kai Theme
+# Monokai Kai
 
-This is a **comprehensive** Markdown example designed to test the **Monokai Kai** color theme.
+Text with **bold**, *italic*, **_bold italic_**, _**italic bold**_, ~~strikethrough~~ and `inline code`.
+Escaped characters: \*not italic\* and 1\. not a list.
 
-## Text Formatting
+## Links and images
 
-- **Bold text** with `inline code`
-- _Italic text_ and **_Bold & Italic_**
-- ~~Strikethrough text~~
-- [Link to GitHub](https://github.com/monokai-kai)
-- ![Placeholder](https://via.placeholder.com/50)
+- Inline link: [Homepage](https://example.com "Monokai Kai")
+- Reference link: [Docs][docs]
+- Autolink: <https://example.com/docs>
+- Image: ![Logo](https://example.com/logo.png)
 
-## Code Blocks
+[docs]: https://example.com/docs
 
-### TypeScript
+## Lists
 
-```typescript
-export class Example<T> {
-  public static readonly VERSION = "1.2.0";
-  private _name: string;
+1. Install the theme.
+2. Select **Monokai Kai**.
+   - Nested item
+   - [x] Done task
+   - [ ] Open task
 
-  constructor(name: string) {
-    this._name = name;
-  }
-}
+## Blockquote
+
+> Quote with `code`.
+>
+> > Nested quote.
+
+## Table
+
+| Name   | Status   |  Id |
+| :----- | :------: | --: |
+| Kai    | active   |   1 |
+| Legacy | `null`   |   2 |
+
+## Code
+
+```ts
+const MAX_COUNT = 0xff;
+console.log(`max: ${MAX_COUNT}`);
 ```
 
-## Lists & Task Lists
-
-1. Ordered Item
-2. Ordered Item
-   - Nested Unordered
-   - [x] Task Done
-   - [ ] Task Pending
-
-## Tables
-
-| Feature               |   Status   | Priority |
-| :-------------------- | :--------: | -------: |
-| Semantic Highlighting | **Active** |     High |
-| Syntax Coloring       | _Complete_ |   Medium |
-| Readability           | Excellent  |    `Max` |
-
-## Blockquotes
-
-> "The only way to do great work is to love what you do."
-> — _Steve Jobs_
->
-> > Nested blockquote for depth testing.
-
-## Extended Syntax
-
-- Footnote[^1]
-- <span style="color: #ff6188;">HTML Span Tag</span>
-- <kbd>Ctrl</kbd> + <kbd>C</kbd>
+```
+Plain code block without a language.
+```
 
 ---
 
-[^1]:
-    This is a footnote for testing.
-    _Created for Monokai Kai theme testing._
+Inline HTML: <kbd>Ctrl</kbd> + <kbd>K</kbd>. Footnote reference[^1].
+
+[^1]: Footnote text.

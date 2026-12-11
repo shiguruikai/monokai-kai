@@ -1,72 +1,86 @@
 /*
- * http://example.com
+ * Block comment: https://example.com/docs
  */
 
 /**
- * *Detailed* documentation for the `Example` module.
- * This sample demonstrates **Monokai Kai** theme features.
- *
- * @module ExampleJS
- * @author monokai-kai
- * @see http://example.com
+ * Sample module for **Monokai Kai** with *italic* and `code` text.
+ * @module example
+ * @see https://example.com
  */
+import * as path from "node:path";
 
-const MAX_COUNT = 100;
+export const MAX_COUNT = 0xff;
 
 /**
- * Base class for example.
+ * Status of a {@link User}.
+ * @enum {string}
  */
+export const Status = Object.freeze({
+  Active: "active",
+  /** @deprecated Use {@link Status.Active} instead. */
+  Legacy: "legacy",
+});
+
+/**
+ * A type that can format a value.
+ * @template T
+ * @typedef {object} Printable
+ * @property {(value: T) => string} print - Formats a value.
+ */
+
+/**
+ * An immutable user record.
+ * @typedef {Readonly<{ id: number, name: string, status?: string }>} User
+ */
+
 class Base {}
 
 /**
- * Main example class.
+ * @template T
+ * @implements {Printable<T>}
  */
-class Example extends Base {
-    /**
-     * @param {string} name
-     */
-    constructor(name) {
-        super();
-        this.name = name;
-    }
+export class Example extends Base {
+  static VERSION = "1.2.3";
+  static count = 0;
+  #name;
 
-    /**
-     * Prints a message asynchronously.
-     * @param {string} message
-     * @returns {Promise<number>}
-     * @deprecated Use standard logger
-     */
-    async printAsync(message) {
-        // Simple line comment
-        const version = 1.0;
-        const text = message || "Default";
+  /** @param {string} name */
+  constructor(name) {
+    super();
+    this.#name = name;
+    Example.count++;
+  }
 
-        return new Promise((resolve) => {
-            setTimeout(() => {
-                console.log(`${this.name}: ${text} (v${version})`);
-                resolve(text.length);
-            }, 100);
-        });
-    }
+  /**
+   * Formats a value.
+   * @param {T} value - The value to format.
+   * @returns {string} The formatted text.
+   */
+  print(value) {
+    const pattern = /^v?(\d+)\.[0-9a-z]+$/i;
+    const label = pattern.test(Example.VERSION) ? "valid" : "invalid";
+    return `${this.#name}: ${value} (${label}, ${1.5e-3})\n`;
+  }
 
-    /**
-     * Static helper.
-     */
-    static logStatic() {
-        console.info("Static call");
-    }
+  /**
+   * @param {T} value
+   * @deprecated Use {@link Example#print} instead.
+   */
+  legacyPrint(value) {
+    console.log(this.print(value));
+  }
+
+  /** @returns {Example<User>} */
+  static create() {
+    return new Example(path.basename("/tmp/example"));
+  }
 }
 
-/**
- * Global function with destructuring.
- * @param {Object} user
- */
-function processUser({ id, username, active = true }) {
-    const status = active ? "Active" : "Inactive";
-    const regex = /[A-Z]/g;
-
-    console.log(`User ${id}: ${username} is ${status}`);
-    return regex.test(username);
+// Line comment: https://example.com
+/** @type {User} */
+const user = { id: 1, name: "Kai", status: Status.Active };
+const example = Example.create();
+for (const id of [1, 2, 3].filter((n) => n % 2 !== 0)) {
+  example.legacyPrint({ ...user, id });
 }
-
-const arrowFunc = (x) => x * 2;
+console.log(user.status?.toUpperCase() ?? null, Math.max(MAX_COUNT, Example.count), true, undefined);

@@ -1,0 +1,25 @@
+# Project configuration: https://example.com
+---
+name: Monokai Kai
+version: !!str 1.2.3
+private: true
+maxCount: 255
+ratio: 1.5e-3
+homepage: "https://example.com"
+released: 2026-05-14T10:51:09+09:00
+description: |
+  A dark theme
+  with "Monokai" colors.
+tags: [
+  dark,
+  monokai
+]
+defaults: &defaults
+  status: active
+users:
+  - id: 1
+    name: Kai
+    <<: *defaults
+  - id: 2
+    name: 'Legacy'
+    status: ~

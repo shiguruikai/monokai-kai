@@ -1,0 +1,21 @@
+<!-- Comment: https://example.com/docs -->
+<section class="card" [class.card--legacy]="user.status === Status.Legacy">
+  <h2 class="card__title">{{ user.name | uppercase }} #{{ user.id }}</h2>
+  <input #nameInput [(ngModel)]="user.name" [disabled]="user.status === null">
+  <button type="button" (click)="save(nameInput.value)">Save</button>
+
+  @if (user.status) {
+    <p>Status: {{ user.status }}</p>
+  } @else {
+    <p>No status</p>
+  }
+
+  <ul>
+    @for (tag of tags; track tag) {
+      <li>{{ tag }}</li>
+    }
+  </ul>
+
+  <app-user-card [user]="user" [maxCount]="MAX_COUNT"></app-user-card>
+  <p>Updated: {{ updatedAt | date: "yyyy-MM-dd" }}, ratio: {{ 1.5e-3 }}, private: {{ true }}</p>
+</section>

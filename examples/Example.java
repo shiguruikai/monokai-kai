@@ -1,81 +1,77 @@
 /*
- * http://example.com
- */
-
-/**
- * *Detailed* documentation for the `Example` class.
- * This sample demonstrates **Monokai Kai** theme features.
- *
- * @author monokai-kai
- * @version 1.2.0
- * @see http://example.com
+ * Block comment: https://example.com/docs
  */
 package example;
 
-/**
- * Interface for objects that can be printed.
- * @param <T> The type of the content to print.
- */
-interface Printable<T> {
-    /**
-     * Prints the content.
-     * @param content The **content** to print.
-     */
-    void print(T content);
+import java.util.*;
+import java.util.regex.Pattern;
+
+/** Status of a {@link User}. */
+enum Status {
+    ACTIVE,
+    /** @deprecated Use {@link #ACTIVE} instead. */
+    @Deprecated
+    LEGACY
 }
 
 /**
- * Data record representing a user information.
- * @since 1.0.0
+ * A type that can format a value.
+ * @param <T> The type of the value.
  */
-record UserRecord(int id, String username, boolean active) {}
+@FunctionalInterface
+interface Printable<T> {
+    /**
+     * Formats a value.
+     * @param value The value to format.
+     * @return The formatted text.
+     */
+    String print(T value);
+}
+
+/** An immutable user record. */
+record User(int id, String name, Status status) {}
+
+abstract class Base {}
 
 /**
- * Main example class demonstrating various Java features.
- * @param <T> A generic type parameter.
+ * Sample class for <b>Monokai Kai</b> with <i>italic</i> and {@code code} text.
+ * @see <a href="https://example.com">example.com</a>
  */
-public class Example<T> implements Printable<String> {
-    /** Static version identifier. */
-    public static final String VERSION = "1.2.0";
-
-    private String name;
-    public AppStatus status = AppStatus.ACTIVE;
+public class Example<T> extends Base implements Printable<T> {
+    public static final int MAX_COUNT = 0xff;
+    public static final String VERSION = "1.2.3";
+    static int count = 0;
+    private final String name;
 
     public Example(String name) {
         this.name = name;
+        count++;
     }
 
-    /**
-     * Prints a formatted message.
-     * @param message The message to *display*.
-     * @deprecated Use standard logging instead.
-     */
     @Override
-    @Deprecated
-    public void print(String message) {
-        // Simple line comment
-        /* Block comment */
-        double version = 1.0;
-        String template = String.format("%s: %s (v%f)", this.name, message, version);
-
-        System.out.println(template);
+    public String print(T value) {
+        var pattern = Pattern.compile("^v?(\\d+)\\.[0-9a-z]+$", Pattern.CASE_INSENSITIVE);
+        String label = pattern.matcher(VERSION).matches() ? "valid" : "invalid";
+        return String.format("%s: %s (%s, %s)\n", this.name, value, label, 1.5e-3);
     }
 
-    /**
-     * Static helper method.
-     */
-    public static void logStatic() {
-        System.out.println("Static call from " + VERSION);
+    /** @deprecated Use {@link #print(Object)} instead. */
+    @Deprecated(since = "1.2.3")
+    public void legacyPrint(T value) {
+        System.out.println(print(value));
     }
-}
 
-/**
- * Application status enumeration.
- */
-enum AppStatus {
-    ACTIVE,
-    INACTIVE,
-    /** @deprecated */
-    @Deprecated
-    PENDING
+    public static Example<User> create() {
+        return new Example<>("Example".toLowerCase(Locale.ROOT));
+    }
+
+    public static void main(String[] args) {
+        // Line comment: https://example.com
+        var user = new User(1, "Kai", Status.ACTIVE);
+        Example<User> example = create();
+        for (int id : List.of(1, 2, 3).stream().filter(n -> n % 2 != 0).toList()) {
+            example.legacyPrint(new User(id, user.name(), user.status()));
+        }
+        System.out.println(Arrays.asList(user.status(), null, true, Math.max(MAX_COUNT, count)));
+    }
 }

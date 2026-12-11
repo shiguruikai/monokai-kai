@@ -1,63 +1,73 @@
 /*
- * http://example.com
- */
-
-/**
- * Doc comment: Example Kotlin file.
- * @property name The name of the example
- * @see http://example.com
+ * Block comment: https://example.com/docs
  */
 package example
 
-import java.util.ArrayList
+import java.util.Locale
+import kotlin.math.*
 
-@Target(AnnotationTarget.CLASS)
-annotation class Experimental
+const val MAX_COUNT = 0xff
 
-open class Base
-
-@Experimental
-class Example<T : Base>(val name: String, val data: T) : Base(), Printable {
-
-    /**
-     * Data class for immutable storage.
-     */
-    data class User(val id: Int, val username: String)
-
-    companion object {
-        const val MAX_COUNT = 100
-
-        @JvmStatic
-        fun createDefault(): Example<Base> {
-            return Example("Default", Base())
-        }
-    }
-
-    private var status: Status = Status.ACTIVE
-
-    @Deprecated("Use newPrint instead", ReplaceWith("newPrint(message)"))
-    override fun print(message: String) {
-        println("${Companion.MAX_COUNT}: $message")
-    }
-
-    fun newPrint(message: String?) {
-        // Simple comment
-        val version = 1
-        val text = message ?: "Empty"
-        println("$name: $text $version")
-
-        val list = ArrayList<String>()
-        list.add(text)
-    }
-}
-
+/** Status of a [User]. */
 enum class Status {
-    ACTIVE,
-    INACTIVE,
-    @Deprecated("Pending is no longer used")
-    PENDING
+  ACTIVE,
+
+  /** Use [ACTIVE] instead. */
+  @Deprecated("Use ACTIVE instead.", ReplaceWith("ACTIVE"))
+  LEGACY,
 }
 
-interface Printable {
-    fun print(message: String)
+/** A type that can format a value. */
+fun interface Printable<T> {
+  /**
+   * Formats a value.
+   * @param value The value to format.
+   * @return The formatted text.
+   */
+  fun print(value: T): String
+}
+
+/** An immutable user record. */
+data class User(val id: Int, val name: String, val status: Status?)
+
+abstract class Base
+
+/**
+ * Sample class for **Monokai Kai** with *italic* and `code` text.
+ * @see <https://example.com>
+ */
+class Example<T>(private val name: String) : Base(), Printable<T> {
+  init {
+    count++
+  }
+
+  override fun print(value: T): String {
+    val pattern = Regex("""^v?(\d+)\.[0-9a-z]+$""", RegexOption.IGNORE_CASE)
+    val label = if (pattern.matches(VERSION)) "valid" else "invalid"
+    return "${this.name}: $value ($label, ${1.5e-3})\n"
+  }
+
+  @Deprecated("Use print instead.", ReplaceWith("print(value)"))
+  fun legacyPrint(value: T) {
+    println(print(value))
+  }
+
+  companion object {
+    const val VERSION = "1.2.3"
+    var count = 0
+      private set
+
+    @JvmStatic
+    fun create(): Example<User> = Example("Example".lowercase(Locale.ROOT))
+  }
+}
+
+fun main() {
+  // Line comment: https://example.com
+  val user = User(1, "Kai", Status.ACTIVE)
+  val example = Example.create()
+  for (id in listOf(1, 2, 3).filter { it % 2 != 0 }) {
+    example.legacyPrint(user.copy(id = id))
+  }
+  println(listOf(user.status, null, true, max(MAX_COUNT, Example.count)))
 }

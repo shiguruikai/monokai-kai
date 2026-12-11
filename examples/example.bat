@@ -1,44 +1,39 @@
 @echo off
-REM Simple comment
-:: Another way to comment
+rem Line comment: https://example.com
+setlocal EnableDelayedExpansion
 
-setlocal enabledelayedexpansion
+set /a MAX_COUNT=255
+set "LOG_FILE=%TEMP%\example.log"
 
-set PREFIX=LOG
-set MAX_COUNT=100
-set VERSION=1.0
-
-echo Starting Batch Script Version %VERSION%...
-
-:MainLoop
-if "%1"=="--help" (
-    echo Usage: %0 [directory]
-    goto :EOF
+if "%~1"=="" (
+  echo Usage: %~nx0 {start^|stop} [name...] 1>&2
+  exit /b 1
 )
 
-set TARGET_DIR=%~1
-if "%TARGET_DIR%"=="" set TARGET_DIR=.
+if /i "%~1"=="start" goto :start
+if /i "%~1"=="stop" goto :stop
+echo Unknown command: %~1 1>&2
+exit /b 2
 
-echo Scanning directory: %TARGET_DIR%
+:start
+shift
+if "%~1"=="" goto :done
+call :print_message "Hello, %~1 (max: %MAX_COUNT%)"
+goto :start
 
-set /a count=0
-for %%F in ("%TARGET_DIR%\*") do (
-    set /a count+=1
-    echo [%PREFIX%] Processing file: %%~nxF
-    
-    if !count! GEQ %MAX_COUNT% (
-        echo Reached maximum count of %MAX_COUNT%.
-        goto :EndLoop
-    )
-)
+:stop
+call :print_message
+type "%LOG_FILE%" | sort
 
-:EndLoop
-echo Finished processing %count% files.
+:done
+echo Exit code: %ERRORLEVEL%
+exit /b 0
 
-if %ERRORLEVEL% NEQ 0 (
-    echo An error occurred during execution.
-    exit /b %ERRORLEVEL%
-)
-
-endlocal
-pause
+rem Prints a timestamped message and appends it to the log file.
+:print_message
+set "MESSAGE=%~1"
+if not defined MESSAGE set "MESSAGE=Monokai Kai"
+for /f "delims=" %%T in ('time /t') do set "NOW=%%T"
+echo [!NOW!] !MESSAGE!
+echo [!NOW!] !MESSAGE!>> "%LOG_FILE%"
+exit /b 0
