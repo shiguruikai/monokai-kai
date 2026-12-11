@@ -388,6 +388,18 @@
       }
     },
     {
+      "name": "名前空間, パッケージ名",
+      "scope": [
+        "entity.name.namespace",
+        "entity.name.type.namespace",
+        "entity.name.type.package.go"
+      ],
+      "settings": {
+        "foreground": "#dfdfdf",
+        "fontStyle": "bold"
+      }
+    },
+    {
       "name": "列挙型",
       "scope": [
         "entity.name.type.enum"
@@ -402,7 +414,9 @@
       "scope": [
         "entity.name.interface",
         "entity.name.type.interface",
-        "entity.name.type.alias"
+        "entity.name.type.alias",
+        // 型パラメーター（文法が型引数と区別できる C# のみ）
+        "entity.name.type.type-parameter"
       ],
       "settings": {
         "foreground": "#30c0ff",
@@ -547,11 +561,12 @@
         "variable.other.enummember",
         "entity.name.variable.enum-member.cs",
         "constant.other.enum.java",
-        "constant.enum.php"
+        "constant.enum.php",
+        "constant.enum.name.groovy"
       ],
       "settings": {
         "foreground": "#ab9df2",
-        "fontStyle": ""
+        "fontStyle": "italic bold"
       }
     },
     {
