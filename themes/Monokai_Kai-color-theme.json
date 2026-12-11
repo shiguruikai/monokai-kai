@@ -709,11 +709,12 @@
       }
     },
     {
-      "name": "[shell] キーワード",
+      "name": "[shell] キーワード, 展開の記号",
       "scope": [
-        "source.shell punctuation.separator.pipe-sign",
-        "source.shell punctuation.terminator.case-clause",
-        "source.shell punctuation.definition.case-pattern"
+        "source.shell punctuation.terminator.statement.case",
+        "source.shell punctuation.definition.variable",
+        "source.shell punctuation.definition.variable variable",
+        "source.shell punctuation.definition.subshell.single"
       ],
       "settings": {
         "foreground": "#ff6188",
@@ -721,23 +722,13 @@
       }
     },
     {
-      "name": "[shell] $記号",
+      "name": "[shell] 位置パラメーター, 特殊パラメーター",
       "scope": [
-        "source.shell punctuation.definition.variable"
+        "source.shell variable.language.special",
+        "source.shell variable.parameter.positional"
       ],
       "settings": {
-        "foreground": "#ab9df2",
-        "fontStyle": ""
-      }
-    },
-    {
-      "name": "[shell] 特殊変数",
-      "scope": [
-        "source.shell variable.other.special",
-        "source.shell variable.other.positional"
-      ],
-      "settings": {
-        "foreground": "#ab9df2",
+        "foreground": "#fc9867",
         "fontStyle": ""
       }
     },
