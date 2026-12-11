@@ -1,7 +1,7 @@
 # Monokai Kai - Agent Guide
 
 このプロジェクトは、VSCode用のカスタムカラーテーマ「Monokai Kai」です。
-VSCodeのデフォルトダークテーマをベースにしつつ、Monokai風の配色を適用しています。
+VSCode同梱の「Dark (Visual Studio)」をベースにしつつ、Monokai風の配色を適用しています。
 
 ## プロジェクト構造
 
@@ -36,15 +36,20 @@ VSCodeのデフォルトダークテーマをベースにしつつ、Monokai風�
 
 ## リリース手順
 
+パッケージは、リリース用のコミットと内容が一致する状態で作成し、動作を確認したファイルをそのまま公開する。
+
 1. **バージョンの更新**: `package.json` の `version` フィールドを更新する。
-2. **変更履歴の更新**: `CHANGELOG.md` に新バージョンの変更内容を追記する。
-3. **タグ付けとコミット**:
-   - `release: vX.X.X` というメッセージでコミットを作成する。
-   - `git tag vX.X.X` でタグを付与する。
-   - `git push origin master --follow-tags` でリモートに反映する。
-4. **パッケージの作成**: `vsce package` コマンドを使用して `.vsix` パッケージを作成する。
-5. **動作確認**: 作成された `.vsix` をインストールし、配色の意図通りであるか最終確認を行う。
-6. **マーケットプレイスへの公開**: `vsce publish` コマンドを使用して VS Code Marketplace に公開する。
+2. **変更履歴の更新**: `CHANGELOG.md` の `[Unreleased]` を `[X.X.X] - YYYY-MM-DD` に変え、新しい空の `[Unreleased]` を先頭に加える。末尾の比較リンクも更新する。
+3. **コミット**: `release: vX.X.X` というメッセージでコミットを作成する。
+4. **パッケージの作成**:
+   - `git status --porcelain` の出力が空であることを確認する。
+   - `pnpm dlx @vscode/vsce package` で `monokai-kai-X.X.X.vsix` を作成する。
+5. **動作確認**: `code --install-extension monokai-kai-X.X.X.vsix` でインストールし、配色が意図どおりであることを確認する。
+   - 問題が見つかった場合は、修正をコミットしてから手順4に戻る。
+6. **タグ付けと push**:
+   - `git tag -a vX.X.X -m "vX.X.X"` で、パッケージを作成したコミットに注釈付きタグを付ける。
+   - `git push origin master` と `git push origin vX.X.X` でリモートに反映する。
+7. **マーケットプレイスへの公開**: `pnpm dlx @vscode/vsce publish --packagePath monokai-kai-X.X.X.vsix` で、手順5で確認したファイルを公開する。
    - パーソナルアクセストークンの作成方法は[公式ドキュメント](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#get-a-personal-access-token)に従う。
 
 ## 注意事項
