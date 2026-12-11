@@ -367,7 +367,6 @@
         // 数値リテラルの型の接尾辞（C# の 1.5f など）
         "constant.numeric.other.suffix",
         "keyword",
-        "punctuation.access.module",
         "punctuation.definition.keyword",
         "punctuation.section.embedded.begin",
         "punctuation.section.embedded.end",
@@ -573,7 +572,13 @@
         "punctuation.definition",
         "punctuation.section",
         "punctuation.separator",
-        "punctuation.terminator"
+        "punctuation.terminator",
+        // メンバーアクセス, 名前空間の区切り . -> ::
+        "keyword.operator.access.dot.rust",
+        "keyword.operator.namespace.rust",
+        "keyword.operator.navigation.groovy",
+        "keyword.operator.class.php",
+        "punctuation.access.module"
       ],
       "settings": {
         "foreground": "#dfdfdf",

@@ -69,7 +69,7 @@ public class Example<T> extends Base implements Printable<T> {
         // Line comment: https://example.com
         var user = new User(1, "Kai", Status.ACTIVE);
         Example<User> example = create();
-        for (int id : List.of(1, 2, 3).stream().filter(n -> n % 2 != 0).toList()) {
+        for (int id : List.of(1, 2, 3).stream().filter(n -> n % 2 != 0).mapToInt(Integer::intValue).toArray()) {
             example.legacyPrint(new User(id, user.name(), user.status()));
         }
         System.out.println(Arrays.asList(user.status(), null, true, Math.max(MAX_COUNT, count)));
