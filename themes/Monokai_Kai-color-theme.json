@@ -495,7 +495,19 @@
       "name": "数値リテラル",
       "scope": [
         "constant.numeric",
-        "constant.other.color"
+        "constant.other.color",
+        // 数値リテラルの一部: 接頭辞 0x, 0b, 0o
+        "keyword.other.unit.hexadecimal",
+        "keyword.other.unit.binary",
+        "keyword.other.unit.octal",
+        "storage.type.number.python",
+        // 数値リテラルの一部: 指数 e, p と符号
+        "keyword.other.unit.exponent",
+        "keyword.operator.plus.exponent",
+        "keyword.operator.minus.exponent",
+        "constant.numeric keyword.operator.exponent",
+        // 数値リテラルの一部: 小数点, 桁区切り _
+        "constant.numeric punctuation.separator"
       ],
       "settings": {
         "foreground": "#ab9df2",
