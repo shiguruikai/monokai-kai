@@ -23,6 +23,12 @@ language, so that two files can be compared side by side).
   what their base language sample cannot show, and reuse its names (`User`, `Status`).
 - The code should be valid for the language (it must not produce red squiggles in VS Code),
   but it does not need to do anything useful.
+- Rust and C# samples live in their own project directories, `examples/rust/` (`Cargo.toml`,
+  `example.rs`) and `examples/csharp/` (`Example.csproj`, `Example.cs`), so that rust-analyzer and
+  the C# extension load them as projects; without a project the language servers send no
+  semantic tokens. Keep the project files minimal. After editing either sample, run
+  `cargo check` or `dotnet build` in its directory: the only expected warning is the deprecation
+  warning.
 
 ## Common skeleton for programming languages
 

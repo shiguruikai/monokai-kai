@@ -1,1 +1,7 @@
 *.vsix
+
+# examples のビルドで生成されるファイル
+examples/*/target/
+examples/*/Cargo.lock
+examples/*/bin/
+examples/*/obj/
