@@ -81,6 +81,11 @@
     "keyword": {
       "foreground": "#ff6188"
     },
+    // rust-analyzer の組み込み型 u32, str など（superType の type に当たらないように）
+    "builtinType": {
+      "foreground": "#ff6188",
+      "bold": false
+    },
     "builtinConstant.readonly.builtin": {
       "foreground": "#ff6188"
     },
@@ -163,6 +168,13 @@
       "bold": true
     },
     "const": {
+      "foreground": "#ab9df2"
+    },
+    // C# の定数と rust-analyzer の static（superType の variable に当たらないように）
+    "constant": {
+      "foreground": "#ab9df2"
+    },
+    "static": {
       "foreground": "#ab9df2"
     },
     "variable.readonly": {
