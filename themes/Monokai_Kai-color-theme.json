@@ -35,6 +35,9 @@
     "tab.lastPinnedBorder": "#cccccc33"
   },
   "semanticTokenColors": {
+    "formatSpecifier": {
+      "foreground": "#ff6188"
+    },
     "namespace": {
       "foreground": "#dfdfdf",
       "italic": false,
@@ -409,6 +412,35 @@
       }
     },
     {
+      "name": "文字列に埋め込まれた式（文字列の色を引き継がない）",
+      "scope": [
+        "meta.template.expression",
+        "meta.embedded.interpolation",
+        "source.groovy.embedded",
+        "meta.interpolation.rust",
+        // PHP の "{$x}" の $
+        "variable punctuation.definition.variable.php"
+      ],
+      "settings": {
+        "foreground": "#dfdfdf",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "文字列に式を埋め込む記号 {}, $()",
+      "scope": [
+        "punctuation.definition.interpolation",
+        "punctuation.section.embedded.substatement",
+        "meta.fstring constant.character.format.placeholder",
+        // PHP の "{$x}" の { }
+        "string punctuation.definition.variable.php"
+      ],
+      "settings": {
+        "foreground": "#ff6188",
+        "fontStyle": ""
+      }
+    },
+    {
       "name": "関数名",
       "scope": [
         "entity.name.function",
@@ -481,7 +513,8 @@
         "constant.character.entity",
         "constant.character.entity punctuation.definition",
         "constant.character.escape",
-        "constant.other.placeholder"
+        "constant.other.placeholder",
+        "constant.character.format.placeholder"
       ],
       "settings": {
         "foreground": "#ab9df2",
@@ -947,9 +980,7 @@
       "name": "[groovy] 赤いやつ",
       "scope": [
         // ${}
-        "punctuation.section.embedded.groovy",
-        // $
-        "variable.other.interpolated.groovy"
+        "punctuation.section.embedded.groovy"
       ],
       "settings": {
         "foreground": "#ff6188",
