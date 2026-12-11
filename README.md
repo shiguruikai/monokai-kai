@@ -1,6 +1,6 @@
 # Monokai Kai
 
-VSCodeのデフォルトダークテーマをベースにしたMonokai風のテーマ。
+VSCode同梱の「Dark (Visual Studio)」をベースにしたMonokai風のテーマ。
 
 [Monokai Kai - Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=shiguruikai.monokai-kai)
 

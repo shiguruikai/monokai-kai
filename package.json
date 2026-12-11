@@ -1,18 +1,34 @@
 {
   "name": "monokai-kai",
   "displayName": "Monokai Kai",
-  "description": "VSCodeのデフォルトダークテーマをベースにしたMonokai風のテーマ。",
+  "description": "A Monokai-style dark theme based on VS Code's Dark (Visual Studio). VSCode同梱の「Dark (Visual Studio)」をベースにしたMonokai風のテーマ。",
   "version": "1.2.2",
   "publisher": "shiguruikai",
+  "license": "MIT",
   "repository": {
+    "type": "git",
     "url": "https://github.com/shiguruikai/monokai-kai"
   },
+  "bugs": {
+    "url": "https://github.com/shiguruikai/monokai-kai/issues"
+  },
+  "homepage": "https://github.com/shiguruikai/monokai-kai#readme",
   "engines": {
     "vscode": "^1.41.0"
   },
   "categories": [
     "Themes"
   ],
+  "keywords": [
+    "monokai",
+    "dark",
+    "theme",
+    "color-theme"
+  ],
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
   "contributes": {
     "themes": [
       {
