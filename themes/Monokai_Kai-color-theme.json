@@ -159,6 +159,10 @@
     "comment": {
       "foreground": "#858585"
     },
+    "comment.documentation": {
+      "foreground": "#629755",
+      "italic": true
+    },
     "parameter.documentation": {
       "foreground": "#aa8257",
       "italic": true
@@ -185,6 +189,11 @@
     },
     "interface.static": {
       "italic": false
+    },
+    "*.intraDocLink": {
+      "foreground": "#aa8257",
+      "italic": true,
+      "bold": false
     }
   },
   "tokenColors": [
