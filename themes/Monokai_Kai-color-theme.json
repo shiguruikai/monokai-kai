@@ -180,6 +180,8 @@
     }
   },
   "tokenColors": [
+    // region.*: Sublime Text の配色の慣習に合わせたスコープ。
+    // VS Code 同梱の文法は生成しないが、これを使う文法や拡張機能のために残す。
     {
       "scope": "region.redish",
       "settings": {
@@ -376,16 +378,6 @@
       ],
       "settings": {
         "foreground": "#ff6188",
-        "fontStyle": ""
-      }
-    },
-    {
-      "name": "パッケージ名",
-      "scope": [
-        "storage.modifier.package"
-      ],
-      "settings": {
-        "foreground": "#dfdfdf",
         "fontStyle": ""
       }
     },
@@ -931,48 +923,6 @@
       ],
       "settings": {
         "foreground": "#ff6188",
-        "fontStyle": ""
-      }
-    },
-    {
-      "name": "ghaschel.vscode-angular-html",
-      "scope": [
-        "text.angular.html template.ng.tag",
-        "text.angular.html string.regexp.angular-interpolation"
-      ],
-      "settings": {
-        "foreground": "#ff6188",
-        "fontStyle": ""
-      }
-    },
-    {
-      "name": "ghaschel.vscode-angular-html",
-      "scope": [
-        "constant.numeric.angular-directive"
-      ],
-      "settings": {
-        "foreground": "#fc9867",
-        "fontStyle": ""
-      }
-    },
-    {
-      "name": "ghaschel.vscode-angular-html",
-      "scope": [
-        "text.angular.html support.type.object.html-attribute",
-        "text.angular.html keyword.operator.entity.html"
-      ],
-      "settings": {
-        "foreground": "#ace8ff",
-        "fontStyle": ""
-      }
-    },
-    {
-      "name": "ghaschel.vscode-angular-html",
-      "scope": [
-        "text.angular.html punctuation.definition.string"
-      ],
-      "settings": {
-        "foreground": "#ffd866",
         "fontStyle": ""
       }
     },
