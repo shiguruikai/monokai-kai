@@ -312,7 +312,7 @@
         "comment.documentation.attribute.value.cs"
       ],
       "settings": {
-        "foreground": "#AA8257",
+        "foreground": "#aa8257",
         "fontStyle": "italic"
       }
     },
@@ -348,13 +348,15 @@
       }
     },
     {
-      "name": "タイプパラメータ",
+      // Java などの文法は型パラメーター <T> と型引数 <User> を区別しないので、
+      // 他の位置の型名と同じクラス名の色にする。
+      "name": "ジェネリクスの型パラメーター、型引数",
       "scope": [
         "storage.type.generic"
       ],
       "settings": {
         "foreground": "#78dce8",
-        "fontStyle": ""
+        "fontStyle": "bold"
       }
     },
     {
@@ -394,7 +396,7 @@
         "entity.name.type.alias"
       ],
       "settings": {
-        "foreground": "#30C0FF",
+        "foreground": "#30c0ff",
         "fontStyle": "bold"
       }
     },
@@ -469,7 +471,9 @@
         "punctuation.section.embedded.substatement",
         "meta.fstring constant.character.format.placeholder",
         // PHP の "{$x}" の { }
-        "string punctuation.definition.variable.php"
+        "string punctuation.definition.variable.php",
+        // Groovy の "${x}" の ${ }
+        "punctuation.section.embedded.groovy"
       ],
       "settings": {
         "foreground": "#ff6188",
@@ -795,7 +799,7 @@
         "entity.name.tag"
       ],
       "settings": {
-        "foreground": "#30C0FF",
+        "foreground": "#30c0ff",
         "fontStyle": "bold"
       }
     },
@@ -1010,7 +1014,7 @@
       }
     },
     {
-      "name": "[php] グルーバル変数",
+      "name": "[php] グローバル変数",
       "scope": "variable.other.global.php",
       "settings": {
         "foreground": "#dfdfdf",
@@ -1041,9 +1045,8 @@
       }
     },
     {
-      "name": "[css] 赤いやつ",
+      "name": "[css] 16進数の色の #",
       "scope": [
-        // 16進数RGB値のシャープ(#)
         "constant.other.color.rgb-value.hex.css punctuation.definition.constant.css"
       ],
       "settings": {
@@ -1062,17 +1065,6 @@
       "settings": {
         "foreground": "#30c0ff",
         "fontStyle": "bold"
-      }
-    },
-    {
-      "name": "[groovy] 赤いやつ",
-      "scope": [
-        // ${}
-        "punctuation.section.embedded.groovy"
-      ],
-      "settings": {
-        "foreground": "#ff6188",
-        "fontStyle": ""
       }
     },
     {
@@ -1096,7 +1088,7 @@
       }
     },
     {
-      "name": "[Angular] バインディング対象の名前",
+      "name": "[Angular Template] バインディング対象の名前",
       "scope": [
         "text.html.derivative entity.other.ng-binding-name"
       ],
