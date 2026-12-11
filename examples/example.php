@@ -77,4 +77,4 @@ foreach ($ids as $id) {
 var_dump($user->status?->value, null, true, max(MAX_COUNT, Example::$count));
 echo <<<'TEXT'
   Usage: php example.php [name]
-  TEXT;
+  TEXT, PHP_EOL;

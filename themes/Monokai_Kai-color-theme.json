@@ -321,7 +321,6 @@
         "storage.type.java",
         "storage.type.object",
         "support.class",
-        "support.constant",
         "support.type.object",
         "entity.other.inherited-class"
       ],
@@ -446,7 +445,8 @@
       "scope": [
         "variable.other.constant",
         "constant.other.caps.rust",
-        "constant.other.class.php"
+        "constant.other.class.php",
+        "support.constant"
       ],
       "settings": {
         "foreground": "#ab9df2",
@@ -687,8 +687,9 @@
       "name": "メタ プロパティ値",
       "scope": [
         "meta.property-value",
-        "meta.property-value support.constant.color",
-        "meta.property-value support.constant.property-value"
+        "meta.property-value support.constant",
+        "meta.at-rule.media.header support.constant",
+        "support.constant.media"
       ],
       "settings": {
         "foreground": "#fc9867",
