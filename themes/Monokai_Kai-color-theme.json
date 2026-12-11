@@ -338,7 +338,9 @@
         "support.function.attribute.powershell",
         "meta.attribute.powershell punctuation.section.bracket",
         "meta.attribute.rust",
-        "punctuation.section.attribute"
+        "punctuation.section.attribute",
+        // Python のデコレーターに使う組み込み型 @staticmethod など
+        "meta.function.decorator support.type.python"
       ],
       "settings": {
         "foreground": "#e6b422",
@@ -480,7 +482,8 @@
         "entity.name.function",
         "support.function",
         "variable.function",
-        "meta.method.groovy"
+        "meta.method.groovy",
+        "meta.function-call.generic.python"
       ],
       "settings": {
         "foreground": "#a9dc76",
@@ -501,6 +504,7 @@
       "name": "パラメータ変数",
       "scope": [
         "variable.parameter",
+        "entity.name.variable.parameter.cs",
         // アノテーションの名前付き引数 (Java)
         "meta.declaration.annotation constant.other.key"
       ],
@@ -514,7 +518,9 @@
       "scope": [
         "variable.other.constant",
         "constant.other.caps.rust",
+        "constant.other.caps.python",
         "constant.other.class.php",
+        "constant.other.php",
         "support.constant"
       ],
       "settings": {
@@ -525,7 +531,10 @@
     {
       "name": "列挙型メンバー",
       "scope": [
-        "variable.other.enummember"
+        "variable.other.enummember",
+        "entity.name.variable.enum-member.cs",
+        "constant.other.enum.java",
+        "constant.enum.php"
       ],
       "settings": {
         "foreground": "#ab9df2",
@@ -548,7 +557,10 @@
         "keyword.operator.minus.exponent",
         "constant.numeric keyword.operator.exponent",
         // 数値リテラルの一部: 小数点, 桁区切り _
-        "constant.numeric punctuation.separator"
+        "constant.numeric punctuation.separator",
+        // 数値と同じ扱いのリテラル: TOML の日時, @keyframes の from, to, 50%
+        "constant.other.datetime",
+        "entity.other.keyframe-offset"
       ],
       "settings": {
         "foreground": "#ab9df2",
@@ -577,6 +589,8 @@
         "variable.object.property",
         "variable.other.object.property",
         "variable.other.property",
+        "entity.name.variable.field.cs",
+        "entity.name.variable.property.cs",
         // 設定ファイルのキー
         "entity.name.tag.yaml",
         "variable.other.key.toml"
@@ -863,6 +877,36 @@
       "settings": {
         "foreground": "#a9dc76",
         "fontStyle": ""
+      }
+    },
+    {
+      "name": "[python] 組み込み型 int, str など（Pylance の型ヒントの色）",
+      "scope": [
+        "support.type.python"
+      ],
+      "settings": {
+        "foreground": "#78dce8",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "[powershell] 自動変数 $_, $?, $PSScriptRoot など（特殊な変数名）",
+      "scope": [
+        "support.variable.automatic.powershell",
+        "support.variable.automatic.powershell punctuation.definition.variable"
+      ],
+      "settings": {
+        "foreground": "#cfcfcf",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "[markdown] 取り消し線",
+      "scope": [
+        "markup.strikethrough"
+      ],
+      "settings": {
+        "fontStyle": "strikethrough"
       }
     },
     {
