@@ -87,6 +87,9 @@
     "property": {
       "foreground": "#ace8ff"
     },
+    "key": {
+      "foreground": "#ace8ff"
+    },
     "variable.classMember": {
       "foreground": "#ace8ff"
     },
@@ -520,7 +523,10 @@
         "support.variable.property",
         "variable.object.property",
         "variable.other.object.property",
-        "variable.other.property"
+        "variable.other.property",
+        // 設定ファイルのキー
+        "entity.name.tag.yaml",
+        "variable.other.key.toml"
       ],
       "settings": {
         "foreground": "#ace8ff",
