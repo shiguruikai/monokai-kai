@@ -400,7 +400,9 @@
       "name": "文字列リテラル",
       "scope": [
         "string",
-        "punctuation.definition.string"
+        "punctuation.definition.string",
+        // 文字リテラルの引用符 (Rust, C#)
+        "punctuation.definition.char"
       ],
       "settings": {
         "foreground": "#ffd866",
@@ -978,6 +980,19 @@
       "settings": {
         "foreground": "#ff6188",
         "fontStyle": ""
+      }
+    },
+    {
+      "name": "[rust] ライフタイム（型パラメーターと同じ色）",
+      "scope": [
+        "punctuation.definition.lifetime.rust",
+        "entity.name.type.lifetime.rust",
+        // rust-analyzer の semantic token「lifetime」の対応先
+        "storage.modifier.lifetime.rust"
+      ],
+      "settings": {
+        "foreground": "#30c0ff",
+        "fontStyle": "bold"
       }
     },
     {
