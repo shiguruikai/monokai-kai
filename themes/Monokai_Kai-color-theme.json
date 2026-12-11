@@ -634,7 +634,11 @@
     },
     {
       "name": "正規表現 文字のエスケープ",
-      "scope": "constant.character.escape.backslash.regexp",
+      "scope": [
+        "constant.character.escape.backslash.regexp",
+        // Python
+        "constant.character.escape.regexp"
+      ],
       "settings": {
         "foreground": "#fc9867",
         "fontStyle": ""
@@ -654,7 +658,10 @@
     {
       "name": "正規表現 文字クラス",
       "scope": [
-        "constant.other.character-class.regexp"
+        "constant.other.character-class.regexp",
+        // Python
+        "support.other.match.any.regexp",
+        "support.other.escape.special.regexp"
       ],
       "settings": {
         "foreground": "#ab9df2",
@@ -664,7 +671,10 @@
     {
       "name": "正規表現 アンカー",
       "scope": [
-        "keyword.control.anchor.regexp"
+        "keyword.control.anchor.regexp",
+        // Python
+        "support.other.match.begin.regexp",
+        "support.other.match.end.regexp"
       ],
       "settings": {
         "foreground": "#78dce8",
@@ -675,10 +685,29 @@
       "name": "正規表現 グループ化の記号",
       "scope": [
         "punctuation.definition.group.regexp",
-        "punctuation.definition.character-class.regexp"
+        "punctuation.definition.character-class.regexp",
+        // Python
+        "string.regexp punctuation.parenthesis",
+        "punctuation.character.set",
+        "entity.name.tag.named.group.regexp",
+        "keyword.operator.lookahead.regexp",
+        "keyword.operator.lookbehind.regexp"
       ],
       "settings": {
         "foreground": "#dfdfdf",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "正規表現 後方参照",
+      "scope": [
+        "keyword.other.back-reference.regexp",
+        // Python
+        "entity.name.tag.backreference.regexp",
+        "entity.name.tag.named.backreference.regexp"
+      ],
+      "settings": {
+        "foreground": "#ff6188",
         "fontStyle": ""
       }
     },
