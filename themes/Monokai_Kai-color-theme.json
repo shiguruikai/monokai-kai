@@ -254,7 +254,15 @@
         "comment.line.documentation",
         "comment.line.documentation punctuation.definition.comment",
         "string.quoted.docstring",
-        "string.quoted.docstring punctuation.definition.string"
+        "string.quoted.docstring punctuation.definition.string",
+        // C++ の ///、C# の XML ドキュメントの属性名
+        "comment.line.double-slash.documentation",
+        "comment.line.double-slash.documentation punctuation.definition.comment",
+        "comment.block.documentation.cs entity.other.attribute-name",
+        // C# 拡張機能の semantic token（XML ドキュメント）の対応先
+        "comment.documentation.cs",
+        "comment.documentation.delimiter.cs",
+        "comment.documentation.attribute.name.cs"
       ],
       "settings": {
         "foreground": "#629755",
@@ -268,7 +276,14 @@
         "keyword.other.phpdoc.php",
         "comment.block storage.type.class.jsdoc",
         "comment.block punctuation.definition.block.tag.jsdoc",
-        "comment.block punctuation.definition.inline.tag.jsdoc"
+        "comment.block punctuation.definition.inline.tag.jsdoc",
+        // Doxygen の @param、PowerShell の .SYNOPSIS、C# の XML ドキュメントのタグ名
+        "storage.type.class.doxygen",
+        "constant.string.documentation.powershell",
+        "keyword.operator.documentation.powershell",
+        "comment.block.documentation.cs entity.name.tag",
+        // C# 拡張機能の semantic token（XML ドキュメント）の対応先
+        "comment.documentation.name.cs"
       ],
       "settings": {
         "foreground": "#629755",
@@ -280,7 +295,16 @@
       "scope": [
         "comment.block.documentation entity.name.type",
         "comment.block.documentation variable.other",
-        "comment.block variable.parameter"
+        "comment.block variable.parameter",
+        // PHPDoc の型、C# の XML ドキュメントの属性値
+        "meta.other.type.phpdoc keyword.other.type",
+        "meta.other.type.phpdoc support.class",
+        "meta.other.type.phpdoc keyword.other.array.phpdoc",
+        "comment.block.documentation.cs string.quoted",
+        "comment.block.documentation.cs string.quoted punctuation.definition.string",
+        // C# 拡張機能の semantic token（XML ドキュメント）の対応先
+        "comment.documentation.attribute.quotes.cs",
+        "comment.documentation.attribute.value.cs"
       ],
       "settings": {
         "foreground": "#AA8257",
@@ -948,14 +972,6 @@
       ],
       "settings": {
         "foreground": "#e6b422",
-        "fontStyle": ""
-      }
-    },
-    {
-      "name": "[php] ドキュメント内で白くしない文字",
-      "scope": "keyword.other.array.phpdoc.php",
-      "settings": {
-        "foreground": "#dfdfdf",
         "fontStyle": ""
       }
     },
