@@ -66,7 +66,7 @@ impl Example {
 impl<T: Debug> Printable<T> for Example {
   fn print(&self, value: T) -> String {
     let label = if Self::VERSION.starts_with('1') { "valid" } else { "invalid" };
-    format!("{}: {value:?} ({label}, {})\n", self.name, 1.5e-3)
+    format!("{}: {value:?} ({label}, {})\n", self.name, 1.5e-3_f64)
   }
 }
 

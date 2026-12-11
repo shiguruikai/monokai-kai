@@ -49,7 +49,7 @@ public sealed class Example<T> : Base, IPrintable<T>
   {
     var pattern = new Regex(@"^v?(\d+)\.[0-9a-z]+$", RegexOptions.IgnoreCase);
     var label = pattern.IsMatch(Version) ? "valid" : "invalid";
-    return $"{this.name}: {value} ({label}, {1.5e-3})\n";
+    return $"{this.name}: {value} ({label}, {1.5e-3f})\n";
   }
 
   /// <summary>Prints a value.</summary>

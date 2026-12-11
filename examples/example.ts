@@ -72,4 +72,4 @@ const example = Example.create();
 for (const id of [1, 2, 3].filter((n) => n % 2 !== 0)) {
   example.legacyPrint({ ...user, id });
 }
-console.log(user.status?.toUpperCase() ?? null, Math.max(MAX_COUNT, Example.count), true, undefined);
+console.log(user.status?.toUpperCase() ?? null, Math.max(MAX_COUNT, Example.count), true, undefined, 1n);

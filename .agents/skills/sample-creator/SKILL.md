@@ -59,7 +59,8 @@ if the language has no equivalent, and do not add constructs that test nothing n
     - constructor taking `name`: sets the field (`this.name = name`) and increments `count`
     - `print(value)`: a regex `^v?(\d+)\.[0-9a-z]+$` (case-insensitive) tested against
       `VERSION`, a conditional, and a returned string with interpolation (or a `%s`/`{}`
-      placeholder) that contains `\n` and the float `1.5e-3`
+      placeholder) that contains `\n` and the float `1.5e-3` (with the float suffix where the
+      language has one: `1.5e-3f`, Rust `1.5e-3_f64`)
     - `legacyPrint(value)`: deprecated (doc tag + annotation), prints `print(value)` with the
       standard library (`console.log`, `System.out.println`, `println!`, `fmt.Println`, ...)
     - static factory `create()` returning `new Example<User>(...)`; it calls a function from the
@@ -67,7 +68,7 @@ if the language has no equivalent, and do not add constructs that test nothing n
 11. **Entry point** (`main`, or top-level code): a `// Line comment: https://example.com`,
     a `User` value with `Status.ACTIVE`, `Example.create()`, a `for` loop over `[1, 2, 3]`
     filtered by a lambda/closure that calls `legacyPrint`, and one line that uses a null value
-    (`null`/`None`/`nil`), a boolean, a standard library math call and `MAX_COUNT`.
+    (`null`/`None`/`nil`), a boolean, a standard library math call and `MAX_COUNT` (plus a BigInt `1n` in TS/JS).
 
 ### What this exercises
 

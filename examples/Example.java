@@ -52,7 +52,7 @@ public class Example<T> extends Base implements Printable<T> {
     public String print(T value) {
         var pattern = Pattern.compile("^v?(\\d+)\\.[0-9a-z]+$", Pattern.CASE_INSENSITIVE);
         String label = pattern.matcher(VERSION).matches() ? "valid" : "invalid";
-        return String.format("%s: %s (%s, %s)\n", this.name, value, label, 1.5e-3);
+        return String.format("%s: %s (%s, %s)\n", this.name, value, label, 1.5e-3f);
     }
 
     /** @deprecated Use {@link #print(Object)} instead. */

@@ -44,7 +44,7 @@ class Example<T>(private val name: String) : Base(), Printable<T> {
   override fun print(value: T): String {
     val pattern = Regex("""^v?(\d+)\.[0-9a-z]+$""", RegexOption.IGNORE_CASE)
     val label = if (pattern.matches(VERSION)) "valid" else "invalid"
-    return "${this.name}: $value ($label, ${1.5e-3})\n"
+    return "${this.name}: $value ($label, ${1.5e-3f})\n"
   }
 
   @Deprecated("Use print instead.", ReplaceWith("print(value)"))

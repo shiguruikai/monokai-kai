@@ -364,6 +364,8 @@
       "name": "キーワード, ストレージ修飾子, プリミティブ型, null, undefined",
       "scope": [
         "constant.language",
+        // 数値リテラルの型の接尾辞（C# の 1.5f など）
+        "constant.numeric.other.suffix",
         "keyword",
         "punctuation.access.module",
         "punctuation.definition.keyword",

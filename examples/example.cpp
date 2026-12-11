@@ -55,7 +55,7 @@ class Example : public Base, public Printable<T> {
   std::string print(const T& value) const override {
     const bool valid = std::regex_match(VERSION, std::regex(R"(^v?(\d+)\.[0-9a-z]+$)", std::regex::icase));
     std::ostringstream text;
-    text << this->name_ << ": " << value << " (" << (valid ? "valid" : "invalid") << ", " << 1.5e-3 << ")\n";
+    text << this->name_ << ": " << value << " (" << (valid ? "valid" : "invalid") << ", " << 1.5e-3f << ")\n";
     return text.str();
   }
 

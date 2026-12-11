@@ -56,7 +56,7 @@ class Example<T> extends Base implements Printable<T> {
   String print(T value) {
     def pattern = ~/(?i)^v?(\d+)\.[0-9a-z]+$/
     def label = VERSION ==~ pattern ? 'valid' : 'invalid'
-    return "${this.name}: $value ($label, ${1.5e-3})\n"
+    return "${this.name}: $value ($label, ${1.5e-3f})\n"
   }
 
   /** @deprecated Use {@link #print} instead. */
