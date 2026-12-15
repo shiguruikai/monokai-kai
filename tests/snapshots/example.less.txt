@@ -1,0 +1,117 @@
+> /*
+  DD
+~ ii
+>  * Block comment: https://example.com/docs
+   D DDDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD
+~  i iiiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+> @import (reference) "reset";
+  RRRRRRR .RRRRRRRRR. YYYYYYY.
+>
+> // Line comment: variables and a map
+  CC CCCC CCCCCCCC CCCCCCCCC CCC C CCC
+> @accent: #ff6188;
+  .......R RPPPPPP.
+> @radius: 4px;
+  .......R PRR.
+> @name: card;
+  .....R YYYY.
+> @colors: {
+  .......R .
+>   active: #a9dc76;
+    RRRRRRR RPPPPPP.
+>   legacy: #858585;
+    RRRRRRR RPPPPPP.
+> };
+  ..
+>
+> .bordered(@width: 1px; @style: solid) when (isnumber(@width)) {
+  .GGGGGGGG.......R PRR. ......R OOOOO. RRRR .GGGGGGGG......... .
+~  bbbbbbbb
+>   border: @width @style @accent !important;
+    bbbbbbR ...... ...... ....... RRRRRRRRRR.
+> }
+  .
+>
+> body {
+  IIII .
+~ bbbb
+>   &:extend(.reset all);
+    I.RRRRRR..GGGGG RRR..
+~   b         bbbbb
+>   font-family: "Fira Code", monospace;
+    bbbbbbbbbbbR YYYYY YYYYY. OOOOOOOOO.
+>   color: rgba(223, 223, 223, 90%);
+    bbbbbR GGGG.PPP. PPP. PPP. PPR..
+> }
+  .
+>
+> #app > .card {
+  .GGG . .GGGG .
+~  bbb    bbbb
+>   .bordered(2px);
+    .GGGGGGGG.PRR..
+~    bbbbbbbb
+>   padding: (@radius / 2) 1.5em;
+    bbbbbbbR ........ R P. PPPRR.
+>   width: ~"calc(100% - @{radius})";
+    bbbbbR PYYYYYYYYYY Y RR......RYY.
+>
+>   &:hover .card__title,
+    I.RRRRR .GGGGGGGGGGG.
+~   b        bbbbbbbbbbb
+>   &[data-id="1"]::before {
+    I.bbbbbbbRYYY...RRRRRR .
+~   b
+>     content: "\2022";
+      bbbbbbbR YPPPPPY.
+>     color: white;
+      bbbbbR OOOOO.
+>   }
+    .
+>
+>   each(@colors, {
+    RRRR......... .
+>     &--@{key} {
+      IbbRR...R .
+~     b
+>       color: @value;
+        bbbbbR .......
+>     }
+      .
+>   });
+    ...
+>
+>   &__title when (@radius > 2px) {
+    Ibbbbbbb RRRR ........ R PRR. .
+~   b
+>     color: darken(@colors[active], 10%);
+      bbbbbR GGGGGG........OOOOOOOO. PPR..
+>     border-radius: @radius * 2;
+      bbbbbbbbbbbbbR ....... R P.
+>   }
+    .
+> }
+  .
+>
+> .@{name}-link:not(:visited) + small ~ p {
+  .RR....RGGGGG.RRR..RRRRRRR. . IIIII . I .
+~         bbbbb                 bbbbb   b
+>   text-decoration: underline wavy;
+    bbbbbbbbbbbbbbbR OOOOOOOOO OOOO.
+> }
+  .
+>
+> @media screen and (min-width: 768px) {
+  RRRRRR OOOOOO RRR .bbbbbbbbbR PPPRR. .
+>   .card {
+    .GGGG .
+~    bbbb
+>     max-width: 50%;
+      bbbbbbbbbR PPR.
+>   }
+    .
+> }
+  .

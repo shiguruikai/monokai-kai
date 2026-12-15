@@ -1,0 +1,56 @@
+/*
+ * Block comment: https://example.com/docs
+ */
+@import (reference) "reset";
+
+// Line comment: variables and a map
+@accent: #ff6188;
+@radius: 4px;
+@name: card;
+@colors: {
+  active: #a9dc76;
+  legacy: #858585;
+};
+
+.bordered(@width: 1px; @style: solid) when (isnumber(@width)) {
+  border: @width @style @accent !important;
+}
+
+body {
+  &:extend(.reset all);
+  font-family: "Fira Code", monospace;
+  color: rgba(223, 223, 223, 90%);
+}
+
+#app > .card {
+  .bordered(2px);
+  padding: (@radius / 2) 1.5em;
+  width: ~"calc(100% - @{radius})";
+
+  &:hover .card__title,
+  &[data-id="1"]::before {
+    content: "\2022";
+    color: white;
+  }
+
+  each(@colors, {
+    &--@{key} {
+      color: @value;
+    }
+  });
+
+  &__title when (@radius > 2px) {
+    color: darken(@colors[active], 10%);
+    border-radius: @radius * 2;
+  }
+}
+
+.@{name}-link:not(:visited) + small ~ p {
+  text-decoration: underline wavy;
+}
+
+@media screen and (min-width: 768px) {
+  .card {
+    max-width: 50%;
+  }
+}

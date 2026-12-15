@@ -648,7 +648,11 @@
         // Groovy の "${x}" の ${ }
         "punctuation.section.embedded.groovy",
         // Dart の $, ${ }（文法は、式の中の . と ( ) も区別しない）
-        "meta.embedded.expression.dart"
+        "meta.embedded.expression.dart",
+        // Less の @{name} の @{ }
+        "punctuation.definition.expression.less",
+        "string punctuation.definition.variable.less",
+        "entity.other.attribute-name punctuation.definition.variable.less"
       ],
       "settings": {
         "foreground": "#ff6188",
@@ -1022,7 +1026,9 @@
     {
       "name": "エンティティ タグ名",
       "scope": [
-        "entity.name.tag"
+        "entity.name.tag",
+        // Less の &（SCSS の & と同じ色）
+        "entity.other.attribute-name.parent.less punctuation.definition.entity.less"
       ],
       "settings": {
         "foreground": "#30c0ff",
@@ -1056,7 +1062,8 @@
         "meta.property-value",
         "meta.property-value support.constant",
         "meta.at-rule.media.header support.constant",
-        "support.constant.media"
+        "support.constant.media",
+        "support.constant.font-name.less"
       ],
       "settings": {
         "foreground": "#fc9867",
@@ -1387,12 +1394,26 @@
       }
     },
     {
-      "name": "[css] 16進数の色の #",
+      "name": "[css] 16進数の色の #、[less] !important の !",
       "scope": [
-        "constant.other.color.rgb-value.hex.css punctuation.definition.constant.css"
+        "constant.other.color.rgb-value.hex.css punctuation.definition.constant.css",
+        "constant.other.color.rgb-value.less punctuation.definition.constant.less",
+        "keyword.other.important.less punctuation.separator.less",
+        // マップの値（下のルールを参照）
+        "meta.property-value.less > meta.property-list.less > meta.selector.less > entity.other.attribute-name.id.less > punctuation.definition.entity.less"
       ],
       "settings": {
         "foreground": "#ff6188",
+        "fontStyle": ""
+      }
+    },
+    {
+      // 文法は、マップ @colors: { active: #a9dc76; } の値を ID セレクターとして扱う。
+      // 変数に入れたルールセットの直下にある ID（@rules: { #app { } }）とは区別できず、それもこの色になる。
+      "name": "[less] マップの値の16進数の色",
+      "scope": "meta.property-value.less > meta.property-list.less > meta.selector.less > entity.other.attribute-name.id.less",
+      "settings": {
+        "foreground": "#ab9df2",
         "fontStyle": ""
       }
     },
