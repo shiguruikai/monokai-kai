@@ -75,6 +75,9 @@ VSCode同梱の「Dark (Visual Studio)」をベースにしたMonokai風のテ�
 | バッチファイル                   | ラベル `:name`                                  | 白   | ![#dfdfdf](assets/colors/dfdfdf.png) | `#dfdfdf` | 太字 |
 | バッチファイル                   | 引数 `%1`、`for` の変数 `%%i`                   | 橙   | ![#fc9867](assets/colors/fc9867.png) | `#fc9867` |      |
 | バッチファイル                   | 変数を囲む `%`、`!`                             | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
+| Makefile                         | 自動変数 `$@`、`$<`                             | 橙   | ![#fc9867](assets/colors/fc9867.png) | `#fc9867` |      |
+| Makefile                         | 変数と関数を囲む `$( )`                         | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
+| Makefile                         | 特殊なターゲット `.PHONY`                       | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
 
 ### 書体
 

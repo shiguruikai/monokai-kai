@@ -1,0 +1,80 @@
+> # Line comment: https://example.com
+  C CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+> MAX_COUNT := 255
+  ......... RR ...
+> VERSION ?= 1.2.3
+  ....... RR .....
+> CC = gcc
+  .. R ...
+> CFLAGS += -O2 -Wall
+  ...... RR ... .....
+> SOURCES := $(wildcard src/*.c)
+  ....... RR RRGGGGGGGG YYYYPYYR
+> OBJECTS := $(SOURCES:src/%.c=build/%.o)
+  ....... RR RR.........................R
+> export PATH := $(CURDIR)/bin:$(PATH)
+  RRRRRR .... RR RRWWWWWWR.....RR....R
+~                  bbbbbb
+>
+> include config.mk
+  RRRRRRR .........
+>
+> ifeq ($(DEBUG),1)
+  RRRR .RR.....R...
+>   CFLAGS += -g
+    ...... RR ..
+> else ifdef RELEASE
+  RRRR RRRRR .......
+>   CFLAGS += -DNDEBUG
+    ...... RR ........
+> endif
+  RRRRR
+>
+> define print_message
+  RRRRRR .............
+> @echo "[$(1)] $(2)"
+  ..... ..RR.R. RR.R.
+> endef
+  RRRRR
+>
+> .PHONY: all clean
+  RRRRRRR ... .....
+> .DEFAULT_GOAL := all
+  ............. RR ...
+>
+> all: build/example
+  GGGR .............
+>
+> # Links the object files.
+  C CCCCC CCC CCCCCC CCCCCC
+> build/example: $(OBJECTS) | build
+  GGGGGGGGGGGGGR RR.......R . .....
+> 	$(call print_message,link,$@)
+  	RRGGGG YYYYYYYYYYYYY.YYYY.OOR
+> 	$(CC) $(CFLAGS) -o $@ $^
+  	RR..R RR......R .. OO OO
+>
+> build/%.o: src/%.c
+  GGGGGGPGGR ....P..
+> 	@mkdir -p $(@D)
+  	R..... .. RR..R
+> 	$(CC) $(CFLAGS) -DMAX_COUNT=$(MAX_COUNT) \
+  	RR..R RR......R ............RR.........R P
+> 	  -c $< -o $@
+  	  .. OO .. OO
+>
+> build:
+  GGGGGR
+> 	mkdir -p $@
+  	..... .. OO
+>
+> clean:
+  GGGGGR
+> 	-$(RM) $(OBJECTS)
+  	RRR..R RR.......R
+> 	@for file in $(SOURCES); do \
+  	R... .... .. RR.......R. .. P
+> 	  echo "$$file: $${HOME}"; \
+  	  .... .OO..... OO........ P
+> 	done
+  	....

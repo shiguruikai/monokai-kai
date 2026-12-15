@@ -1095,6 +1095,36 @@
       }
     },
     {
+      "name": "[make] 変数と関数を囲む $( )、特殊なターゲット .PHONY",
+      "scope": [
+        "punctuation.definition.variable.makefile",
+        "support.function.target"
+      ],
+      "settings": {
+        "foreground": "#ff6188",
+        "fontStyle": ""
+      }
+    },
+    {
+      // 文法は $$（$ という文字）も自動変数と区別しない。
+      "name": "[make] 自動変数 $@, $<",
+      "scope": "variable.language.makefile",
+      "settings": {
+        "foreground": "#fc9867",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "[make] 組み込みの変数 $(CURDIR)",
+      "scope": [
+        "string.interpolated.makefile > variable.language.makefile"
+      ],
+      "settings": {
+        "foreground": "#cfcfcf",
+        "fontStyle": "bold"
+      }
+    },
+    {
       "name": "[yaml] アンカー &name、エイリアス *name",
       "scope": [
         "punctuation.definition.anchor.yaml",
