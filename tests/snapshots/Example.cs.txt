@@ -1,0 +1,174 @@
+> /*
+  DD
+~ ii
+>  * Block comment: https://example.com/docs
+   D DDDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD
+~  i iiiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+> using System;
+  RRRRR .......
+~       bbbbbb
+> using System.Text.RegularExpressions;
+  RRRRR ...............................
+~       bbbbbb bbbb bbbbbbbbbbbbbbbbbb
+>
+> namespace MonokaiKai;
+  RRRRRRRRR ...........
+~           bbbbbbbbbb
+>
+> /// <summary>Status of a <see cref="User"/>.</summary>
+  DDD DDDDDDDDDDDDDDD DD D DDDD DDDD.TTTTTTDDDDDDDDDDDDD
+~ iii iUUUUUUUiiiiiii ii i iUUU iiii iiiiiiiiiiiUUUUUUUi
+> public enum Status
+  RRRRRR RRRR BBBBBB
+~             BBBBBB
+> {
+  .
+>   Active,
+    PPPPPP.
+~   BBBBBB
+>   /// <summary>Use <see cref="Active"/> instead.</summary>
+    DDD DDDDDDDDDDDD DDDD DDDD.TTTTTTTTDD DDDDDDDDDDDDDDDDDD
+~   iii iUUUUUUUiiii iUUU iiii iiiiiiiiii iiiiiiiiiiUUUUUUUi
+>   [Obsolete("Use Active instead.")]
+    .BBBBBBBB.YYYY YYYYYY YYYYYYYYY..
+~    bbbbbbbb
+>   Legacy,
+    PPPPPP.
+~   BBBBBB
+> }
+  .
+>
+> /// <summary>A type that can format a value.</summary>
+  DDD DDDDDDDDDD DDDD DDDD DDD DDDDDD D DDDDDDDDDDDDDDDD
+~ iii iUUUUUUUii iiii iiii iii iiiiii i iiiiiiiiUUUUUUUi
+> /// <typeparam name="T">The type of the value.</typeparam>
+  DDD DDDDDDDDDD DDDD.TTTDDDD DDDD DD DDD DDDDDDDDDDDDDDDDDD
+~ iii iUUUUUUUUU iiii iiiiiii iiii ii iii iiiiiiiiUUUUUUUUUi
+> public interface IPrintable<T>
+  RRRRRR RRRRRRRRR IIIIIIIIII.I.
+~                  bbbbbbbbbb b
+> {
+  .
+>   /// <summary>Formats a value.</summary>
+    DDD DDDDDDDDDDDDDDDD D DDDDDDDDDDDDDDDD
+~   iii iUUUUUUUiiiiiiii i iiiiiiiiUUUUUUUi
+>   /// <param name="value">The value to format.</param>
+    DDD DDDDDD DDDD.TTTTTTTDDDD DDDDD DD DDDDDDDDDDDDDDD
+~   iii iUUUUU iiii iiiiiiiiiii iiiii ii iiiiiiiiiUUUUUi
+>   /// <returns>The formatted text.</returns>
+    DDD DDDDDDDDDDDD DDDDDDDDD DDDDDDDDDDDDDDD
+~   iii iUUUUUUUiiii iiiiiiiii iiiiiiiUUUUUUUi
+>   string Print(T value);
+    RRRRRR GGGGG.B OOOOO..
+~                b
+> }
+  .
+>
+> /// <summary>An immutable user record.</summary>
+  DDD DDDDDDDDDDD DDDDDDDDD DDDD DDDDDDDDDDDDDDDDD
+~ iii iUUUUUUUiii iiiiiiiii iiii iiiiiiiiiUUUUUUUi
+> public record User(int Id, string Name, Status? Status);
+  RRRRRR RRRRRR BBBB.RRR OO. RRRRRR OOOO. BBBBBB. OOOOOO..
+~               bbbb                      bbbbbb
+>
+> public abstract class Base { }
+  RRRRRR RRRRRRRR RRRRR BBBB . .
+~                       bbbb
+>
+> /// <summary>Sample class for <b>Monokai Kai</b> with <i>italic</i> and <c>code</c> text.</summary>
+  DDD DDDDDDDDDDDDDDD DDDDD DDD DDDDDDDDDD DDDDDDD DDDD DDDDDDDDDDDDD DDD DDDDDDDDDDD DDDDDDDDDDDDDDD
+~ iii iUUUUUUUiiiiiii iiiii iii iUiiiiiiii iiiiiUi iiii iUiiiiiiiiiUi iii iUiiiiiiiUi iiiiiiiUUUUUUUi
+> /// <seealso href="https://example.com"/>
+  DDD DDDDDDDD DDDD.TTTTTTTTTTTTTTTTTTTTTDD
+~ iii iUUUUUUU iiii iiiiiiiiiiiiiiiiiiiiiii
+> public sealed class Example<T> : Base, IPrintable<T>
+  RRRRRR RRRRRR RRRRR BBBBBBB.I. . BBBB. BBBBBBBBBB.B.
+~                     bbbbbbb b    bbbb  bbbbbbbbbb b
+> {
+  .
+>   public const int MaxCount = 0xff;
+    RRRRRR RRRRR RRR bbbbbbbb R PPPP.
+>   public const string Version = "1.2.3";
+    RRRRRR RRRRR RRRRRR bbbbbbb R YYYYYYY.
+>   public static int Count { get; private set; }
+    RRRRRR RRRRRR RRR bbbbb . RRR. RRRRRRR RRR. .
+>   private readonly string name;
+    RRRRRRR RRRRRRRR RRRRRR bbbb.
+>
+>   public Example(string name)
+    RRRRRR GGGGGGG.RRRRRR OOOO.
+>   {
+    .
+>     this.name = name;
+      RRRR.bbbb R .....
+>     Count++;
+      .....RR.
+>   }
+    .
+>
+>   public string Print(T value)
+    RRRRRR RRRRRR GGGGG.B OOOOO.
+~                       b
+>   {
+    .
+>     var pattern = new Regex(@"^v?(\d+)\.[0-9a-z]+$", RegexOptions.IgnoreCase);
+      RRR ....... R RRR BBBBB.YYYYYYYYYYYYYYYYYYYYYYY. .............bbbbbbbbbb..
+~                       bbbbb
+>     var label = pattern.IsMatch(Version) ? "valid" : "invalid";
+      RRR ..... R ........GGGGGGG......... R YYYYYYY R YYYYYYYYY.
+>     return $"{this.name}: {value} ({label}, {1.5e-3f})\n";
+      RRRRRR YYRRRRR.bbbbRY R.....R YR.....RY RPPPPRPRRYPPY.
+>   }
+    .
+>
+>   /// <summary>Prints a value.</summary>
+    DDD DDDDDDDDDDDDDDD D DDDDDDDDDDDDDDDD
+~   iii iUUUUUUUiiiiiii i iiiiiiiiUUUUUUUi
+>   [Obsolete("Use Print instead.")]
+    .BBBBBBBB.YYYY YYYYY YYYYYYYYY..
+~    bbbbbbbb
+>   public void LegacyPrint(T value) => Console.WriteLine(Print(value));
+    RRRRRR RRRR GGGGGGGGGGG.B OOOOO. RR ........GGGGGGGGG.GGGGG.........
+~                           b
+>
+>   public static Example<User> Create() => new("Example".ToLowerInvariant());
+    RRRRRR RRRRRR BBBBBBB.BBBB. GGGGGG.. RR RRR.YYYYYYYYY.GGGGGGGGGGGGGGGG....
+~                 bbbbbbb bbbb
+> }
+  .
+>
+> public static class Program
+  RRRRRR RRRRRR RRRRR BBBBBBB
+~                     bbbbbbb
+> {
+  .
+>   public static void Main()
+    RRRRRR RRRRRR RRRR GGGG..
+>   {
+    .
+>     // Line comment: https://example.com
+      CC CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+>     var user = new User(1, "Kai", Status.Active);
+      RRR .... R RRR BBBB.P. YYYYY. .......bbbbbb..
+~                    bbbb
+>     var example = Example<User>.Create();
+      RRR ....... R ........BBBB..GGGGGG...
+~                           bbbb
+>     foreach (var id in Array.FindAll(new[] { 1, 2, 3 }, n => n % 2 != 0))
+      RRRRRRR .RRR .. RR ......GGGGGGG.RRR.. . P. P. P .. O RR . R P RR P..
+>     {
+      .
+>       example.LegacyPrint(user with { Id = id });
+        ........GGGGGGGGGGG..... RRRR . .. R .. ...
+>     }
+      .
+>     Console.WriteLine(string.Join(" ", user.Status, null, true, Math.Max(Example<User>.MaxCount, Example<User>.Count)));
+      ........GGGGGGGGG.RRRRRR.GGGG.Y Y. .....bbbbbb. RRRR. RRRR. .....GGG.........BBBB..bbbbbbbb. ........BBBB..bbbbb....
+~                                                                                  bbbb                    bbbb
+>   }
+    .
+> }
+  .

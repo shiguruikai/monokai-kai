@@ -1,0 +1,46 @@
+> # syntax=docker/dockerfile:1
+  C CCCCCCCCCCCCCCCCCCCCCCCCCC
+> # Line comment: https://example.com
+  C CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+> ARG NODE_VERSION=24
+  RRR ...............
+>
+> FROM node:${NODE_VERSION}-alpine AS build
+  RRRR ........................... RR .....
+> WORKDIR /app
+  RRRRRRR ....
+> COPY . .
+  RRRR . .
+> RUN corepack enable \
+  RRR ........ ...... .
+>   && pnpm install --frozen-lockfile \
+    .. .... ....... ................. .
+>   && pnpm run build
+    .. .... ... .....
+>
+> FROM node:${NODE_VERSION}-alpine
+  RRRR ...........................
+> LABEL org.opencontainers.image.title="Monokai Kai" \
+  RRRRR ...............................YYYYYYYY YYYY .
+>   org.opencontainers.image.version="1.2.3"
+    .................................YYYYYYY
+> ENV NODE_ENV=production \
+  RRR ................... .
+>   PORT=8080
+    .........
+> WORKDIR /app
+  RRRRRRR ....
+> COPY --from=build --chown=node:node /app/dist ./dist
+  RRRR ............ ................. ......... ......
+> USER node
+  RRRR ....
+> EXPOSE ${PORT}
+  RRRRRR .......
+> HEALTHCHECK --interval=30s --timeout=3s \
+  RRRRRRRRRRR .............. ............ .
+>   CMD wget -qO- "http://localhost:${PORT}/health" || exit 1
+    RRR .... .... YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY .. .... .
+> ENTRYPOINT ["node", "dist/main.js"]
+  RRRRRRRRRR .YYYYYY. YYYYYYYYYYYYYY.
+> CMD ["start"]
+  RRR .YYYYYYY.

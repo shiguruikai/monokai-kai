@@ -1,0 +1,58 @@
+> {
+  .
+>   "name": "Monokai Kai",
+    bbbbbb. YYYYYYYY YYYY.
+>   "version": "1.2.3",
+    bbbbbbbbb. YYYYYYY.
+>   "private": true,
+    bbbbbbbbb. RRRR.
+>   "maxCount": 255,
+    bbbbbbbbbb. PPP.
+>   "ratio": 1.5e-3,
+    bbbbbbb. PPPPPP.
+>   "homepage": "https://example.com",
+    bbbbbbbbbb. YYYYYYYYYYYYYYYYYYYYY.
+>   "released": "2026-05-14T10:51:09+09:00",
+    bbbbbbbbbb. YYYYYYYYYYYYYYYYYYYYYYYYYYY.
+>   "description": "A dark theme\nwith \"Monokai\" colors.",
+    bbbbbbbbbbbbb. YY YYYY YYYYYPPYYYY PPYYYYYYYPP YYYYYYYY.
+>   "tags": [
+    bbbbbb. .
+>     "dark",
+      YYYYYY.
+>     "monokai"
+      YYYYYYYYY
+>   ],
+    ..
+>   "defaults": {
+    bbbbbbbbbb. .
+>     "status": "active"
+      bbbbbbbb. YYYYYYYY
+>   },
+    ..
+>   "users": [
+    bbbbbbb. .
+>     {
+      .
+>       "id": 1,
+        bbbb. P.
+>       "name": "Kai",
+        bbbbbb. YYYYY.
+>       "status": "active"
+        bbbbbbbb. YYYYYYYY
+>     },
+      ..
+>     {
+      .
+>       "id": 2,
+        bbbb. P.
+>       "name": "Legacy",
+        bbbbbb. YYYYYYYY.
+>       "status": null
+        bbbbbbbb. RRRR
+>     }
+      .
+>   ]
+    .
+> }
+  .

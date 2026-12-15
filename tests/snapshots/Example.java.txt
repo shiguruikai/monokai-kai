@@ -1,0 +1,181 @@
+> /*
+  DD
+~ ii
+>  * Block comment: https://example.com/docs
+   D DDDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD
+~  i iiiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+> package example;
+  RRRRRRR ........
+>
+> import java.util.*;
+  RRRRRR ..........R.
+> import java.util.regex.Pattern;
+  RRRRRR ........................
+>
+> /** Status of a {@link User}. */
+  DDD DDDDDD DD D DDDDDD DDDDDD DD
+~ iii iiiiii ii i iiiiii iiiiii ii
+> enum Status {
+  RRRR BBBBBB .
+~      BBBBBB
+>     ACTIVE,
+      PPPPPP.
+~     BBBBBB
+>     /** @deprecated Use {@link #ACTIVE} instead. */
+      DDD DDDDDDDDDDD DDD DDDDDD DDDDDDDD DDDDDDDD DD
+~     iii UUUUUUUUUUU iii iiiiii iiiiiiii iiiiiiii ii
+>     @Deprecated
+      .PPPPPPPPPP
+~      BBBBBBBBBB
+>     LEGACY
+      ......
+> }
+  .
+>
+> /**
+  DDD
+~ iii
+>  * A type that can format a value.
+   D D DDDD DDDD DDD DDDDDD D DDDDDD
+~  i i iiii iiii iii iiiiii i iiiiii
+>  * @param <T> The type of the value.
+   D DDDDDD TTT DDD DDDD DD DDD DDDDDD
+~  i UUUUUU iii iii iiii ii iii iiiiii
+>  */
+   DD
+~  ii
+> @FunctionalInterface
+  AAAAAAAAAAAAAAAAAAAA
+> interface Printable<T> {
+  RRRRRRRRR BBBBBBBBB.B. .
+~           bbbbbbbbb b
+>     /**
+      DDD
+~     iii
+>      * Formats a value.
+       D DDDDDDD D DDDDDD
+~      i iiiiiii i iiiiii
+>      * @param value The value to format.
+       D DDDDDD TTTTT DDD DDDDD DD DDDDDDD
+~      i UUUUUU iiiii iii iiiii ii iiiiiii
+>      * @return The formatted text.
+       D DDDDDDD DDD DDDDDDDDD DDDDD
+~      i UUUUUUU iii iiiiiiiii iiiii
+>      */
+       DD
+~      ii
+>     String print(T value);
+      BBBBBB GGGGG.B OOOOO..
+~     bbbbbb       b
+> }
+  .
+>
+> /** An immutable user record. */
+  DDD DD DDDDDDDDD DDDD DDDDDDD DD
+~ iii ii iiiiiiiii iiii iiiiiii ii
+> record User(int id, String name, Status status) {}
+  RRRRRR BBBB.RRR ... BBBBBB ..... BBBBBB ....... ..
+~        bbbb         bbbbbb       bbbbbb
+>
+> abstract class Base {}
+  RRRRRRRR RRRRR BBBB ..
+~                bbbb
+>
+> /**
+  DDD
+~ iii
+>  * Sample class for <b>Monokai Kai</b> with <i>italic</i> and {@code code} text.
+   D DDDDDD DDDDD DDD DDDDDDDDDD DDDDDDD DDDD DDDDDDDDDDDDD DDD DDDDDD DDDDD DDDDD
+~  i iiiiii iiiii iii iiiiiiiiii iiiiiii iiii iiiiiiiiiiiii iii iiiiii iiiii iiiii
+>  * @see <a href="https://example.com">example.com</a>
+   D DDDD DD DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+~  i UUUU ii iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+> public class Example<T> extends Base implements Printable<T> {
+  RRRRRR RRRRR BBBBBBB.B. RRRRRRR BBBB RRRRRRRRRR BBBBBBBBB.B. .
+~              bbbbbbb b          bbbb            bbbbbbbbb b
+>     public static final int MAX_COUNT = 0xff;
+      RRRRRR RRRRRR RRRRR RRR ......... R PPPP.
+>     public static final String VERSION = "1.2.3";
+      RRRRRR RRRRRR RRRRR BBBBBB ....... R YYYYYYY.
+~                         bbbbbb
+>     static int count = 0;
+      RRRRRR RRR ..... R P.
+>     private final String name;
+      RRRRRRR RRRRR BBBBBB .....
+~                   bbbbbb
+>
+>     public Example(String name) {
+      RRRRRR GGGGGGG.BBBBBB OOOO. .
+~                    bbbbbb
+>         this.name = name;
+          RRRR.bbbb R .....
+>         count++;
+          .....RR.
+>     }
+      .
+>
+>     @Override
+      AAAAAAAAA
+>     public String print(T value) {
+      RRRRRR BBBBBB GGGGG.B OOOOO. .
+~            bbbbbb       b
+>         var pattern = Pattern.compile("^v?(\\d+)\\.[0-9a-z]+$", Pattern.CASE_INSENSITIVE);
+          RRR ....... R ........GGGGGGG.YYYYYPPYYYPPYYYYYYYYYYYY. ........bbbbbbbbbbbbbbbb..
+>         String label = pattern.matcher(VERSION).matches() ? "valid" : "invalid";
+          BBBBBB ..... R ........GGGGGGG..........GGGGGGG.. R YYYYYYY R YYYYYYYYY.
+~         bbbbbb
+>         return String.format("%s: %s (%s, %s)\n", this.name, value, label, 1.5e-3f);
+          RRRRRR .......GGGGGG.YYYY YY YYYY YYYPPY. RRRR.bbbb. ...... ...... PPPPPPP..
+>     }
+      .
+>
+>     /** @deprecated Use {@link #print(Object)} instead. */
+      DDD DDDDDDDDDDD DDD DDDDDD DTTTTTTTTTTTTTD DDDDDDDD DD
+~     iii UUUUUUUUUUU iii iUUUUU iiiiiiiiiiiiiii iiiiiiii ii
+>     @Deprecated(since = "1.2.3")
+      AAAAAAAAAAA.OOOOO R YYYYYYY.
+>     public void legacyPrint(T value) {
+      RRRRRR RRRR GGGGGGGGGGG.B OOOOO. .
+~                             b
+>         System.out.println(print(value));
+          .......bbb.GGGGGGG.GGGGG.........
+>     }
+      .
+>
+>     public static Example<User> create() {
+      RRRRRR RRRRRR BBBBBBB.BBBB. GGGGGG.. .
+~                   bbbbbbb bbbb
+>         return new Example<>("Example".toLowerCase(Locale.ROOT));
+          RRRRRR RRR BBBBBBB...YYYYYYYYY.GGGGGGGGGGG........bbbb...
+~                    bbbbbbb
+>     }
+      .
+>
+>     public static void main(String[] args) {
+      RRRRRR RRRRRR RRRR GGGG.BBBBBB.. OOOO. .
+~                             bbbbbb
+>         // Line comment: https://example.com
+          CC CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+>         var user = new User(1, "Kai", Status.ACTIVE);
+          RRR .... R RRR GGGG.P. YYYYY. .......bbbbbb..
+>         Example<User> example = create();
+          BBBBBBB.BBBB. ....... R GGGGGG...
+~         bbbbbbb bbbb
+>         for (int id : List.of(1, 2, 3).stream().filter(n -> n % 2 != 0).mapToInt(Integer::intValue).toArray()) {
+          RRR .RRR .. R .....GG.P. P. P..GGGGGG...GGGGGG.. RR . R P RR P..GGGGGGGG........RR..........GGGGGGG... .
+>             example.legacyPrint(new User(id, user.name(), user.status()));
+              ........GGGGGGGGGGG.RRR GGGG.... .....GGGG... .....GGGGGG.....
+>         }
+          .
+>         System.out.println(Arrays.asList(user.status(), null, true, Math.max(MAX_COUNT, count)));
+          .......bbb.GGGGGGG........GGGGGG......GGGGGG... RRRR. RRRR. .....GGG........... .........
+>     }
+      .
+> }
+  .

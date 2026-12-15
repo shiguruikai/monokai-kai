@@ -1,0 +1,70 @@
+> import { useState } from "react";
+  RRRRRR . ........ . RRRR YYYYYYY.
+> import { Status, type User } from "./example";
+  RRRRRR . ....... RRRR .... . RRRR YYYYYYYYYYY.
+>
+> interface UserListProps {
+  RRRRRRRRR IIIIIIIIIIIII .
+~           bbbbbbbbbbbbb
+>   users: readonly User[];
+    bbbbbR RRRRRRRR BBBB...
+~                   bbbb
+>   title?: string;
+    bbbbbRR RRRRRR.
+> }
+  .
+>
+> /** Renders a list of users. */
+  DDD DDDDDDD D DDDD DD DDDDDD DD
+~ iii iiiiiii i iiii ii iiiiii ii
+> export function UserList({ users, title = "Users" }: UserListProps) {
+  RRRRRR RRRRRRRR GGGGGGGG.. OOOOO. OOOOO R YYYYYYY .R BBBBBBBBBBBBB. .
+~                                                      bbbbbbbbbbbbb
+>   const [selected, setSelected] = useState<number | null>(null);
+    RRRRR .PPPPPPPP. PPPPPPPPPPP. R GGGGGGGG.RRRRRR R RRRR..RRRR..
+>   return (
+    RRRRRR .
+>     <>
+      <<
+>       <h2 className="card__title" aria-live="polite">{title}</h2>
+        <II bbbbbbbbbRYYYYYYYYYYYYY bbbbbbbbbRYYYYYYYY<R.....R<<II<
+~        bb                                                     bb
+>       <ul id="app" data-count={users.length}>
+        <II bbRYYYYY bbbbbbbbbbRR......bbbbbbR<
+~        bb
+>         {users.map((user) => (
+          R......GGG..OOOO. RR .
+>           <li key={user.id} onClick={() => setSelected(user.id)}>
+            <II bbbRR.....bbR bbbbbbbRR.. RR GGGGGGGGGGG......bb.R<
+~            bb
+>             {user.name}
+              R.....bbbbR
+>             {user.status === Status.Active && <Badge {...user} />}
+              R.....bbbbbb RRR .......bbbbbb RR <BBBBB RRRR....R <<R
+~                                                bbbbb
+>           </li>
+            <<II<
+~             bb
+>         ))}
+          ..R
+>       </ul>
+        <<II<
+~         bb
+>       {selected !== null ? <p>Selected: {selected}</p> : <hr />}
+        R........ RRR RRRR R <I<......... R........R<<I< R <II <<R
+~                             b                       b     bb
+>     </>
+      <<<
+>   );
+    ..
+> }
+  .
+>
+> function Badge({ name }: User) {
+  RRRRRRRR GGGGG.. OOOO .R BBBB. .
+~                          bbbb
+>   return <span className="badge">{name.toUpperCase()}</span>;
+    RRRRRR <IIII bbbbbbbbbRYYYYYYY<R.....GGGGGGGGGGG..R<<IIII<.
+~           bbbb                                         bbbb
+> }
+  .

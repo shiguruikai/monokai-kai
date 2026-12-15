@@ -1,0 +1,52 @@
+> # Project configuration: https://example.com
+  C CCCCCCC CCCCCCCCCCCCCC CCCCCCCCCCCCCCCCCCC
+> name = "Monokai Kai"
+  bbbb R YYYYYYYY YYYY
+> version = "1.2.3"
+  bbbbbbb R YYYYYYY
+> private = true
+  bbbbbbb R RRRR
+> maxCount = 255
+  bbbbbbbb R PPP
+> ratio = 1.5e-3
+  bbbbb R PPPPPP
+> homepage = 'https://example.com' # literal string
+  bbbbbbbb R YYYYYYYYYYYYYYYYYYYYY C CCCCCCC CCCCCC
+> released = 2026-05-14T10:51:09+09:00
+  bbbbbbbb R PPPPPPPPPPPPPPPPPPPPPPPPP
+> description = """
+  bbbbbbbbbbb R YYY
+> A dark theme
+  Y YYYY YYYYY
+> with \"Monokai\" colors."""
+  YYYY PPYYYYYYYPP YYYYYYYYYY
+> tags = [
+  bbbb R .
+>   "dark",
+    YYYYYY.
+>   "monokai",
+    YYYYYYYYY.
+> ]
+  .
+> defaults = { status = "active" }
+  bbbbbbbb R . bbbbbb R YYYYYYYY .
+>
+> [[users]]
+  ..BBBBB..
+~   bbbbb
+> id = 1
+  bb R P
+> name = "Kai"
+  bbbb R YYYYY
+> status = "active"
+  bbbbbb R YYYYYYYY
+>
+> [[users]]
+  ..BBBBB..
+~   bbbbb
+> id = 2
+  bb R P
+> name = "Legacy"
+  bbbb R YYYYYYYY
+> # status is omitted: TOML has no null.
+  C CCCCCC CC CCCCCCCC CCCC CCC CC CCCCC

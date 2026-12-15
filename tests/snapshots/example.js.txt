@@ -1,0 +1,201 @@
+> /*
+  DD
+~ ii
+>  * Block comment: https://example.com/docs
+   D DDDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD
+~  i iiiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+>
+> /**
+  DDD
+~ iii
+>  * Sample module for **Monokai Kai** with *italic* and `code` text.
+   D DDDDDD DDDDDD DDD DDDDDDDDD DDDDD DDDD DDDDDDDD DDD DDDDDD DDDDD
+~  i iiiiii iiiiii iii iiiiiiiii iiiii iiii iiiiiiii iii iiiiii iiiii
+>  * @module example
+   D DDDDDDD TTTTTTT
+~  i UUUUUUU iiiiiii
+>  * @see https://example.com
+   D DDDD TTTTTTTTTTTTTTTTTTT
+~  i UUUU iiiiiiiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+> import * as path from "node:path";
+  RRRRRR R RR .... RRRR YYYYYYYYYYY.
+>
+> export const MAX_COUNT = 0xff;
+  RRRRRR RRRRR PPPPPPPPP R PPPP.
+>
+> /**
+  DDD
+~ iii
+>  * Status of a {@link User}.
+   D DDDDDD DD D DDDDDD TTTTDD
+~  i iiiiii ii i iUUUUU iiiiii
+>  * @enum {string}
+   D DDDDD DTTTTTTD
+~  i UUUUU iiiiiiii
+>  */
+   DD
+~  ii
+> export const Status = Object.freeze({
+  RRRRRR RRRRR PPPPPP R .......GGGGGG..
+>   Active: "active",
+    bbbbbbR YYYYYYYY.
+>   /** @deprecated Use {@link Status.Active} instead. */
+    DDD DDDDDDDDDDD DDD DDDDDD TTTTTTTTTTTTTD DDDDDDDD DD
+~   iii UUUUUUUUUUU iii iUUUUU iiiiiiiiiiiiii iiiiiiii ii
+>   Legacy: "legacy",
+    bbbbbbR YYYYYYYY.
+> });
+  ...
+>
+> /**
+  DDD
+~ iii
+>  * A type that can format a value.
+   D D DDDD DDDD DDD DDDDDD D DDDDDD
+~  i i iiii iiii iii iiiiii i iiiiii
+>  * @template T
+   D DDDDDDDDD T
+~  i UUUUUUUUU i
+>  * @typedef {object} Printable
+   D DDDDDDDD DTTTTTTD TTTTTTTTT
+~  i UUUUUUUU iiiiiiii iiiiiiiii
+>  * @property {(value: T) => string} print - Formats a value.
+   D DDDDDDDDD DTTTTTTT TT TT TTTTTTD TTTTT D DDDDDDD D DDDDDD
+~  i UUUUUUUUU iiiiiiii ii ii iiiiiii iiiii i iiiiiii i iiiiii
+>  */
+   DD
+~  ii
+>
+> /**
+  DDD
+~ iii
+>  * An immutable user record.
+   D DD DDDDDDDDD DDDD DDDDDDD
+~  i ii iiiiiiiii iiii iiiiiii
+>  * @typedef {Readonly<{ id: number, name: string, status?: string }>} User
+   D DDDDDDDD DTTTTTTTTTT TTT TTTTTTT TTTTT TTTTTTT TTTTTTTT TTTTTT TTD TTTT
+~  i UUUUUUUU iiiiiiiiiii iii iiiiiii iiiii iiiiiii iiiiiiii iiiiii iii iiii
+>  */
+   DD
+~  ii
+>
+> class Base {}
+  RRRRR BBBB ..
+~       bbbb
+>
+> /**
+  DDD
+~ iii
+>  * @template T
+   D DDDDDDDDD T
+~  i UUUUUUUUU i
+>  * @implements {Printable<T>}
+   D DDDDDDDDDDD DTTTTTTTTTTTTD
+~  i UUUUUUUUUUU iiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+> export class Example extends Base {
+  RRRRRR RRRRR BBBBBBB RRRRRRR BBBB .
+~              bbbbbbb         bbbb
+>   static VERSION = "1.2.3";
+    RRRRRR bbbbbbb R YYYYYYY.
+>   static count = 0;
+    RRRRRR bbbbb R P.
+>   #name;
+    bbbbb.
+>
+>   /** @param {string} name */
+    DDD DDDDDD DTTTTTTD TTTT DD
+~   iii UUUUUU iiiiiiii iiii ii
+>   constructor(name) {
+    RRRRRRRRRRR.OOOO. .
+>     super();
+      RRRRR...
+>     this.#name = name;
+      RRRR.bbbbb R .....
+>     Example.count++;
+      ........bbbbbRR.
+>   }
+    .
+>
+>   /**
+    DDD
+~   iii
+>    * Formats a value.
+     D DDDDDDD D DDDDDD
+~    i iiiiiii i iiiiii
+>    * @param {T} value - The value to format.
+     D DDDDDD DTD TTTTT D DDD DDDDD DD DDDDDDD
+~    i UUUUUU iii iiiii i iii iiiii ii iiiiiii
+>    * @returns {string} The formatted text.
+     D DDDDDDDD DTTTTTTD DDD DDDDDDDDD DDDDD
+~    i UUUUUUUU iiiiiiii iii iiiiiiiii iiiii
+>    */
+     DD
+~    ii
+>   print(value) {
+    GGGGG.OOOOO. .
+>     const pattern = /^v?(\d+)\.[0-9a-z]+$/i;
+      RRRRR PPPPPPP R RBYG.PPG.OO.YYYYYY.GBRR.
+>     const label = pattern.test(Example.VERSION) ? "valid" : "invalid";
+      RRRRR PPPPP R ........GGGG.........PPPPPPP. R YYYYYYY R YYYYYYYYY.
+>     return `${this.#name}: ${value} (${label}, ${1.5e-3})\n`;
+      RRRRRR RRRRRRR.bbbbbRY RR.....R YRR.....RY RRPPPPPPRYPPR.
+>   }
+    .
+>
+>   /**
+    DDD
+~   iii
+>    * @param {T} value
+     D DDDDDD DTD TTTTT
+~    i UUUUUU iii iiiii
+>    * @deprecated Use {@link Example#print} instead.
+     D DDDDDDDDDDD DDD DDDDDD TTTTTTTTTTTTTD DDDDDDDD
+~    i UUUUUUUUUUU iii iUUUUU iiiiiiiiiiiiii iiiiiiii
+>    */
+     DD
+~    ii
+>   legacyPrint(value) {
+    GGGGGGGGGGG.OOOOO. .
+>     console.log(this.print(value));
+      ........GGG.RRRR.GGGGG.........
+>   }
+    .
+>
+>   /** @returns {Example<User>} */
+    DDD DDDDDDDD DTTTTTTTTTTTTTD DD
+~   iii UUUUUUUU iiiiiiiiiiiiiii ii
+>   static create() {
+    RRRRRR GGGGGG.. .
+>     return new Example(path.basename("/tmp/example"));
+      RRRRRR RRR GGGGGGG......GGGGGGGG.YYYYYYYYYYYYYY...
+>   }
+    .
+> }
+  .
+>
+> // Line comment: https://example.com
+  CC CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+> /** @type {User} */
+  DDD DDDDD DTTTTD DD
+~ iii UUUUU iiiiii ii
+> const user = { id: 1, name: "Kai", status: Status.Active };
+  RRRRR PPPP R . bbR P. bbbbR YYYYY. bbbbbbR .......bbbbbb ..
+> const example = Example.create();
+  RRRRR PPPPPPP R ........GGGGGG...
+> for (const id of [1, 2, 3].filter((n) => n % 2 !== 0)) {
+  RRR .RRRRR PP RR .P. P. P..GGGGGG..O. RR . R P RRR P.. .
+>   example.legacyPrint({ ...user, id });
+    ........GGGGGGGGGGG.. RRR..... .. ...
+> }
+  .
+> console.log(user.status?.toUpperCase() ?? null, Math.max(MAX_COUNT, Example.count), true, undefined, 1n);
+  ........GGG......bbbbbbRRGGGGGGGGGGG.. RR RRRR. .....GGG.PPPPPPPPP. ........bbbbb.. RRRR. RRRRRRRRR. PR..

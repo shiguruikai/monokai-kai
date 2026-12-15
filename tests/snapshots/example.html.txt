@@ -1,0 +1,97 @@
+> <!DOCTYPE html>
+  <<IIIIIII bbbb<
+~   bbbbbbb
+> <html lang="en">
+  <IIII bbbbRYYYY<
+~  bbbb
+> <head>
+  <IIII<
+~  bbbb
+>   <meta charset="UTF-8">
+    <IIII bbbbbbbRYYYYYYY<
+~    bbbb
+>   <title>Monokai Kai 1.2.3</title>
+    <IIIII<....... ... .....<<IIIII<
+~    bbbbb                    bbbbb
+>   <!-- Comment: https://example.com/docs -->
+    DDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD DDD
+~   iiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii iii
+>   <link rel="stylesheet" href="example.css">
+    <IIII bbbRYYYYYYYYYYYY bbbbRYYYYYYYYYYYYY<
+~    bbbb
+>   <style>
+    <IIIII<
+~    bbbbb
+>     .card { max-width: 50%; }
+      .GGGG . bbbbbbbbbR PPR. .
+~      bbbb
+>   </style>
+    <<IIIII<
+~     bbbbb
+> </head>
+  <<IIII<
+~   bbbb
+> <body>
+  <IIII<
+~  bbbb
+>   <main id="app">
+    <IIII bbRYYYYY<
+~    bbbb
+>     <h1>Monokai Kai <small>1.2.3</small></h1>
+      <II<....... ... <IIIII<.....<<IIIII<<<II<
+~      bb              bbbbb        bbbbb   bb
+>     <example-card class="card" data-id="1" aria-label="User Kai">
+      <BBBBBBBBBBBB bbbbbRYYYYYY bbbbbbbRYYY bbbbbbbbbbRYYYYY YYYY<
+~      bbbbbbbbbbbb
+>       <h2 class="card__title">Kai</h2>
+        <II bbbbbRYYYYYYYYYYYYY<...<<II<
+~        bb                          bb
+>       <p>Status: <strong>active</strong>, tags: <em>dark</em>, <em>monokai</em></p>
+        <I<....... <IIIIII<......<<IIIIII<. ..... <II<....<<II<. <II<.......<<II<<<I<
+~        b          bbbbbb         bbbbbb          bb       bb    bb          bb   b
+>       <a href="https://example.com" target="_blank">Homepage</a>
+        <I bbbbRYYYYYYYYYYYYYYYYYYYYY bbbbbbRYYYYYYYY<........<<I<
+~        b                                                      b
+>     </example-card>
+      <<BBBBBBBBBBBB<
+~       bbbbbbbbbbbb
+>     <form action="/users" method="post">
+      <IIII bbbbbbRYYYYYYYY bbbbbbRYYYYYY<
+~      bbbb
+>       <label for="name">Name</label>
+        <IIIII bbbRYYYYYY<....<<IIIII<
+~        bbbbb                  bbbbb
+>       <input type="text" id="name" name="name" placeholder="Legacy" required>
+        <IIIII bbbbRYYYYYY bbRYYYYYY bbbbRYYYYYY bbbbbbbbbbbRYYYYYYYY bbbbbbbb<
+~        bbbbb
+>       <button type="submit" disabled>Save</button>
+        <IIIIII bbbbRYYYYYYYY bbbbbbbb<....<<IIIIII<
+~        bbbbbb                              bbbbbb
+>     </form>
+      <<IIII<
+~       bbbb
+>   </main>
+    <<IIII<
+~     bbbb
+>   <p>&copy; 2026 Monokai Kai</p>
+    <I<PPPPPP .... ....... ...<<I<
+~    b                          b
+>   <script src="example.js" defer></script>
+    <IIIIII bbbRYYYYYYYYYYYY bbbbb<<<IIIIII<
+~    bbbbbb                          bbbbbb
+>   <script>
+    <IIIIII<
+~    bbbbbb
+>     const MAX_COUNT = 0xff;
+      RRRRR PPPPPPPPP R PPPP.
+>     document.querySelector("#app")?.setAttribute("data-max", `${MAX_COUNT}`);
+      .........GGGGGGGGGGGGG.YYYYYY.RRGGGGGGGGGGGG.YYYYYYYYYY. RRRPPPPPPPPPRR..
+>   </script>
+    <<IIIIII<
+~     bbbbbb
+> </body>
+  <<IIII<
+~   bbbb
+> </html>
+  <<IIII<
+~   bbbb

@@ -1,0 +1,186 @@
+> /*
+  DD
+~ ii
+>  * Block comment: https://example.com/docs
+   D DDDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD
+~  i iiiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+> package example
+  RRRRRRR .......
+>
+> import groovy.transform.*
+  RRRRRR ..................
+> import java.nio.file.Paths
+  RRRRRR ...................
+>
+> /** Status of a {@link User}. */
+  DDD DDDDDD DD D DDDDDD DDDDDD DD
+~ iii iiiiii ii i iiiiii iiiiii ii
+> enum Status {
+  RRRR BBBBBB .
+~      bbbbbb
+>   ACTIVE,
+    PPPPPP.
+~   BBBBBB
+>   /** @deprecated Use {@link #ACTIVE} instead. */
+    DDD DDDDDDDDDDD DDD DDDDDD DDDDDDDD DDDDDDDD DD
+~   iii iiiiiiiiiii iii iiiiii iiiiiiii iiiiiiii ii
+>   @Deprecated
+    AAAAAAAAAAA
+>   LEGACY
+    PPPPPP
+~   BBBBBB
+> }
+  .
+>
+> /**
+  DDD
+~ iii
+>  * A type that can format a value.
+   D D DDDD DDDD DDD DDDDDD D DDDDDD
+~  i i iiii iiii iii iiiiii i iiiiii
+>  * @param <T> The type of the value.
+   D DDDDDD DDD DDD DDDD DD DDD DDDDDD
+~  i iiiiii iii iii iiii ii iii iiiiii
+>  */
+   DD
+~  ii
+> interface Printable<T> {
+  RRRRRRRRR BBBBBBBBB... .
+~           bbbbbbbbb
+>   /**
+    DDD
+~   iii
+>    * Formats a value.
+     D DDDDDDD D DDDDDD
+~    i iiiiiii i iiiiii
+>    * @param value The value to format.
+     D DDDDDD DDDDD DDD DDDDD DD DDDDDDD
+~    i iiiiii iiiii iii iiiii ii iiiiiii
+>    * @return The formatted text.
+     D DDDDDDD DDD DDDDDDDDD DDDDD
+~    i iiiiiii iii iiiiiiiii iiiii
+>    */
+     DD
+~    ii
+>   String print(T value)
+    BBBBBB GGGGG.O OOOOO.
+~   bbbbbb
+> }
+  .
+>
+> /** An immutable user record. */
+  DDD DD DDDDDDDDD DDDD DDDDDDD DD
+~ iii ii iiiiiiiii iiii iiiiiii ii
+> @Immutable
+  AAAAAAAAAA
+> class User {
+  RRRRR BBBB .
+~       bbbb
+>   int id
+    RRR ..
+>   String name
+    BBBBBB ....
+~   bbbbbb
+>   Status status
+    BBBBBB ......
+~   bbbbbb
+> }
+  .
+>
+> abstract class Base {}
+  RRRRRRRR RRRRR BBBB ..
+~                bbbb
+>
+> /**
+  DDD
+~ iii
+>  * Sample class for <b>Monokai Kai</b> with <i>italic</i> and {@code code} text.
+   D DDDDDD DDDDD DDD DDDDDDDDDD DDDDDDD DDDD DDDDDDDDDDDDD DDD DDDDDD DDDDD DDDDD
+~  i iiiiii iiiii iii iiiiiiiiii iiiiiii iiii iiiiiiiiiiiii iii iiiiii iiiii iiiii
+>  * @see <a href="https://example.com">example.com</a>
+   D DDDD DD DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+~  i iiii ii iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+> class Example<T> extends Base implements Printable<T> {
+  RRRRR BBBBBBB... RRRRRRR BBBB RRRRRRRRRR BBBBBBBBBBBB .
+~       bbbbbbb            bbbb            bbbbbbbbbbbb
+>   static final int MAX_COUNT = 0xff
+    RRRRRR RRRRR RRR ......... R PPPP
+>   static final String VERSION = '1.2.3'
+    RRRRRR RRRRR BBBBBB ....... R YYYYYYY
+~                bbbbbb
+>   static int count = 0
+    RRRRRR RRR ..... R P
+>   private final String name
+    RRRRRRR RRRRR BBBBBB ....
+~                 bbbbbb
+>
+>   Example(String name) {
+    GGGGGGG.BBBBBB OOOO. .
+~           bbbbbb
+>     this.name = name
+      RRRR..... R ....
+>     count++
+      .....RR
+>   }
+    .
+>
+>   @Override
+    AAAAAAAAA
+>   String print(T value) {
+    BBBBBB GGGGG.O OOOOO. .
+~   bbbbbb
+>     def pattern = ~/(?i)^v?(\d+)\.[0-9a-z]+$/
+      RRR ....... R .YYYYYYYYYPPYYPPYYYYYYYYYYY
+>     def label = VERSION ==~ pattern ? 'valid' : 'invalid'
+      RRR ..... R ....... RRR ....... R YYYYYYY R YYYYYYYYY
+>     return "${this.name}: $value ($label, ${1.5e-3f})\n"
+      RRRRRR YRR.........RY ...... Y......Y RR.......RYPPY
+>   }
+    .
+>
+>   /** @deprecated Use {@link #print} instead. */
+    DDD DDDDDDDDDDD DDD DDDDDD DDDDDDD DDDDDDDD DD
+~   iii iiiiiiiiiii iii iiiiii iiiiiii iiiiiiii ii
+>   @Deprecated
+    AAAAAAAAAAA
+>   void legacyPrint(T value) {
+    RRRR GGGGGGGGGGG.O OOOOO. .
+>     println print(value)
+      GGGGGGG GGGGG.......
+>   }
+    .
+>
+>   static Example<User> create() { new Example<User>(Paths.get('/tmp/example').fileName.toString()) }
+    RRRRRR BBBBBBBBBBBBB GGGGGG.. . RRR BBBBBBBBBBBBB.BBBBB.GGG.YYYYYYYYYYYYYY...........GGGGGGGG... .
+~          bbbbbbbbbbbbb                bbbbbbbbbbbbb bbbbb
+>
+>   static void main(String[] args) {
+    RRRRRR RRRR GGGG.BBBBBB.. OOOO. .
+~                    bbbbbb
+>     // Line comment: https://example.com
+      CC CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+>     def user = new User(id: 1, name: 'Kai', status: Status.ACTIVE)
+      RRR .... R RRR BBBB.... P. ..... YYYYY. ....... BBBBBB........
+~                    bbbb                             bbbbbb
+>     def example = create()
+      RRR ....... R GGGGGG..
+>     for (id in [1, 2, 3].findAll { it % 2 != 0 }) {
+      RRR ... RR .P. P. P......... . .. R P RR P .. .
+>       example.legacyPrint(new User(id: id, name: user.name, status: user.status))
+        ........GGGGGGGGGGG.RRR BBBB.... ... ..... .......... ....... .............
+~                               bbbb
+>     }
+      .
+>     println([user.status, null, true, Math.max(MAX_COUNT, count)])
+      GGGGGGG.............. RRRR. RRRR. BBBB.GGG........... ........
+~                                       bbbb
+>   }
+    .
+> }
+  .

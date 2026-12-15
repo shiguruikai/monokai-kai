@@ -1,0 +1,52 @@
+> <!-- Comment: https://example.com/docs -->
+  DDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD DDD
+~ iiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii iii
+> <section class="card" [class.card--legacy]="user.status === Status.Legacy">
+  <IIIIIII bbbbbRYYYYYY YOOOOOOOOOOOOOOOOOOYRY.....bbbbbb RRR .......bbbbbbY<
+~  bbbbbbb
+>   <h2 class="card__title">{{ user.name | uppercase }} #{{ user.id }}</h2>
+    <II bbbbbRYYYYYYYYYYYYY<RR .....bbbb R GGGGGGGGG RR .RR .....bb RR<<II<
+~    bb                                                                 bb
+>   <input #nameInput [(ngModel)]="user.name" [disabled]="user.status === null">
+    <IIIII bbbbbbbbbb YYOOOOOOOYYRY.....bbbbY YOOOOOOOOYRY.....bbbbbb RRR RRRRY<
+~    bbbbb
+>   <button type="button" (click)="save(nameInput.value)">Save</button>
+    <IIIIII bbbbRYYYYYYYY YOOOOOYRYGGGG...........bbbbb.Y<....<<IIIIII<
+~    bbbbbb                                                     bbbbbb
+>
+>   @if (user.status) {
+    RRR ......bbbbbb. R
+>     <p>Status: {{ user.status }}</p>
+      <I<....... RR .....bbbbbb RR<<I<
+~      b                            b
+>   } @else {
+    R RRRRR R
+>     <p>No status</p>
+      <I<.. ......<<I<
+~      b            b
+>   }
+    R
+>
+>   <ul>
+    <II<
+~    bb
+>     @for (tag of tags; track tag) {
+      RRRR .PPP RR ..... RRRRR .... R
+>       <li>{{ tag }}</li>
+        <II<RR ... RR<<II<
+~        bb            bb
+>     }
+      R
+>   </ul>
+    <<II<
+~     bb
+>
+>   <app-user-card [user]="user" [maxCount]="MAX_COUNT"></app-user-card>
+    <BBBBBBBBBBBBB YOOOOYRY....Y YOOOOOOOOYRYPPPPPPPPPY<<<BBBBBBBBBBBBB<
+~    bbbbbbbbbbbbb                                        bbbbbbbbbbbbb
+>   <p>Updated: {{ updatedAt | date: "yyyy-MM-dd" }}, ratio: {{ 1.5e-3 }}, private: {{ true }}</p>
+    <I<........ RR ......... R GGGG. YYYYYYYYYYYY RR. ...... RR PPPPPP RR. ........ RR RRRR RR<<I<
+~    b                                                                                          b
+> </section>
+  <<IIIIIII<
+~   bbbbbbb

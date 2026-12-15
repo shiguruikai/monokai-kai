@@ -1,0 +1,181 @@
+> <?php
+  RRRRR
+> /*
+  DD
+~ ii
+>  * Block comment: https://example.com/docs
+   D DDDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD
+~  i iiiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+>
+> /**
+  DDD
+~ iii
+>  * Sample file for **Monokai Kai** with *italic* and `code` text.
+   D DDDDDD DDDD DDD DDDDDDDDD DDDDD DDDD DDDDDDDD DDD DDDDDD DDDDD
+~  i iiiiii iiii iii iiiiiiiii iiiii iiii iiiiiiii iii iiiiii iiiii
+>  * @see https://example.com
+   D DDDD DDDDDDDDDDDDDDDDDDD
+~  i UUUU iiiiiiiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+>
+> namespace MonokaiKai;
+  RRRRRRRRR ...........
+~           bbbbbbbbbb
+>
+> use function basename;
+  RRR RRRRRRRR BBBBBBBB.
+~              bbbbbbbb
+>
+> const MAX_COUNT = 0xff;
+  RRRRR PPPPPPPPP R PPPP.
+>
+> /** Status of a {@see User}. */
+  DDD DDDDDD DD D DDDDD DDDDDD DD
+~ iii iiiiii ii i iUUUU iiiiii ii
+> enum Status: string {
+  RRRR BBBBBBR RRRRRR .
+~      BBBBBB
+>   case Active = 'active';
+    RRRR PPPPPP R YYYYYYYY.
+~        BBBBBB
+>   /** @deprecated Use {@see Status::Active} instead. */
+    DDD DDDDDDDDDDD DDD DDDDD DDDDDDDDDDDDDDD DDDDDDDD DD
+~   iii UUUUUUUUUUU iii iUUUU iiiiiiiiiiiiiii iiiiiiii ii
+>   case Legacy = 'legacy';
+    RRRR PPPPPP R YYYYYYYY.
+~        BBBBBB
+> }
+  .
+>
+> /**
+  DDD
+~ iii
+>  * A type that can format a value.
+   D D DDDD DDDD DDD DDDDDD D DDDDDD
+~  i i iiii iiii iii iiiiii i iiiiii
+>  * @template T
+   D DDDDDDDDD D
+~  i iiiiiiiii i
+>  */
+   DD
+~  ii
+> interface Printable {
+  RRRRRRRRR IIIIIIIII .
+~           bbbbbbbbb
+>   /**
+    DDD
+~   iii
+>    * Formats a value.
+     D DDDDDDD D DDDDDD
+~    i iiiiiii i iiiiii
+>    * @param T $value The value to format.
+     D DDDDDD T DDDDDD DDD DDDDD DD DDDDDDD
+~    i UUUUUU i iiiiii iii iiiii ii iiiiiii
+>    * @return string The formatted text.
+     D DDDDDDD TTTTTT DDD DDDDDDDDD DDDDD
+~    i UUUUUUU iiiiii iii iiiiiiiii iiiii
+>    */
+     DD
+~    ii
+>   public function print(mixed $value): string;
+    RRRRRR RRRRRRRR GGGGG.RRRRR .......R RRRRRR.
+> }
+  .
+>
+> /** An immutable user record. */
+  DDD DD DDDDDDDDD DDDD DDDDDDD DD
+~ iii ii iiiiiiiii iiii iiiiiii ii
+> final readonly class User {
+  RRRRR RRRRRRRR RRRRR BBBB .
+~                      bbbb
+>   public function __construct(public int $id, public string $name, public ?Status $status) {}
+    RRRRRR RRRRRRRR GGGGGGGGGGG.RRRRRR RRR .... RRRRRR RRRRRR ...... RRRRRR RBBBBBB ........ ..
+~                                                                            bbbbbb
+>   public function __toString(): string { return $this->name; }
+    RRRRRR RRRRRRRR GGGGGGGGGG..R RRRRRR . RRRRRR .RRRR..bbbb. .
+> }
+  .
+>
+> abstract class Base {}
+  RRRRRRRR RRRRR BBBB ..
+~                bbbb
+>
+> final class Example extends Base implements Printable {
+  RRRRR RRRRR BBBBBBB RRRRRRR BBBB RRRRRRRRRR BBBBBBBBB .
+~             bbbbbbb         bbbb            bbbbbbbbb
+>   public const VERSION = '1.2.3';
+    RRRRRR RRRRR PPPPPPP R YYYYYYY.
+>   public static int $count = 0;
+    RRRRRR RRRRRR RRR ...... R P.
+>   private string $name;
+    RRRRRRR RRRRRR ......
+>
+>   public function __construct(string $name) {
+    RRRRRR RRRRRRRR GGGGGGGGGGG.RRRRRR ...... .
+>     $this->name = $name;
+      .RRRR..bbbb R ......
+>     self::$count++;
+      RRRR........RR.
+>   }
+    .
+>
+>   #[\Override]
+    AA.AAAAAAAAA
+>   public function print(mixed $value): string {
+    RRRRRR RRRRRRRR GGGGG.RRRRR .......R RRRRRR .
+>     $label = preg_match('/^v?(\d+)\.[0-9a-z]+$/i', self::VERSION) ? 'valid' : 'invalid';
+      ...... R GGGGGGGGGG.RRRYYYPPRYPP.YYYYYY.RRRRR. RRRR..PPPPPPP. R YYYYYYY R YYYYYYYYY.
+>     return "{$this->name}: {$value} ({$label}, " . 1.5e-3 . ")\n";
+      RRRRRR YR.RRRR..bbbbRY R......R YR......RY Y R PPPPPP R YYPPY.
+>   }
+    .
+>
+>   /** @deprecated Use {@see Example::print()} instead. */
+    DDD DDDDDDDDDDD DDD DDDDD DDDDDDDDDDDDDDDDD DDDDDDDD DD
+~   iii UUUUUUUUUUU iii iUUUU iiiiiiiiiiiiiiiii iiiiiiii ii
+>   public function legacyPrint(mixed $value): void {
+    RRRRRR RRRRRRRR GGGGGGGGGGG.RRRRR .......R RRRR .
+>     echo $this->print($value);
+      GGGG .RRRR..GGGGG.........
+>   }
+    .
+>
+>   public static function create(): self { return new self(basename('/tmp/example')); }
+    RRRRRR RRRRRR RRRRRRRR GGGGGG..R RRRR . RRRRRR RRR RRRR.GGGGGGGG.YYYYYYYYYYYYYY... .
+> }
+  .
+>
+> // Line comment: https://example.com
+  CC CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+> $user = new User(1, $argv[1] ?? 'Kai', Status::Active);
+  ..... R RRR BBBB.P. ......P. RR YYYYY. BBBBBB..PPPPPP..
+~             bbbb     bbbb              bbbbbb
+> $example = Example::create();
+  ........ R BBBBBBB..GGGGGG...
+~            bbbbbbb
+> /** @var int[] $ids */
+  DDD DDDD TTTTT DDDD DD
+~ iii UUUU iiiii iiii ii
+> $ids = array_filter([1, 2, 3], fn (int $n): bool => $n % 2 !== 0);
+  .... R GGGGGGGGGGGG..P. P. P.. RR .RRR ...R RRRR .. .. R P RRR P..
+> foreach ($ids as $id) {
+  RRRRRRR ..... RR .... .
+>   $example->legacyPrint(new User($id, $user->name, $user->status));
+    ..........GGGGGGGGGGG.RRR BBBB..... .......bbbb. .......bbbbbb...
+~                             bbbb
+> }
+  .
+> var_dump($user->status?->value, null, true, max(MAX_COUNT, Example::$count));
+  GGGGGGGG........bbbbbb...bbbbb. RRRR. RRRR. GGG.PPPPPPPPP. BBBBBBB...........
+~                                                            bbbbbbb
+> echo <<<'TEXT'
+  GGGG AAAYAAAAY
+>   Usage: php example.php [name]
+    YYYYYY YYY YYYYYYYYYYY YYYYYY
+>   TEXT, PHP_EOL;
+    AAAA. PPPPPPP.

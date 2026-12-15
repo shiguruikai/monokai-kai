@@ -1,0 +1,113 @@
+> /*
+  DD
+~ ii
+>  * Block comment: https://example.com/docs
+   D DDDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD
+~  i iiiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+> @use "sass:math";
+  RRRR YYYYYYYYYYY.
+>
+> // Line comment: variables and a map
+  CC CCCC CCCCCCCC CCCCCCCCC CCC C CCC
+> $accent: #ff6188;
+  .......R RPPPPPP.
+> $radius: 4px;
+  .......R PRR.
+> $colors: (active: #a9dc76, legacy: #858585);
+  .......R .......R RPPPPPP. ......R RPPPPPP..
+>
+> %reset {
+  .bbbbb .
+>   margin: 0;
+    bbbbbbR P.
+> }
+  .
+>
+> @mixin bordered($width: 1px) {
+  RRRRRR GGGGGGGG.......R PRR. .
+>   border: $width solid $accent !important;
+    bbbbbbR ...... OOOOO ....... RRRRRRRRRR.
+> }
+  .
+>
+> body {
+  IIII .
+~ bbbb
+>   @extend %reset;
+    RRRRRRR .bbbbb.
+>   font-family: "Fira Code", monospace;
+    bbbbbbbbbbbR YYYYY YYYYYO OOOOOOOOO.
+>   color: rgb(223 223 223 / 90%);
+    bbbbbR GGG.PPP PPP PPP R PPR..
+> }
+  .
+>
+> #app > .card {
+  .GGG . .GGGG .
+~  bbb    bbbb
+>   @include bordered;
+    RRRRRRRR GGGGGGGG.
+>   padding: math.div($radius, 2) 1.5em;
+    bbbbbbbR .....GGG......... P. PPPRR.
+>
+>   &:hover .card__title,
+    I.RRRRR .GGGGGGGGGGG.
+~   b        bbbbbbbbbbb
+>   &[data-id="1"]::before {
+    I.bbbbbbbRY.Y...RRRRRR .
+~   b
+>     content: "\2022";
+      IIIIIIIR YPPPPPY.
+~     bbbbbbb
+>     color: white;
+      bbbbbR OOOOO.
+>   }
+    .
+>
+>   @each $status, $color in $colors {
+    RRRRR ........ ...... RR ....... .
+>     &--#{$status} {
+      I............ .
+~     b
+>       color: $color;
+        bbbbbR .......
+>     }
+      .
+>   }
+    .
+>
+>   @if $radius > 2px {
+    RRR ....... R PRR .
+>     border-radius: $radius * 2;
+      bbbbbbbbbbbbbR ....... R P.
+>   } @else {
+    . RRRRR .
+>     border-radius: 0;
+      bbbbbbbbbbbbbR P.
+>   }
+    .
+> }
+  .
+>
+> a:not(:visited) + small ~ p {
+  I.RRR..RRRRRRR. . IIIII . I .
+~ b                 bbbbb   b
+>   text-decoration: underline wavy;
+    bbbbbbbbbbbbbbbR OOOOOOOOO OOOO.
+> }
+  .
+>
+> @media screen and (min-width: 768px) {
+  RRRRRR OOOOOO RRR .bbbbbbbbbR PPPRR. .
+>   .card {
+    .GGGG .
+~    bbbb
+>     max-width: 50%;
+      bbbbbbbbbR PPR.
+>   }
+    .
+> }
+  .

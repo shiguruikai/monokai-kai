@@ -1,0 +1,183 @@
+> /*
+  DD
+~ ii
+>  * Block comment: https://example.com/docs
+   D DDDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD
+~  i iiiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+>
+> // Package main is a sample for **Monokai Kai** with *italic* and `code` text.
+  CC CCCCCCC CCCC CC C CCCCCC CCC CCCCCCCCC CCCCC CCCC CCCCCCCC CCC CCCCCC CCCCC
+> //
+  CC
+> // See https://example.com.
+  CC CCC CCCCCCCCCCCCCCCCCCCC
+> package main
+  RRRRRRR ....
+~         bbbb
+>
+> import (
+  RRRRRR .
+> 	"fmt"
+  	YYYYY
+> 	"math"
+  	YYYYYY
+> 	"path"
+  	YYYYYY
+> 	"regexp"
+  	YYYYYYYY
+> 	"slices"
+  	YYYYYYYY
+> )
+  .
+>
+> const MaxCount = 0xff
+  RRRRR PPPPPPPP R PPPP
+>
+> // Status is the status of a [User].
+  CC CCCCCC CC CCC CCCCCC CC C CCCCCCC
+> type Status int
+  RRRR BBBBBB RRR
+~      bbbbbb
+>
+> const (
+  RRRRR .
+> 	StatusActive Status = iota
+  	PPPPPPPPPPPP BBBBBB R RRRR
+~ 	             bbbbbb
+> 	// Deprecated: Use StatusActive instead.
+  	CC CCCCCCCCCCC CCC CCCCCCCCCCCC CCCCCCCC
+> 	StatusLegacy
+  	PPPPPPPPPPPP
+> )
+  .
+>
+> // Printable is a type that can format a value.
+  CC CCCCCCCCC CC C CCCC CCCC CCC CCCCCC C CCCCCC
+> type Printable[T any] interface {
+  RRRR BBBBBBBBB.O BBB. RRRRRRRRR .
+~      bbbbbbbbb   bbb
+> 	// Print formats value and returns the formatted text.
+  	CC CCCCC CCCCCCC CCCCC CCC CCCCCCC CCC CCCCCCCCC CCCCC
+> 	Print(value T) string
+  	GGGGG.OOOOO B. RRRRRR
+~ 	            b
+> }
+  .
+>
+> // User is an immutable user record.
+  CC CCCC CC CC CCCCCCCCC CCCC CCCCCCC
+> type User struct {
+  RRRR BBBB RRRRRR .
+~      bbbb
+> 	ID     int     `json:"id"`
+  	bb     RRR     YYYYYYYYYYY
+> 	Name   string  `json:"name"`
+  	bbbb   RRRRRR  YYYYYYYYYYYYY
+> 	Status *Status `json:"status,omitempty"`
+  	bbbbbb RBBBBBB YYYYYYYYYYYYYYYYYYYYYYYYY
+~ 	        bbbbbb
+> }
+  .
+>
+> type Base struct{}
+  RRRR BBBB RRRRRR..
+~      bbbb
+>
+> const Version = "1.2.3"
+  RRRRR PPPPPPP R YYYYYYY
+>
+> var count = 0
+  RRR ..... R P
+>
+> type Example[T any] struct {
+  RRRR BBBBBBB.O BBB. RRRRRR .
+~      bbbbbbb   bbb
+> 	Base
+  	BBBB
+~ 	bbbb
+> 	name string
+  	bbbb RRRRRR
+> }
+  .
+>
+> var _ Printable[User] = (*Example[User])(nil)
+  RRR . BBBBBBBBB.BBBB. R .RBBBBBBB.BBBB...RRR.
+~       bbbbbbbbb bbbb      bbbbbbb bbbb
+>
+> func NewExample[T any](name string) *Example[T] {
+  RRRR GGGGGGGGGG.O BBB..OOOO RRRRRR. RBBBBBBB.B. .
+~                   bbb                bbbbbbb b
+> 	count++
+  	.....RR
+> 	return &Example[T]{name: name}
+  	RRRRRR RBBBBBBB.B..bbbb. .....
+~ 	        bbbbbbb b
+> }
+  .
+>
+> func (e *Example[T]) Print(value T) string {
+  RRRR .O RBBBBBBB.B.. GGGGG.OOOOO B. RRRRRR .
+~          bbbbbbb b               b
+> 	pattern := regexp.MustCompile(`(?i)^v?(\d+)\.[0-9a-z]+$`)
+  	....... RR .......GGGGGGGGGGG.YYYYYYYYYYYYYYYYYYYYYYYYYY.
+> 	label := "invalid"
+  	..... RR YYYYYYYYY
+> 	if pattern.MatchString(Version) {
+  	RR ........GGGGGGGGGGG......... .
+> 		label = "valid"
+  		..... R YYYYYYY
+> 	}
+  	.
+> 	return fmt.Sprintf("%s: %v (%s, %g)\n", e.name, value, label, 1.5e-3)
+  	RRRRRR ....GGGGGGG.YPPY PP YPPY PPYPPY. ....... ...... ...... PPPPPP.
+> }
+  .
+>
+> // LegacyPrint prints value.
+  CC CCCCCCCCCCC CCCCCC CCCCCC
+> //
+  CC
+> // Deprecated: Use [Example.Print] instead.
+  CC CCCCCCCCCCC CCC CCCCCCCCCCCCCCC CCCCCCCC
+> func (e *Example[T]) LegacyPrint(value T) {
+  RRRR .O RBBBBBBB.B.. GGGGGGGGGGG.OOOOO B. .
+~          bbbbbbb b                     b
+> 	fmt.Println(e.Print(value))
+  	....GGGGGGG...GGGGG........
+> }
+  .
+>
+> func Create() *Example[User] {
+  RRRR GGGGGG.. RBBBBBBB.BBBB. .
+~                bbbbbbb bbbb
+> 	return NewExample[User](path.Base("/tmp/example"))
+  	RRRRRR GGGGGGGGGG.BBBB.......GGGG.YYYYYYYYYYYYYY..
+~ 	                  bbbb
+> }
+  .
+>
+> func main() {
+  RRRR GGGG.. .
+> 	// Line comment: https://example.com
+  	CC CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+> 	active := StatusActive
+  	...... RR ............
+> 	user := User{ID: 1, Name: "Kai", Status: &active}
+  	.... RR BBBB.bb. P. bbbb. YYYYY. bbbbbb. R.......
+~ 	        bbbb
+> 	example := Create()
+  	....... RR GGGGGG..
+> 	for _, id := range slices.DeleteFunc([]int{1, 2, 3}, func(n int) bool { return n%2 == 0 }) {
+  	RRR .. .. RR RRRRR .......GGGGGGGGGG...RRR.P. P. P.. RRRR.O RRR. RRRR . RRRRRR .RP RR P .. .
+> 		example.LegacyPrint(User{ID: id, Name: user.Name, Status: user.Status})
+  		........GGGGGGGGGGG.BBBB.bb. ... bbbb. .......... bbbbbb. .............
+~ 		                    bbbb
+> 	}
+  	.
+> 	fmt.Println(user.Status == nil, true, math.Max(MaxCount, float64(count)))
+  	....GGGGGGG............ RR RRR. RRRR. .....GGG.......... RRRRRRR.........
+> }
+  .

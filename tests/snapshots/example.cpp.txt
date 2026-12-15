@@ -1,0 +1,191 @@
+> /*
+  DD
+~ ii
+>  * Block comment: https://example.com/docs
+   D DDDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD
+~  i iiiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+> #include <algorithm>
+  .RRRRRRR YYYYYYYYYYY
+> #include <filesystem>
+  .RRRRRRR YYYYYYYYYYYY
+> #include <iostream>
+  .RRRRRRR YYYYYYYYYY
+> #include <ranges>
+  .RRRRRRR YYYYYYYY
+> #include <regex>
+  .RRRRRRR YYYYYYY
+> #include <sstream>
+  .RRRRRRR YYYYYYYYY
+> #include <string>
+  .RRRRRRR YYYYYYYY
+> #include <vector>
+  .RRRRRRR YYYYYYYY
+>
+> namespace example {
+  RRRRRRRRR ....... .
+~           bbbbbbb
+> constexpr int MAX_COUNT = 0xff;
+  RRRRRRRRR RRR ......... R PPPP.
+>
+> /// Status of a User.
+  DDD DDDDDD DD D DDDDD
+~ iii iiiiii ii i iiiii
+> enum class Status {
+  RRRR RRRRR BBBBBB .
+~            BBBBBB
+>   Active,
+    PPPPPP.
+~   BBBBBB
+>   /// @deprecated Use Status::Active instead.
+    DDD DDDDDDDDDDD DDD DDDDDDDDDDDDDD DDDDDDDD
+~   iii UUUUUUUUUUU iii iiiiiiiiiiiiii iiiiiiii
+>   Legacy [[deprecated("Use Active instead.")]],
+    PPPPPP AAAAAAAAAAAA.YYYY YYYYYY YYYYYYYYY.AA.
+~   BBBBBB
+> };
+  ..
+>
+> /// A type that can format a value.
+  DDD D DDDD DDDD DDD DDDDDD D DDDDDD
+~ iii i iiii iiii iii iiiiii i iiiiii
+> template <typename T>
+  RRRRRRRR .RRRRRRRR B.
+~                    b
+> struct Printable {
+  RRRRRR BBBBBBBBB .
+~        bbbbbbbbb
+>   /**
+    DDD
+~   iii
+>    * Formats a value.
+     D DDDDDDD D DDDDDD
+~    i iiiiiii i iiiiii
+>    * @param value The value to format.
+     D DDDDDD TTTTT DDD DDDDD DD DDDDDDD
+~    i UUUUUU iiiii iii iiiii ii iiiiiii
+>    * @return The formatted text.
+     D DDDDDDD DDD DDDDDDDDD DDDDD
+~    i UUUUUUU iii iiiiiiiii iiiii
+>    */
+     DD
+~    ii
+>   [[nodiscard]] virtual std::string print(const T& value) const = 0;
+    AAAAAAAAAAAAA RRRRRRR .....BBBBBB GGGGG.RRRRR .R ...... RRRRR R P.
+~                              bbbbbb
+> };
+  ..
+>
+> /// An immutable user record.
+  DDD DD DDDDDDDDD DDDD DDDDDDD
+~ iii ii iiiiiiiii iiii iiiiiii
+> struct User {
+  RRRRRR BBBB .
+~        bbbb
+>   int id;
+    RRR ...
+>   std::string name;
+    .....BBBBBB .....
+~        bbbbbb
+>   Status status;
+    BBBBBB .......
+~   bbbbbb
+> };
+  ..
+> inline std::ostream& operator<<(std::ostream& out, const User& user) { return out << user.name; }
+  RRRRRR .....BBBBBBBR RRRRRRRR........BBBBBBBR OOO. RRRRR BBBBR OOOO. . RRRRRR ... RR .....bbbb. .
+~             bbbbbbb                  bbbbbbb             bbbb
+>
+> class Base {};
+  RRRRR BBBB ...
+~       bbbb
+>
+> /**
+  DDD
+~ iii
+>  * Sample class for **Monokai Kai** with *italic* and `code` text.
+   D DDDDDD DDDDD DDD DDDDDDDDD DDDDD DDDD DDDDDDDD DDD DDDDDD DDDDD
+~  i iiiiii iiiii iii iiiiiiiii iiiii iiii iiiiiiii iii iiiiii iiiii
+>  * @see https://example.com
+   D DDDD DDDDDDDDDDDDDDDDDDD
+~  i UUUU iiiiiiiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+> template <typename T>
+  RRRRRRRR .RRRRRRRR B.
+~                    b
+> class Example : public Base, public Printable<T> {
+  RRRRR BBBBBBB . RRRRRR BBBB. RRRRRR BBBBBBBBB.B. .
+~       bbbbbbb          bbbb         bbbbbbbbb b
+>  public:
+   RRRRRR.
+>   static constexpr const char* VERSION = "1.2.3";
+    RRRRRR RRRRRRRRR RRRRR RRRRR ....... R YYYYYYY.
+>   static inline int count = 0;
+    RRRRRR RRRRRR RRR ..... R P.
+>   explicit Example(const std::string& name) : name_(name) { ++count; }
+    RRRRRRRR GGGGGGG.RRRRR .....BBBBBBR OOOO. . GGGGG...... . RR...... .
+~                               bbbbbb
+>
+>   std::string print(const T& value) const override {
+    .....BBBBBB GGGGG.RRRRR BR OOOOO. RRRRR RRRRRRRR .
+~        bbbbbb             b
+>     const bool valid = std::regex_match(VERSION, std::regex(R"(^v?(\d+)\.[0-9a-z]+$)", std::regex::icase));
+      RRRRR RRRR ..... R .....GGGGGGGGGGG......... .....GGGGG.YYYYYYYYYYYYYYYYYYYYYYYYY. ....................
+>     std::ostringstream text;
+      .....BBBBBBBBBBBBB .....
+~          bbbbbbbbbbbbb
+>     text << this->name_ << ": " << value << " (" << (valid ? "valid" : "invalid") << ", " << 1.5e-3f << ")\n";
+      .... RR RRRR..bbbbb RR YY Y RR ..... RR Y YY RR ...... R YYYYYYY R YYYYYYYYY. RR YY Y RR PPPPPPR RR YYPPY.
+>     return text.str();
+      RRRRRR .....GGG...
+>   }
+    .
+>
+>   /// @deprecated Use print() instead.
+    DDD DDDDDDDDDDD DDD DDDDDDD DDDDDDDD
+~   iii UUUUUUUUUUU iii iiiiiii iiiiiiii
+>   [[deprecated("Use print instead.")]] void legacyPrint(const T& value) const { std::cout << print(value); }
+    AAAAAAAAAAAA.YYYY YYYYY YYYYYYYYY.AA RRRR GGGGGGGGGGG.RRRRR BR OOOOO. RRRRR . ......... RR GGGGG........ .
+~                                                               b
+>
+>   static Example<User> create() { return Example<User>(std::filesystem::path("/tmp/example").filename().string()); }
+    RRRRRR BBBBBBB.BBBB. GGGGGG.. . RRRRRR GGGGGGG.BBBB...................GGGG.YYYYYYYYYYYYYY..GGGGGGGG...GGGGGG.... .
+~          bbbbbbb bbbb                            bbbb
+>  private:
+   RRRRRRR.
+>   std::string name_;
+    .....BBBBBB ......
+~        bbbbbb
+> };
+  ..
+> }  // namespace example
+  .  CC CCCCCCCCC CCCCCCC
+>
+> int main() {
+  RRR GGGG.. .
+>   using namespace example;
+    RRRRR RRRRRRRRR ........
+~                   bbbbbbb
+>   // Line comment: https://example.com
+    CC CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+>   const User user{1, "Kai", Status::Active};
+    RRRRR BBBB .....P. YYYYY. ................
+~         bbbb
+>   const auto example = Example<User>::create();
+    RRRRR RRRR ....... R ........BBBB...GGGGGG...
+~                                bbbb
+>   for (int id : std::vector{1, 2, 3} | std::views::filter([](int n) { return n % 2 != 0; })) {
+    RRR .RRR .. . ............P. P. P. R ............GGGGGG....RRR O. . RRRRRR . R P RR P. ... .
+>     example.legacyPrint(User{id, user.name, user.status});
+      ........GGGGGGGGGGG......... .....bbbb. .....bbbbbb...
+>   }
+    .
+>   std::cout << nullptr << ' ' << true << ' ' << std::max(MAX_COUNT, Example<User>::count) << '\n';
+    ......... RR RRRRRRR RR Y Y RR RRRR RR Y Y RR .....GGG........... ........BBBB......... RR YPPY.
+~                                                                             bbbb
+> }
+  .

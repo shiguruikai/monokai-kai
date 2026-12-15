@@ -9,6 +9,7 @@ VSCode同梱の「Dark (Visual Studio)」をベースにしつつ、Monokai風�
 - `themes/Monokai_Kai-color-theme.json`: テーマの本体。色定義とトークンごとのスタイル設定が含まれます。
 - `examples/`: 各言語のサンプルファイル。テーマの表示確認用。
 - `README.md`: ユーザー向けのドキュメント。配色の一覧が含まれています。
+- `tests/`: 配色の自動テスト。拡張機能のパッケージには含まれません。
 
 ## 主要な配色方針
 
@@ -33,6 +34,29 @@ VSCode同梱の「Dark (Visual Studio)」をベースにしつつ、Monokai風�
 1. `themes/Monokai_Kai-color-theme.json` を編集する。
 2. VSCodeの「デバッグ開始」（F5）を実行して、拡張機能開発ホストを立ち上げる。
 3. 開発ホスト内で `examples/` フォルダ内のファイルを開き、シンタックスハイライトを確認する。
+
+### 配色の自動テスト
+
+`examples/` のファイルを、インストール済みの VSCode の文法とこのテーマでトークン化し、色と書体を調べます。言語サーバーのセマンティックハイライトは対象外です。
+
+```sh
+cd tests
+pnpm ci         # 初回のみ
+pnpm test       # テスト
+pnpm run update # スナップショットの更新
+```
+
+- `readme.test.mjs`: `README.md` の配色表のとおりに色が付くことを確かめます。検査する語と、言語ごとの例外は `CHECKS` に書きます。
+- `snapshot.test.mjs`: サンプルの全文字の色を `snapshots/` の記録と比べ、変わった語と色を表示します。
+
+スナップショットのテストが失敗したときは、表示された変化が意図したものかを確認します。意図したものであれば `pnpm run update` で更新し、テーマやサンプルの変更と同じコミットに含めます。
+テーマもサンプルも変えていないのに失敗したときは、VSCode か拡張機能の更新で文法が変わっています。
+
+Kotlin、TOML、Angular のテンプレートの文法は VSCode に含まれないので、次の拡張機能を使います。インストールされていなければ、そのファイルのテストは省略されます。
+
+- `jetbrains.kotlin-server`
+- `tombi-toml.tombi`
+- `angular.ng-template`
 
 ## リリース手順
 

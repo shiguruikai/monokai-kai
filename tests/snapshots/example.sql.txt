@@ -1,0 +1,61 @@
+> -- Line comment: https://example.com
+  CC CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+> /*
+  DD
+~ ii
+>  * Block comment: https://example.com/docs
+   D DDDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD
+~  i iiiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+> CREATE TABLE users (
+  RRRRRR RRRRR GGGGG .
+>   id INTEGER PRIMARY KEY,
+    .. RRRRRRR RRRRRRR RRR.
+>   name VARCHAR(255) NOT NULL,
+    RRRR RRRRRRR.PPP. RRR RRRR.
+>   status VARCHAR(16) DEFAULT 'active'
+    RRRRRR RRRRRRR.PP. RRRRRRR YYYYYYYY
+> );
+  ..
+>
+> CREATE TABLE posts (
+  RRRRRR RRRRR GGGGG .
+>   id INTEGER PRIMARY KEY,
+    .. RRRRRRR RRRRRRR RRR.
+>   user_id INTEGER REFERENCES users (id),
+    ....... RRRRRRR RRRRRRRRRR ..... .....
+>   title TEXT NOT NULL,
+    ..... RRRR RRR RRRR.
+>   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    .......... RRRRRRRRR RRRRRRR .................
+> );
+  ..
+>
+> INSERT INTO users (id, name, status)
+  RRRRRR RRRR ..... .... RRRR. RRRRRR.
+> VALUES (1, 'Kai', 'active'), (2, 'Legacy', NULL);
+  RRRRRR .P. YYYYY. YYYYYYYY.. .P. YYYYYYYY. RRRR..
+>
+> SELECT u.name, UPPER(u.status) AS status, COUNT(p.id) AS post_count
+  RRRRRR ..bbbb. GGGGG...bbbbbb. RR RRRRRR. GGGGG...bb. RR ..........
+> FROM public.users AS u
+  RRRR .......bbbbb RR .
+> LEFT JOIN posts AS p ON p.user_id = u.id
+  RRRR RRRR ..... RR . RR ..bbbbbbb R ..bb
+> WHERE u.status IS NOT NULL AND u.id <= 255
+  RRRRR ..bbbbbb RR RRR RRRR RRR ..bb RR PPP
+> GROUP BY u.name, u.status
+  RRRRR RR ..bbbb. ..bbbbbb
+> HAVING COUNT(p.id) > 0
+  RRRRRR GGGGG...bb. R P
+> ORDER BY post_count DESC
+  RRRRR RR .......... RRRR
+> LIMIT 10;
+  RRRRR PP.
+>
+> UPDATE users SET status = 'inactive' WHERE name LIKE 'Leg%';
+  RRRRRR ..... RRR RRRRRR R YYYYYYYYYY RRRRR RRRR RRRR YYYYYY.
+> DELETE FROM users WHERE status IS NULL;
+  RRRRRR RRRR ..... RRRRR RRRRRR RR RRRR.

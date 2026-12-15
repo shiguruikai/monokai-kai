@@ -1,0 +1,71 @@
+> @echo off
+  RRRRR RRR
+> rem Line comment: https://example.com
+  RRR CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+> setlocal EnableDelayedExpansion
+  RRRRRRRR RRRRRRRRRRRRRRRRRRRRRR
+>
+> set /a MAX_COUNT=255
+  RRR .. .........RPPP
+> set "LOG_FILE=%TEMP%\example.log"
+  RRR Y........R......YYYYYYYYYYYYY
+>
+> if "%~1"=="" (
+  RR Y.OOYRRYY .
+>   echo Usage: %~nx0 {start^|stop} [name...] 1>&2
+    RRRR ...... .OOOO ......P...... ......... PRR.
+>   exit /b 1
+    RRRR .. P
+> )
+  .
+>
+> if /i "%~1"=="start" goto :start
+  RR .. Y.OOYRRYYYYYYY RRRR .RRRRR
+> if /i "%~1"=="stop" goto :stop
+  RR .. Y.OOYRRYYYYYY RRRR .RRRR
+> echo Unknown command: %~1 1>&2
+  RRRR ....... ........ .OO PRR.
+> exit /b 2
+  RRRR .. P
+>
+> :start
+  .RRRRR
+> shift
+  RRRRR
+> if "%~1"=="" goto :done
+  RR Y.OOYRRYY RRRR .RRRR
+> call :print_message "Hello, %~1 (max: %MAX_COUNT%)"
+  RRRR .RRRRRRRRRRRRR YYYYYYY .OO YYYYY ...........YY
+> goto :start
+  RRRR .RRRRR
+>
+> :stop
+  .RRRR
+> call :print_message
+  RRRR .RRRRRRRRRRRRR
+> type "%LOG_FILE%" | sort
+  RRRR Y..........Y R RRRR
+>
+> :done
+  .RRRR
+> echo Exit code: %ERRORLEVEL%
+  RRRR .... ..... ............
+> exit /b 0
+  RRRR .. P
+>
+> rem Prints a timestamped message and appends it to the log file.
+  RRR CCCCCC C CCCCCCCCCCC CCCCCCC CCC CCCCCCC CC CC CCC CCC CCCCC
+> :print_message
+  .RRRRRRRRRRRRR
+> set "MESSAGE=%~1"
+  RRR Y.......R.OOY
+> if not defined MESSAGE set "MESSAGE=Monokai Kai"
+  RR RRR RRRRRRR ....... RRR Y.......RYYYYYYY YYYY
+> for /f "delims=" %%T in ('time /t') do set "NOW=%%T"
+  RRR .. YYYYYYYYY ..O RR ...... .... RR RRR Y...R..OY
+> echo [!NOW!] !MESSAGE!
+  RRRR ....... .........
+> echo [!NOW!] !MESSAGE!>> "%LOG_FILE%"
+  RRRR ....... .........RR Y..........Y
+> exit /b 0
+  RRRR .. P

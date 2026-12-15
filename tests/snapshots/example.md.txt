@@ -1,0 +1,99 @@
+> # Monokai Kai
+  R BBBBBBB BBB
+~   bbbbbbb bbb
+>
+> Text with **bold**, *italic*, **_bold italic_**, _**italic bold**_, ~~strikethrough~~ and `inline code`.
+  .... .... RR....RR. R......R. RRR.... ......RRR. RRR...... ....RRR. RR.............RR ... RYYYYYY YYYYR.
+~             bbbb     iiiiii      BBBB BBBBBB        BBBBBB BBBB       sssssssssssss
+> Escaped characters: \*not italic\* and 1\. not a list.
+  ....... ........... PP... ......PP ... .PP ... . .....
+>
+> ## Links and images
+  RR BBBBB BBB BBBBBB
+~    bbbbb bbb bbbbbb
+>
+> - Inline link: [Homepage](https://example.com "Monokai Kai")
+  R ...... ..... RYYYYYYYYRRLLLLLLLLLLLLLLLLLLL YYYYYYYY YYYYR
+~                           uuuuuuuuuuuuuuuuuuu
+> - Reference link: [Docs][docs]
+  R ......... ..... RYYYYRR....R
+> - Autolink: <https://example.com/docs>
+  R ......... RLLLLLLLLLLLLLLLLLLLLLLLLR
+~              uuuuuuuuuuuuuuuuuuuuuuuu
+> - Image: ![Logo](https://example.com/logo.png)
+  R ...... RRYYYYRRLLLLLLLLLLLLLLLLLLLLLLLLLLLLR
+~                  uuuuuuuuuuuuuuuuuuuuuuuuuuuu
+>
+> [docs]: https://example.com/docs
+  R....RR LLLLLLLLLLLLLLLLLLLLLLLL
+~         uuuuuuuuuuuuuuuuuuuuuuuu
+>
+> ## Lists
+  RR BBBBB
+~    bbbbb
+>
+> 1. Install the theme.
+  RR ....... ... ......
+> 2. Select **Monokai Kai**.
+  RR ...... RR....... ...RR.
+~             bbbbbbb bbb
+>    - Nested item
+     R ...... ....
+>    - [x] Done task
+     R RYR .... ....
+>    - [ ] Open task
+     R . . .... ....
+>
+> ## Blockquote
+  RR BBBBBBBBBB
+~    bbbbbbbbbb
+>
+> > Quote with `code`.
+  R ..... .... RYYYYR.
+> >
+  R
+> > > Nested quote.
+  R R ...... ......
+>
+> ## Table
+  RR BBBBB
+~    bbbbb
+>
+> | Name   | Status   |  Id |
+  R ....   R ......   R  .. R
+> | :----- | :------: | --: |
+  R ...... R ........ R ... R
+> | Kai    | active   |   1 |
+  R ...    R ......   R   . R
+> | Legacy | `null`   |   2 |
+  R ...... R RYYYYR   R   . R
+>
+> ## Code
+  RR BBBB
+~    bbbb
+>
+> ```ts
+  RRRAA
+> const MAX_COUNT = 0xff;
+  RRRRR PPPPPPPPP R PPPP.
+> console.log(`max: ${MAX_COUNT}`);
+  ........GGG.RYYYY RRPPPPPPPPPRR..
+> ```
+  RRR
+>
+> ```
+  RRR
+> Plain code block without a language.
+  ..... .... ..... ....... . .........
+> ```
+  RRR
+>
+> ---
+  GGG
+>
+> Inline HTML: <kbd>Ctrl</kbd> + <kbd>K</kbd>. Footnote reference[^1].
+  ...... ..... <III<....<<III< . <III<.<<III<. ........ .........RYYR.
+~               bbb       bbb     bbb    bbb
+>
+> [^1]: Footnote text.
+  RYYR. ........ .....

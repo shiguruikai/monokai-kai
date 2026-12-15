@@ -1,0 +1,187 @@
+> /*
+  DD
+~ ii
+>  * Block comment: https://example.com/docs
+   D DDDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD
+~  i iiiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+>
+> //! Sample crate for **Monokai Kai** with *italic* and `code` text.
+  CCC CCCCCC CCCCC CCC CCCCCCCCC CCCCC CCCC CCCCCCCC CCC CCCCCC CCCCC
+> //!
+  CCC
+> //! See <https://example.com>.
+  CCC CCC CCCCCCCCCCCCCCCCCCCCCC
+>
+> use std::fmt::Debug;
+  RRR ..........BBBBB.
+~     bbb  bbb  bbbbb
+> use std::path::Path;
+  RRR ...........BBBB.
+~     bbb  bbbb  bbbb
+> use std::sync::atomic::{AtomicU32, Ordering};
+  RRR ....................BBBBBBBBB. BBBBBBBB..
+~     bbb  bbbb  bbbbbb   bbbbbbbbb  bbbbbbbb
+>
+> pub const MAX_COUNT: u32 = 0xff;
+  RRR RRRRR PPPPPPPPPR RRR R PPPP.
+>
+> /// Status of a [`User`].
+  DDD DDDDDD DD D DDDDDDDDD
+~ iii iiiiii ii i iiiiiiiii
+> #[derive(Debug, Clone, Copy, PartialEq)]
+  AAAAAAAA.BBBBB. BBBBB. BBBB. BBBBBBBBB.A
+~          bbbbb  bbbbb  bbbb  bbbbbbbbb
+> pub enum Status {
+  RRR RRRR BBBBBB .
+~          BBBBBB
+>   Active,
+    BBBBBB.
+~   bbbbbb
+>   /// Use [`Status::Active`] instead.
+    DDD DDD DDDDDDDDDDDDDDDDDD DDDDDDDD
+~   iii iii iiiiiiiiiiiiiiiiii iiiiiiii
+>   #[deprecated(note = "use `Status::Active` instead")]
+    AAAAAAAAAAAA.AAAA R YYYY YYYYYYYYYYYYYYYY YYYYYYYY.A
+>   Legacy,
+    BBBBBB.
+~   bbbbbb
+> }
+  .
+>
+> /// A type that can format a value.
+  DDD D DDDD DDDD DDD DDDDDD D DDDDDD
+~ iii i iiii iiii iii iiiiii i iiiiii
+> pub trait Printable<T> {
+  RRR RRRRR BBBBBBBBB.B. .
+~           bbbbbbbbb b
+>   /// Formats a value.
+    DDD DDDDDDD D DDDDDD
+~   iii iiiiiii i iiiiii
+>   ///
+    DDD
+~   iii
+>   /// * `value` - The value to format.
+    DDD D DDDDDDD D DDD DDDDD DD DDDDDDD
+~   iii i iiiiiii i iii iiiii ii iiiiiii
+>   ///
+    DDD
+~   iii
+>   /// Returns the formatted text.
+    DDD DDDDDDD DDD DDDDDDDDD DDDDD
+~   iii iiiiiii iii iiiiiiiii iiiii
+>   fn print(&self, value: T) -> String;
+    RR GGGGG.RRRRR. .....R B. RR BBBBBB.
+~                          b     bbbbbb
+> }
+  .
+>
+> /// An immutable user record.
+  DDD DD DDDDDDDDD DDDD DDDDDDD
+~ iii ii iiiiiiiii iiii iiiiiii
+> #[derive(Debug, Clone)]
+  AAAAAAAA.BBBBB. BBBBB.A
+~          bbbbb  bbbbb
+> pub struct User {
+  RRR RRRRRR BBBB .
+~            bbbb
+>   pub id: u32,
+    RRR ..R RRR.
+>   pub name: String,
+    RRR ....R BBBBBB.
+~             bbbbbb
+>   pub status: Option<Status>,
+    RRR ......R BBBBBB.BBBBBB..
+~               bbbbbb bbbbbb
+> }
+  .
+>
+> static COUNT: AtomicU32 = AtomicU32::new(0);
+  RRRRRR PPPPPR BBBBBBBBB R BBBBBBBBB..GGG.P..
+~               bbbbbbbbb   bbbbbbbbb
+>
+> pub struct Example {
+  RRR RRRRRR BBBBBBB .
+~            bbbbbbb
+>   name: String,
+    ....R BBBBBB.
+~         bbbbbb
+> }
+  .
+>
+> impl Example {
+  RRRR BBBBBBB .
+~      bbbbbbb
+>   pub const VERSION: &'static str = "1.2.3";
+    RRR RRRRR PPPPPPPR RIIIIIII RRR R YYYYYYY.
+~                       bbbbbbb
+>
+>   pub fn new(name: &str) -> Self {
+    RRR RR GGG.....R RRRR. RR RRRR .
+>     COUNT.fetch_add(1, Ordering::Relaxed);
+      PPPPP.GGGGGGGGG.P. ..........BBBBBBB..
+~                        bbbbbbbb  bbbbbbb
+>     Self { name: name.to_string() }
+      RRRR . ....R .....GGGGGGGGG.. .
+>   }
+    .
+>
+>   #[deprecated(note = "use `Printable::print` instead")]
+    AAAAAAAAAAAA.AAAA R YYYY YYYYYYYYYYYYYYYYYY YYYYYYYY.A
+>   pub fn legacy_print<T: Debug>(&self, value: T) {
+    RRR RR GGGGGGGGGGGG.BR BBBBB..RRRRR. .....R B. .
+~                       b  bbbbb                b
+>     println!("{}", self.print(value));
+      GGGGGGGG.YRRY. RRRR.GGGGG.........
+>   }
+    .
+>
+>   pub fn create() -> Self {
+    RRR RR GGGGGG.. RR RRRR .
+>     Self::new(Path::new("/tmp/example").to_str().unwrap_or_default())
+      RRRR..GGG.......GGG.YYYYYYYYYYYYYY..GGGGGG...GGGGGGGGGGGGGGGGG...
+~               bbbb
+>   }
+    .
+> }
+  .
+>
+> impl<T: Debug> Printable<T> for Example {
+  RRRR.BR BBBBB. BBBBBBBBB.B. RRR BBBBBBB .
+~      b  bbbbb  bbbbbbbbb b      bbbbbbb
+>   fn print(&self, value: T) -> String {
+    RR GGGGG.RRRRR. .....R B. RR BBBBBB .
+~                          b     bbbbbb
+>     let label = if Self::VERSION.starts_with('1') { "valid" } else { "invalid" };
+      RRR ..... R RR RRRR..PPPPPPP.GGGGGGGGGGG.YYY. . YYYYYYY . RRRR . YYYYYYYYY ..
+>     format!("{}: {value:?} ({label}, {})\n", self.name, 1.5e-3_f64)
+      GGGGGGG.YRRY R.......R YR.....RY RRYPPY. RRRR...... PPPPPPPRRR.
+>   }
+    .
+> }
+  .
+>
+> fn main() {
+  RR GGGG.. .
+>   // Line comment: https://example.com
+    CC CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+>   let user = User { id: 1, name: String::from("Kai"), status: Some(Status::Active) };
+    RRR .... R BBBB . ..R P. ....R BBBBBB..GGGG.YYYYY.. ......R BBBB.BBBBBB..BBBBBB. ..
+~              bbbb                bbbbbb                       bbbb bbbbbb  bbbbbb
+>   let example = Example::create();
+    RRR ....... R BBBBBBB..GGGGGG...
+~                 bbbbbbb
+>   for id in [1, 2, 3].into_iter().filter(|n| n % 2 != 0) {
+    RRR .. RR .P. P. P..GGGGGGGGG...GGGGGG.R.R . R P RR P. .
+>     example.legacy_print(User { id, ..user.clone() });
+      ........GGGGGGGGGGGG.BBBB . ... RR.....GGGGG.. ...
+~                          bbbb
+>   }
+    .
+>   println!("{:?} {} {}", None::<User>, true, MAX_COUNT.max(COUNT.load(Ordering::Relaxed)));
+    GGGGGGGG.YR..R RR RRY. BBBB...BBBB.. RRRR. PPPPPPPPP.GGG.PPPPP.GGGG...........BBBBBBB....
+~                          bbbb   bbbb                                  bbbbbbbb  bbbbbbb
+> }
+  .

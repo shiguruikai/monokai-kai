@@ -1,0 +1,74 @@
+> #!/usr/bin/env bash
+  CCCCCCCCCCCCCC CCCC
+> # Line comment: https://example.com
+  C CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+> set -euo pipefail
+  GGG YYYY YYYYYYYY
+>
+> readonly MAX_COUNT=255
+  RRRRRRRR .........RPPP
+> log_file="${TMPDIR:-/tmp}/example.log"
+  ........RYRR......RRR...RYYYYYYYYYYYYY
+>
+> # Prints a timestamped message and appends it to the log file.
+  C CCCCCC C CCCCCCCCCCC CCCCCCC CCC CCCCCCC CC CC CCC CCC CCCCC
+> print_message() {
+  GGGGGGGGGGGGG.. .
+>   local message="${1:-Monokai Kai}"
+    RRRRR .......RYOOORR....... ...OY
+>   local line="[$(date +%H:%M:%S)] ${message}"
+    RRRRR ....RYYRRGGGG YYYYYYYYYRY RR.......RY
+>   echo "$line"
+    GGGG YR....Y
+>   echo "$line" >> "$log_file"
+    GGGG YR....Y RR YR........Y
+> }
+  .
+>
+> if [[ $# -eq 0 ]]; then
+  RR GG OO RRR P GG. RRRR
+>   cat <<EOF >&2
+    GGG RRYYY RRR
+> Usage: $0 {start|stop} [name...]
+  YYYYYY OO YYYYYYYYYYYY YYYYYYYYY
+> EOF
+  YYY
+>   exit 1
+    GGGG P
+> fi
+  RR
+>
+> case "$1" in
+  RRRR YOOY RR
+>   start)
+    YYYYYR
+>     shift
+      GGGGG
+>     for name in "$@"; do
+      RRR .... RR YOOY. RR
+>       print_message "Hello, ${name} (max: $MAX_COUNT)"
+        GGGGGGGGGGGGG YYYYYYY RR....R YYYYY R.........YY
+>     done
+      RRRR
+>     ;;
+      RR
+>   stop)
+    YYYYR
+>     print_message
+      GGGGGGGGGGGGG
+>     sort "$log_file" | uniq -c
+      GGGG YR........Y R GGGG YY
+>     ;;
+      RR
+>   *)
+    RR
+>     echo "Unknown command: $1" >&2
+      GGGG YYYYYYYY YYYYYYYY OOY RRR
+>     exit 2
+      GGGG P
+>     ;;
+      RR
+> esac
+  RRRR
+> echo "Exit code: $?"
+  GGGG YYYYY YYYYY OOY

@@ -1,0 +1,149 @@
+> /*
+  DD
+~ ii
+>  * Block comment: https://example.com/docs
+   D DDDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD
+~  i iiiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+> package example
+  RRRRRRR .......
+>
+> import java.util.Locale
+  RRRRRR ....R....R......
+> import kotlin.math.*
+  RRRRRR ......R....RR
+>
+> const val MAX_COUNT = 0xff
+  RRRRR RRR ......... R PPPP
+>
+> /** Status of a [User]. */
+  DDD DDDDDD DD D DDDDDDD DD
+~ iii iiiiii ii i iiiiiii ii
+> enum class Status {
+  RRRR RRRRR ...... .
+>   ACTIVE,
+    .......
+>
+>   /** Use [ACTIVE] instead. */
+    DDD DDD DDDDDDDD DDDDDDDD DD
+~   iii iii iiiiiiii iiiiiiii ii
+>   @Deprecated("Use ACTIVE instead.", ReplaceWith("ACTIVE"))
+    A...........YYYY YYYYYY YYYYYYYYY. ............YYYYYYYY..
+>   LEGACY,
+    .......
+> }
+  .
+>
+> /** A type that can format a value. */
+  DDD D DDDD DDDD DDD DDDDDD D DDDDDD DD
+~ iii i iiii iiii iii iiiiii i iiiiii ii
+> fun interface Printable<T> {
+  RRR RRRRRRRRR .........R.R .
+>   /**
+    DDD
+~   iii
+>    * Formats a value.
+     D DDDDDDD D DDDDDD
+~    i iiiiiii i iiiiii
+>    * @param value The value to format.
+     D DDDDDD DDDDD DDD DDDDD DD DDDDDDD
+~    i iiiiii iiiii iii iiiii ii iiiiiii
+>    * @return The formatted text.
+     D DDDDDDD DDD DDDDDDDDD DDDDD
+~    i iiiiiii iii iiiiiiiii iiiii
+>    */
+     DD
+~    ii
+>   fun print(value: T): String
+    RRR ......RRRRRR ..R ......
+> }
+  .
+>
+> /** An immutable user record. */
+  DDD DD DDDDDDDDD DDDD DDDDDDD DD
+~ iii ii iiiiiiiii iiii iiiiiii ii
+> data class User(val id: Int, val name: String, val status: Status?)
+  RRRR RRRRR .....RRR ..R .... RRR ....R ....... RRR ......R ......R.
+>
+> abstract class Base
+  RRRRRRRR RRRRR ....
+>
+> /**
+  DDD
+~ iii
+>  * Sample class for **Monokai Kai** with *italic* and `code` text.
+   D DDDDDD DDDDD DDD DDDDDDDDD DDDDD DDDD DDDDDDDD DDD DDDDDD DDDDD
+~  i iiiiii iiiii iii iiiiiiiii iiiii iiii iiiiiiii iii iiiiii iiiii
+>  * @see <https://example.com>
+   D DDDD DDDDDDDDDDDDDDDDDDDDD
+~  i iiii iiiiiiiiiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+> class Example<T>(private val name: String) : Base(), Printable<T> {
+  RRRRR .......R.R.RRRRRRR RRR ....R ....... R ....... .........R.R .
+>   init {
+    RRRR .
+>     count++
+      .....RR
+>   }
+    .
+>
+>   override fun print(value: T): String {
+    RRRRRRRR RRR ......RRRRRR ..R ...... .
+>     val pattern = Regex("""^v?(\d+)\.[0-9a-z]+$""", RegexOption.IGNORE_CASE)
+      RRR ....... R ......YYYYYYYYYYYYYYYYYYYYYYYYYY. ...........R............
+>     val label = if (pattern.matches(VERSION)) "valid" else "invalid"
+      RRR ..... R RR ........R................. YYYYYYY RRRR YYYYYYYYY
+>     return "${this.name}: $value ($label, ${1.5e-3f})\n"
+      RRRRRR Y......R.....Y ...... Y......Y ..PR..R...YPPY
+>   }
+    .
+>
+>   @Deprecated("Use print instead.", ReplaceWith("print(value)"))
+    A...........YYYY YYYYY YYYYYYYYY. ............YYYYYYYYYYYYYY..
+>   fun legacyPrint(value: T) {
+    RRR ............RRRRRR .. .
+>     println(print(value))
+      ..............RRRRR..
+>   }
+    .
+>
+>   companion object {
+    RRRRRRRRR RRRRRR .
+>     const val VERSION = "1.2.3"
+      RRRRR RRR ....... R YYYYYYY
+>     var count = 0
+      RRR ..... R P
+>       private set
+        RRRRRRR RRR
+>
+>     @JvmStatic
+      A.........
+>     fun create(): Example<User> = Example("Example".lowercase(Locale.ROOT))
+      RRR ........R .......R....R R ........YYYYYYYYYR................R......
+>   }
+    .
+> }
+  .
+>
+> fun main() {
+  RRR ...... .
+>   // Line comment: https://example.com
+    CC CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+>   val user = User(1, "Kai", Status.ACTIVE)
+    RRR .... R .....P. YYYYY. ......R.......
+>   val example = Example.create()
+    RRR ....... R .......R........
+>   for (id in listOf(1, 2, 3).filter { it % 2 != 0 }) {
+    RRR ... RR .......P. P. P.R...... . .. R P RR P .. .
+>     example.legacyPrint(user.copy(id = id))
+      .......R................R....... R ....
+>   }
+    .
+>   println(listOf(user.status, null, true, max(MAX_COUNT, Example.count)))
+    ...................R....... RRRR. RRRR. .............. .......R........
+> }
+  .

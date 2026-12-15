@@ -1,0 +1,156 @@
+// README の配色表のとおりに、サンプルに色が付くことを確かめる。
+// 期待する色と書体は README から読むので、README とテーマの食い違いも検出する。
+import path from "node:path";
+import { test } from "node:test";
+import { examples, fail, readme } from "./examples.mjs";
+
+// ---- README の表 ----
+
+const FONT_STYLES = { 斜体: "italic", 太字: "bold", 下線: "underline" };
+
+/** 見出しの直後にある表を、{ 列名: 値 } の配列にする。 */
+function readTable(heading) {
+  const section = readme.split(/^#+ /m).find((text) => text.startsWith(`${heading}\n`));
+  const [header, , ...rows] = section
+    .split("\n")
+    .filter((line) => line.startsWith("|"))
+    .map((line) =>
+      line
+        .split("|")
+        .slice(1, -1)
+        .map((cell) => cell.trim()),
+    );
+  return rows.map((cells) => Object.fromEntries(cells.map((cell, i) => [header[i], cell])));
+}
+
+// 「文字色」の表は適用箇所、「言語ごとの配色」の表は「対象: 要素」で引く。（）の補足は除く。
+const readmeStyles = [
+  ...readTable("文字色").flatMap((row) =>
+    row["主な適用箇所"]
+      .replace(/（.*?）/g, "")
+      .split("、")
+      .map((place) => [place, row]),
+  ),
+  ...readTable("言語ごとの配色").map((row) => [`${row["対象"].replace(/（.*?）/g, "")}: ${row["要素"]}`, row]),
+];
+
+/** README で、指定した名前で始まる行の色と書体を返す。 */
+function readmeStyle(name) {
+  const row = readmeStyles.find(([place]) => place.startsWith(name))?.[1];
+  if (!row) fail(`README の配色表に「${name}」がない。`);
+  const fontStyle = row["書体"]
+    .split(" ")
+    .filter(Boolean)
+    .map((style) => FONT_STYLES[style])
+    .join(" ");
+  return `${row["色コード"].replaceAll("`", "")} ${fontStyle}`.trim();
+}
+
+// ---- 検査の内容 ----
+
+const PROGRAMS = "cpp cs go groovy java js kt php py rs ts";
+
+// [README での名前, 対象の拡張子, 対象の語, 例外の拡張子]
+// 例外は、言語サーバーがないと README の色にならない言語。多くは、文法がその役割を区別しないことによる。
+// 例外の言語が README の色になったときも失敗するので、そのときは例外から外す。
+// prettier-ignore
+const CHECKS = [
+  // 文字色
+  ['ローカル変数名', 'cs go groovy java kt php py rs', /\$?\blabel(?= :?=)/],
+  ['名前空間', 'cpp cs go php', /(?<=^(?:namespace|package) )\w+/],
+  ['特殊な変数名', 'ps1', /\$\?/],
+  ['タグの山括弧', 'html tsx xml', /<(?=h2|p>|tags>)|(?<=<\/(?:h2|p|tags))>/],
+  ['キーワード', PROGRAMS, /(?<!from |')\b(?:return|if|for|foreach|class|struct|enum|interface|import|const|static)\b/],
+  ['演算子', PROGRAMS, /(?<= )(?:=|:=|!=|!==|%)(?= )/],
+  ['プリミティブ型', 'cpp cs go groovy java php rs ts', /\b(?:int|bool|void|number|u32)\b/],
+  ['言語定数', `${PROGRAMS} json toml yaml`, /\b(?:true|True|null|nil|nullptr|undefined)\b/],
+  ['this／self', 'cpp cs java js php py rs ts', /\b(?:this|self)(?=\.|->)/],
+  ['this／self', 'groovy', /(?<!\{)\bthis(?=\.)/],
+  ['パラメーター名', PROGRAMS, /(?<=\bT |T& |mixed )\$?value(?=\)(?!.*= 0))|\bvalue(?=: T| T\)|\) \{)/, 'kt php rs'],
+  ['アノテーション', 'cpp cs groovy kt py rs ts', /(?<=@|\[)(?:Override|[Dd]eprecated|dataclass|Obsolete|sealed)\b/, 'cs kt'],
+  ['アノテーション', 'java php', /(?<=@|#\[\\)Override\b/],
+  ['文字列', `${PROGRAMS} toml`, /(["'])1\.2\.3\1/],
+  ['関数名', PROGRAMS, /\b(?:legacy_?print|create)(?=[(<])/i, 'kt'],
+  ['CSSのクラス名', 'css scss', /(?<=\.)card(?:__title)?\b/],
+  ['ID名', 'css', /(?<=#)app\b/],
+  ['プロパティ名', 'cpp cs groovy java js kt php py rs ts', /(?<=\b(?:this|self)(?:\.|->))#?_?name_?\b/, 'groovy kt py rs'],
+  ['属性名', 'html xml', /(?<= )(?:class|id|version)(?==)/],
+  ['設定ファイルのキー', 'json toml yaml', /\bmaxCount\b/],
+  ['クラス名', 'cpp cs groovy java js kt php py rs ts', /(?<=\b(?:class|struct) )(?:Example|Base|User)\b/, 'kt'],
+  ['クラス名', 'go', /(?<=^type )(?:Example|Base|User)\b/],
+  ['列挙型', 'cpp cs groovy java kt php rs ts', /(?<=\benum (?:class )?)Status\b/, 'groovy kt'],
+  ['インターフェース名', 'cs groovy java kt php ts', /(?<=\binterface )I?Printable\b/, 'groovy java kt'],
+  ['組み込み型の型ヒント', 'py', /(?<=: |-> )(?:int|str)\b/],
+  ['型エイリアス', 'ts', /(?<=\btype )User\b/],
+  ['型パラメーター', 'cs', /(?<=(?:interface IPrintable|class Example)<)T\b/],
+  ['タグ名', 'html tsx xml', /(?<=<\/?)(?:h2|p|tags)\b/],
+  ['ハイパーリンク', 'css md', /(?<=\()https:[^ )]+/],
+  ['数字', `${PROGRAMS} sh`, /\b(?:0xff|255)\b/],
+  ['数字', 'cpp go java js json php py rs toml ts yaml', /\b1\.5e-3/],
+  ['定数', `${PROGRAMS} sh`, /\b(?:MAX_COUNT|MaxCount)(?=(?:: \w+)? ?=)/, 'cpp cs groovy java kt sh'],
+  ['列挙型メンバー', 'cpp cs groovy java kt php rs ts', /(?<=^ +(?:case )?)(?:ACTIVE|Active)\b/, 'kt rs'],
+  ['コメント', PROGRAMS, /(?:\/\/|#) Line comment.*/],
+  ['ブロックコメント', 'cpp cs go groovy java js kt php rs ts', /Block comment.*/],
+  ['ドキュメントコメントのタグ', 'cpp groovy java js php ts', /@(?:param|deprecated)\b/, 'groovy'],
+  ['ドキュメントコメント内の型名', 'cpp groovy java js php ts', /(?<=@param (?:T |\{T\} )?)\$?value\b/, 'groovy php'],
+
+  // 言語ごとの配色
+  ['文字列: 埋め込み式の記号', 'cs groovy js php py ts', /\{(?=\$?(?:this|self)\b)/],
+  ['文字列: エスケープ', 'cpp cs go groovy java js kt php py rs ts', /\\n/],
+  ['文字列: プレースホルダー', 'go', /%[svg]/],
+  ['正規表現: 区切り', 'js ts', /\/(?=\^v)|(?<=\$)\/i/],
+  ['正規表現: 文字クラス', 'js py ts', /(?<=v\?\()\\d/],
+  ['正規表現: アンカー', 'js py ts', /\^(?=v\?)|(?<=z\]\+)\$/],
+  ['正規表現: 量指定子', 'js py ts', /(?<=\^v)\?|(?<=\\d|z\])\+/],
+  ['正規表現: 文字のエスケープ', 'js py ts', /\\\.(?=\[)/],
+  ['正規表現: グループと文字集合の括弧', 'js py ts', /(?<=v\?)\(|(?<=\\d\+)\)|\[(?=0-9a-z)|(?<=0-9a-z)\]/],
+  ['CSS: 疑似クラス', 'css scss', /\b(?:hover|before)\b/],
+  ['CSS: 値のキーワード', 'css scss', /\b(?:solid|screen)\b/],
+  ['Markdown: 見出し', 'md', /(?<=^## ).+/],
+  ['Markdown: 記号', 'md', /^#+|^-(?= )/],
+  ['Markdown: インラインコード', 'md', /inline code|Homepage(?=\])/],
+  ['Markdown: コードブロックの言語名', 'md', /(?<=^```)ts/],
+  ['shell: 位置パラメーター', 'sh', /\$[01?#@]/],
+];
+
+// ---- テスト ----
+
+const isComment = (token) => token.scopes.some((scope) => /^comment|^string\.quoted\.docstring/.test(scope));
+
+/** 語に当たる部分の色と書体を調べ、期待と異なるものを返す。 */
+function inspect({ name, lines }, pattern, expected, inComment) {
+  const mismatches = [];
+  let count = 0;
+  lines.forEach(({ text, tokens }, i) => {
+    for (const { index, 0: word } of text.matchAll(new RegExp(pattern, `${pattern.flags}g`))) {
+      const overlaps = tokens.filter((token) => token.start < index + word.length && index < token.end);
+      if (overlaps.some(isComment) !== inComment) continue;
+      count++;
+      const styles = new Set(overlaps.map((token) => `${token.color} ${token.fontStyle}`.trim()));
+      if (styles.size === 1 && styles.has(expected)) continue;
+      mismatches.push(`${name}:${i + 1}  ${word}  期待: ${expected}  実際: ${[...styles].join(", ")}`);
+    }
+  });
+  return { count, mismatches };
+}
+
+for (const [place, targets, pattern, exceptions = ""] of CHECKS) {
+  test(`README: ${place}`, () => {
+    const expected = readmeStyle(place);
+    const inComment = /コメント/.test(place);
+    const problems = [];
+    for (const extension of targets.split(" ")) {
+      const sources = examples.filter(({ name, skip }) => !skip && path.extname(name) === `.${extension}`);
+      const results = sources.map((source) => inspect(source, pattern, expected, inComment));
+      const mismatches = results.flatMap((result) => result.mismatches);
+      if (sources.length > 0 && results.every(({ count }) => count === 0)) {
+        problems.push(`.${extension} のサンプルに、検査の対象の語がない。`);
+      } else if (!exceptions.split(" ").includes(extension)) {
+        problems.push(...mismatches);
+      } else if (sources.length > 0 && mismatches.length === 0) {
+        problems.push(`.${extension} は README の色になったので、例外から外す。`);
+      }
+    }
+    if (problems.length > 0) fail(problems.join("\n"));
+  });
+}

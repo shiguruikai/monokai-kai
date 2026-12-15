@@ -1,0 +1,89 @@
+> /*
+  DD
+~ ii
+>  * Block comment: https://example.com/docs
+   D DDDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD
+~  i iiiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+> @charset "UTF-8";
+  RRRRRRRR ........
+> @import url(https://example.com/base.css);
+  RRRRRRR GGG.LLLLLLLLLLLLLLLLLLLLLLLLLLLL..
+~             uuuuuuuuuuuuuuuuuuuuuuuuuuuu
+>
+> :root {
+  .RRRR .
+>   --accent: #ff6188;
+    ........R RPPPPPP.
+>   --radius: 4px;
+    ........R PRR.
+> }
+  .
+>
+> body {
+  IIII .
+~ bbbb
+>   margin: 0;
+    bbbbbbR P.
+>   font-family: "Fira Code", monospace;
+    bbbbbbbbbbbR YYYYY YYYYY. OOOOOOOOO.
+>   color: rgb(223 223 223 / 90%);
+    bbbbbR GGG.PPP PPP PPP O PPR..
+> }
+  .
+>
+> #app > .card {
+  .GGG R .GGGG .
+~  bbb    bbbb
+>   padding: calc(var(--radius) * 2) 1.5em;
+    bbbbbbbR GGGG.GGG.......... R P. PPPRR.
+>   border: 1px solid var(--accent) !important;
+    bbbbbbR PRR OOOOO GGG.......... RRRRRRRRRR.
+>   animation: fade-in 0.3s ease-in;
+    bbbbbbbbbR OOOOOOO PPPR OOOOOOO.
+> }
+  .
+>
+> .card:hover .card__title,
+  .GGGG.RRRRR .GGGGGGGGGGG.
+~  bbbb        bbbbbbbbbbb
+> .card[data-id="1"]::before {
+  .GGGG.bbbbbbbRYYY...RRRRRR .
+~  bbbb
+>   content: "\2022";
+    bbbbbbbR YPPPPPY.
+>   color: white;
+    bbbbbR OOOOO.
+> }
+  .
+>
+> a:not(:visited) + small ~ p {
+  I.RRR..RRRRRRR. R IIIII R I .
+~ b                 bbbbb   b
+>   text-decoration: underline wavy;
+    bbbbbbbbbbbbbbbR OOOOOOOOO OOOO.
+> }
+  .
+>
+> @media screen and (min-width: 768px) {
+  RRRRRR OOOOOO RRR .bbbbbbbbbR PPPRR. .
+>   .card {
+    .GGGG .
+~    bbbb
+>     max-width: 50%;
+      bbbbbbbbbR PPR.
+>   }
+    .
+> }
+  .
+>
+> @keyframes fade-in {
+  RRRRRRRRRR OOOOOOO .
+>   from { opacity: 0; }
+    PPPP . bbbbbbbR P. .
+>   to { opacity: 1; }
+    PP . bbbbbbbR P. .
+> }
+  .

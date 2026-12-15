@@ -1,0 +1,92 @@
+> <#
+  DD
+~ ii
+> .SYNOPSIS
+  DDDDDDDDD
+~ UUUUUUUUU
+>   Prints timestamped messages for the Monokai Kai sample.
+    DDDDDD DDDDDDDDDDD DDDDDDDD DDD DDD DDDDDDD DDD DDDDDDD
+~   iiiiii iiiiiiiiiii iiiiiiii iii iii iiiiiii iii iiiiiii
+> .PARAMETER Command
+  DDDDDDDDDD DDDDDDD
+~ UUUUUUUUUU UUUUUUU
+>   The command to run: start or stop.
+    DDD DDDDDDD DD DDDD DDDDD DD DDDDD
+~   iii iiiiiii ii iiii iiiii ii iiiii
+> .LINK
+  DDDDD
+~ UUUUU
+>   https://example.com
+    DDDDDDDDDDDDDDDDDDD
+~   iiiiiiiiiiiiiiiiiii
+> #>
+  DD
+~ ii
+> param(
+  RRRRR.
+>   [Parameter(Mandatory = $true, Position = 0)]
+    AAAAAAAAAA.OOOOOOOOO R .RRRRR OOOOOOOO R P.A
+>   [string]$Command,
+    .RRRRRR.........R
+>   [Parameter(ValueFromRemainingArguments = $true)]
+    AAAAAAAAAA.OOOOOOOOOOOOOOOOOOOOOOOOOOO R .RRRR.A
+>   [string[]]$Names = @()
+    .RRRRRR......... R R..
+> )
+  .
+>
+> # Line comment: https://example.com
+  C CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+> Set-Variable -Name MAX_COUNT -Value 255 -Option Constant
+  GGGGGGGGGGGG R.... ......... R..... PPP R...... ........
+> $logFile = Join-Path $env:TEMP "example.log"
+  ........ R GGGGGGGGG ......... YYYYYYYYYYYYY
+>
+> # Prints a timestamped message and appends it to the log file.
+  C CCCCCC C CCCCCCCCCCC CCCCCCC CCC CCCCCCC CC CC CCC CCC CCCCC
+> function Write-Message {
+  RRRRRRRR GGGGGGGGGGGGG .
+>   param([string]$Message = "Monokai Kai")
+    RRRRR..RRRRRR......... R YYYYYYYY YYYY.
+>   $line = "[$(Get-Date -Format HH:mm:ss)] $Message"
+    ..... R YYRRGGGGGGGG RYYYYYY YYYYYYYYRY ........Y
+>   Write-Output $line
+    GGGGGGGGGGGG .....
+>   $line >> $logFile
+    ..... RR ........
+> }
+  .
+>
+> switch ($Command) {
+  RRRRRR .......... .
+>   "start" {
+    YYYYYYY .
+>     foreach ($name in $Names) {
+      RRRRRRR ...... RR ....... .
+>       Write-Message "Hello, ${name} (max: $MAX_COUNT)"
+        GGGGGGGGGGGGG YYYYYYY ....... YYYYY ..........YY
+>     }
+      .
+>   }
+    .
+>   "stop" {
+    YYYYYY .
+>     Write-Message
+      GGGGGGGGGGGGG
+>     Get-Content $logFile | Sort-Object | Group-Object -NoElement
+      GGGGGGGGGGG ........ R GGGGGGGGGGG R GGGGGGGGGGGG R.........
+>   }
+    .
+>   default {
+    RRRRRRR .
+>     Write-Error "Unknown command: $Command"
+      GGGGGGGGGGG YYYYYYYY YYYYYYYY ........Y
+>     exit 2
+      RRRR P
+>   }
+    .
+> }
+  .
+> Write-Output "Exit code: $(if ($?) { 0 } else { 1 })"
+  GGGGGGGGGGGG YYYYY YYYYY RRRR .WW. . P . RRRR . P .RY
+~                                bb

@@ -1,0 +1,57 @@
+> <?xml version="1.0" encoding="UTF-8"?>
+  <<III bbbbbbb.YYYYY bbbbbbbb.YYYYYYY<<
+~   bbb
+> <?xml-stylesheet type="text/css" href="example.css"?>
+  <<IIIIIIIIIIIIII bbbb.YYYYYYYYYY bbbb.YYYYYYYYYYYYY<<
+~   bbbbbbbbbbbbbb
+> <!-- Comment: https://example.com/docs -->
+  DDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD DDD
+~ iiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii iii
+> <!DOCTYPE project [
+  <<RRRRRRR RRRRRRR .
+>   <!ENTITY homepage "https://example.com">
+    <<RRRRRR RRRRRRRR YYYYYYYYYYYYYYYYYYYYY<
+> ]>
+  .<
+> <project xmlns="https://example.com/schema" xmlns:meta="https://example.com/meta" version="1.2.3">
+  <IIIIIII bbbbb.YYYYYYYYYYYYYYYYYYYYYYYYYYYY bbbbb.bbbb.YYYYYYYYYYYYYYYYYYYYYYYYYY bbbbbbb.YYYYYYY<
+~  bbbbbbb
+>   <name>Monokai Kai</name>
+    <IIII<....... ...<<IIII<
+~    bbbb              bbbb
+>   <meta:homepage>&homepage;</meta:homepage>
+    <IIII.IIIIIIII<PPPPPPPPPP<<IIII.IIIIIIII<
+~    bbbb bbbbbbbb             bbbb bbbbbbbb
+>   <settings maxCount="255" ratio="1.5e-3" private="true"/>
+    <IIIIIIII bbbbbbbb.YYYYY bbbbb.YYYYYYYY bbbbbbb.YYYYYY<<
+~    bbbbbbbb
+>   <tags>
+    <IIII<
+~    bbbb
+>     <tag>dark</tag>
+      <III<....<<III<
+~      bbb       bbb
+>     <tag>monokai</tag>
+      <III<.......<<III<
+~      bbb          bbb
+>   </tags>
+    <<IIII<
+~     bbbb
+>   <users>
+    <IIIII<
+~    bbbbb
+>     <user id="1" status="active">Kai</user>
+      <IIII bb.YYY bbbbbb.YYYYYYYY<...<<IIII<
+~      bbbb                             bbbb
+>     <user id="2">Legacy</user>
+      <IIII bb.YYY<......<<IIII<
+~      bbbb                bbbb
+>   </users>
+    <<IIIII<
+~     bbbbb
+>   <description><![CDATA[Characters like <, > and & are not escaped here.]]></description>
+    <IIIIIIIIIII<YYYYYYYYYYYYYYYYYYY YYYY YY Y YYY Y YYY YYY YYYYYYY YYYYYYYY<<IIIIIIIIIII<
+~    bbbbbbbbbbb                                                               bbbbbbbbbbb
+> </project>
+  <<IIIIIII<
+~   bbbbbbb

@@ -1,0 +1,164 @@
+> """
+  DDD
+~ iii
+> Sample module for **Monokai Kai** with *italic* and `code` text.
+  DDDDDD DDDDDD DDD DDDDDDDDD DDDDD DDDD DDDDDDDD DDD DDDDDD DDDDD
+~ iiiiii iiiiii iii iiiiiiiii iiiii iiii iiiiiiii iii iiiiii iiiii
+>
+> See: https://example.com
+  DDDD DDDDDDDDDDDDDDDDDDD
+~ iiii iiiiiiiiiiiiiiiiiii
+> """
+  DDD
+~ iii
+>
+> import os
+  RRRRRR ..
+> import re
+  RRRRRR ..
+> from abc import ABC
+  RRRR ... RRRRRR PPP
+> from dataclasses import dataclass, replace
+  RRRR ........... RRRRRR .......... .......
+> from enum import Enum
+  RRRR .... RRRRRR ....
+> from typing import ClassVar, Final, Protocol, TypeVar
+  RRRR ...... RRRRRR ......... ...... ......... .......
+> from warnings import deprecated
+  RRRR ........ RRRRRR ..........
+>
+> MAX_COUNT: Final = 0xff
+  PPPPPPPPP. ..... R PPPP
+> T = TypeVar("T")
+  . R GGGGGGG.YYY.
+>
+>
+> class Status(Enum):
+  RRRRR BBBBBB.BBBB..
+~       bbbbbb bbbb
+>     """Status of a user."""
+      DDDDDDDDD DD D DDDDDDDD
+~     iiiiiiiii ii i iiiiiiii
+>
+>     ACTIVE = "active"
+      PPPPPP R YYYYYYYY
+>     LEGACY = "legacy"
+      PPPPPP R YYYYYYYY
+>     """Deprecated: Use :attr:`ACTIVE` instead."""
+      DDDDDDDDDDDDDD DDD DDDDDDDDDDDDDD DDDDDDDDDDD
+~     iiiiiiiiiiiiii iii iiiiiiiiiiiiii iiiiiiiiiii
+>
+>
+> class Printable(Protocol[T]):
+  RRRRR BBBBBBBBB..............
+~       bbbbbbbbb
+>     """A type that can format a value."""
+      DDDD DDDD DDDD DDD DDDDDD D DDDDDDDDD
+~     iiii iiii iiii iii iiiiii i iiiiiiiii
+>
+>     def print(self, value: T) -> str:
+      RRR GGGGG.OOOO. OOOOO. .. .. BBB.
+~                                  iii
+>         """
+          DDD
+~         iii
+>         Formats a value.
+          DDDDDDD D DDDDDD
+~         iiiiiii i iiiiii
+>
+>         :param value: The value to format.
+          DDDDDD DDDDDD DDD DDDDD DD DDDDDDD
+~         iiiiii iiiiii iii iiiii ii iiiiiii
+>         :return: The formatted text.
+          DDDDDDDD DDD DDDDDDDDD DDDDD
+~         iiiiiiii iii iiiiiiiii iiiii
+>         """
+          DDD
+~         iii
+>         ...
+          ...
+>
+>
+> @dataclass(frozen=True)
+  AAAAAAAAAA.OOOOOORRRRR.
+> class User:
+  RRRRR BBBB.
+~       bbbb
+>     """An immutable user record."""
+      DDDDD DDDDDDDDD DDDD DDDDDDDDDD
+~     iiiii iiiiiiiii iiii iiiiiiiiii
+>
+>     id: int
+      GG. BBB
+~         iii
+>     name: str
+      ..... BBB
+~           iii
+>     status: Status | None = None
+      ....... ...... R RRRR R RRRR
+>
+>
+> class Base(ABC):
+  RRRRR BBBB.PPP..
+~       bbbb
+>     """Abstract base class."""
+      DDDDDDDDDDD DDDD DDDDDDDDD
+~     iiiiiiiiiii iiii iiiiiiiii
+>
+>
+> class Example(Base, Printable[T]):
+  RRRRR BBBBBBB.BBBB. ..............
+~       bbbbbbb bbbb
+>     VERSION: Final = "1.2.3"
+      PPPPPPP. ..... R YYYYYYY
+>     count: ClassVar[int] = 0
+      ...... .........BBB. R P
+~                     iii
+>
+>     def __init__(self, name: str) -> None:
+      RRR GGGGGGGG.OOOO. OOOO. BBB. .. RRRR.
+~                              iii
+>         self._name = name
+          RRRR...... R ....
+>         Example.count += 1
+          ............. RR P
+>
+>     def print(self, value: T) -> str:
+      RRR GGGGG.OOOO. OOOOO. .. .. BBB.
+~                                  iii
+>         pattern = re.compile(r"^v?(\d+)\.[0-9a-z]+$", re.IGNORECASE)
+          ....... R ...GGGGGGG.RRBYG.PPG.OO.YYYYYY.GBR. ...PPPPPPPPPP.
+>         label = "valid" if pattern.match(Example.VERSION) else "invalid"
+          ..... R YYYYYYY RR ........GGGGG.........PPPPPPP. RRRR YYYYYYYYY
+>         return f"{self._name}: {value} ({label}, {1.5e-3})\n"
+          RRRRRR RYRRRRR......RY R.....R YR.....RY RPPPPPPRYPPY
+>
+>     @deprecated("Use print() instead.")
+      AAAAAAAAAAA.YYYY YYYYYYY YYYYYYYYY.
+>     def legacy_print(self, value: T) -> None:
+      RRR GGGGGGGGGGGG.OOOO. OOOOO. .. .. RRRR.
+>         print(self.print(value))
+          GGGGG.RRRR.GGGGG........
+>
+>     @staticmethod
+      AAAAAAAAAAAAA
+>     def create() -> "Example[User]":
+      RRR GGGGGG.. .. YYYYYYYYYYYYYYY.
+>         return Example[User](os.path.basename("/tmp/example"))
+          RRRRRR ......................GGGGGGGG.YYYYYYYYYYYYYY..
+>
+>
+> if __name__ == "__main__":
+  RR ........ RR YYYYYYYYYY.
+>     # Line comment: https://example.com
+      C CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+>     user = User(1, "Kai", Status.ACTIVE)
+      .... R GGGG.P. YYYYY. .......PPPPPP.
+>     example = Example.create()
+      ....... R ........GGGGGG..
+>     for n in filter(lambda n: n % 2 != 0, [1, 2, 3]):
+      RRR . RR GGGGGG.RRRRRR O. . R P RR P. .P. P. P...
+>         example.legacy_print(replace(user, id=n))
+          ........GGGGGGGGGGGG.GGGGGGG...... OOR...
+>     print(user.status.value.upper() if user.status else None, max(MAX_COUNT, Example.count), True)
+      GGGGG...................GGGGG.. RR ........... RRRR RRRR. GGG.PPPPPPPPP. ............... RRRR.
