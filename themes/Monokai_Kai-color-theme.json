@@ -336,6 +336,9 @@
         // Ruby の YARD の説明文と括弧
         "comment.line.string.yard.ruby",
         "comment.line.punctuation.yard.ruby",
+        // R の #'
+        "comment.line.roxygen.r",
+        "comment.line.roxygen.r punctuation.definition.comment",
         // C# 拡張機能の semantic token（XML ドキュメント）の対応先
         "comment.documentation.cs",
         "comment.documentation.delimiter.cs",
@@ -366,6 +369,8 @@
         // Ruby の YARD の @param
         "comment.line.keyword.yard.ruby",
         "comment.line.keyword.punctuation.yard.ruby",
+        // R の roxygen2 の @param
+        "comment.line.roxygen.r keyword.other.r",
         // C# 拡張機能の semantic token（XML ドキュメント）の対応先
         "comment.documentation.name.cs"
       ],
@@ -396,6 +401,8 @@
         // Ruby の YARD の引数名と型名
         "comment.line.parameter.yard.ruby",
         "comment.line.type.yard.ruby",
+        // R の roxygen2 の引数名
+        "comment.line.roxygen.r variable.parameter.r",
         // C# 拡張機能の semantic token（XML ドキュメント）の対応先
         "comment.documentation.attribute.quotes.cs",
         "comment.documentation.attribute.value.cs"
@@ -622,6 +629,9 @@
         "variable.function",
         "meta.method.groovy",
         "meta.function-call.generic.python",
+        // R の関数の呼び出しと、list() などの型を作る関数
+        "meta.function-call.r",
+        "storage.type.r",
         // バッチファイルのコマンド echo, set など
         "keyword.command.batchfile"
       ],
@@ -636,7 +646,9 @@
         "variable",
         // Lua の example:print() の example、async という名前の変数
         "entity.name.class.lua",
-        "entity.name.tag.lua"
+        "entity.name.tag.lua",
+        // R の関数の引数（関数名の色を引き継がない）
+        "meta.function-call.arguments.r"
       ],
       "settings": {
         "foreground": "#dfdfdf",
@@ -807,6 +819,8 @@
         "keyword.operator.namespace.rust",
         "keyword.operator.navigation.groovy",
         "keyword.operator.class.php",
+        "punctuation.accessor.colons.r",
+        "support.namespace.r",
         "punctuation.access.module",
         // Rust の属性の中の括弧と区切り（属性の色を引き継がない）
         "meta.attribute.rust punctuation.brackets.round",

@@ -1,0 +1,163 @@
+> #' Sample module for **Monokai Kai** with *italic* and `code` text.
+  DD DDDDDD DDDDDD DDD DDDDDDDDD DDDDD DDDD DDDDDDDD DDD DDDDDD DDDDD
+~ ii iiiiii iiiiii iii iiiiiiiii iiiii iiii iiiiiiii iii iiiiii iiiii
+> #'
+  DD
+~ ii
+> #' @seealso <https://example.com>
+  DD DDDDDDDD DDDDDDDDDDDDDDDDDDDDD
+~ ii UUUUUUUU iiiiiiiiiiiiiiiiiiiii
+> NULL
+  RRRR
+>
+> library(stats)
+  GGGGGGG.......
+>
+> MAX_COUNT <- 0xff
+  ......... RR PPPP
+> VERSION <- "1.2.3"
+  ....... RR YYYYYYY
+>
+> # Status of a user.
+  C CCCCCC CC C CCCCC
+> Status <- c(ACTIVE = "active", LEGACY = "legacy")
+  ...... RR G.OOOOOO R YYYYYYYY. OOOOOO R YYYYYYYY.
+>
+> #' Creates a user record.
+  DD DDDDDDD D DDDD DDDDDDD
+~ ii iiiiiii i iiii iiiiiii
+> #'
+  DD
+~ ii
+> #' @param id The ID of the user.
+  DD DDDDDD TT DDD DD DD DDD DDDDD
+~ ii UUUUUU ii iii ii ii iii iiiii
+> #' @param name The name of the user.
+  DD DDDDDD TTTT DDD DDDD DD DDD DDDDD
+~ ii UUUUUU iiii iii iiii ii iii iiiii
+> #' @param status The status of the user.
+  DD DDDDDD TTTTTT DDD DDDDDD DD DDD DDDDD
+~ ii UUUUUU iiiiii iii iiiiii ii iii iiiii
+> #' @return A `User` object.
+  DD DDDDDDD D DDDDDD DDDDDDD
+~ ii UUUUUUU i iiiiii iiiiiii
+> new_user <- function(id, name, status = Status[["ACTIVE"]]) {
+  GGGGGGGG RR RRRRRRRR.OO. OOOO. OOOOOO R ........YYYYYYYY... .
+>   stopifnot(is.numeric(id), is.character(name))
+    GGGGGGGGG.GGGGGGGGGG..... GGGGGGGGGGGG.......
+>   structure(list(id = id, name = name, status = status), class = "User")
+    GGGGGGGGG.GGGG.OO R ... OOOO R ..... OOOOOO R ........ OOOOO R YYYYYY.
+> }
+  .
+>
+> #' Formats a value.
+  DD DDDDDDD D DDDDDD
+~ ii iiiiiii i iiiiii
+> #'
+  DD
+~ ii
+> #' @param value The value to format.
+  DD DDDDDD TTTTT DDD DDDDD DD DDDDDDD
+~ ii UUUUUU iiiii iii iiiii ii iiiiiii
+> #' @param ... Further arguments.
+  DD DDDDDD TTT DDDDDDD DDDDDDDDDD
+~ ii UUUUUU iii iiiiiii iiiiiiiiii
+> #' @return The formatted text.
+  DD DDDDDDD DDD DDDDDDDDD DDDDD
+~ ii UUUUUUU iii iiiiiiiii iiiii
+> #' @export
+  DD DDDDDDD
+~ ii UUUUUUU
+> format_value <- function(value, ...) UseMethod("format_value")
+  GGGGGGGGGGGG RR RRRRRRRR.OOOOO. OOO. GGGGGGGGG.YYYYYYYYYYYYYY.
+>
+> #' @rdname format_value
+  DD DDDDDDD DDDDDDDDDDDD
+~ ii UUUUUUU iiiiiiiiiiii
+> #' @export
+  DD DDDDDDD
+~ ii UUUUUUU
+> format_value.User <- function(value, ratio = 1.5e-3, ...) {
+  GGGGGGGGGGGGGGGGG RR RRRRRRRR.OOOOO. OOOOO R PPPPPP. OOO. .
+>   label <- if (grepl("^v?(\\d+)\\.[0-9a-z]+$", VERSION)) "valid" else 'invalid'
+    ..... RR RR .GGGGG.YYYYYPPYYYPPYYYYYYYYYYYY. ......... YYYYYYY RRRR YYYYYYYYY
+>   sprintf("%s: %s (%s, %.4f)\n", value$name, value$status, label, ratio)
+    GGGGGGG.YYYY YY YYYY YYYYYPPY. .....R..... .....R....... ...... ......
+> }
+  .
+>
+> # Abstract base class.
+  C CCCCCCCC CCCC CCCCCC
+> Base <- setRefClass("Base")
+  .... RR GGGGGGGGGGG.YYYYYY.
+>
+> Example <- setRefClass(
+  ....... RR GGGGGGGGGGG.
+>   "Example",
+    YYYYYYYYY.
+>   contains = "Base",
+    OOOOOOOO R YYYYYY.
+>   fields = list(name = "character", count = "numeric"),
+    OOOOOO R GGGG.OOOO R YYYYYYYYYYY. OOOOO R YYYYYYYYY..
+>   methods = list(
+    OOOOOOO R GGGG.
+>     legacy_print = function(value) {
+      OOOOOOOOOOOO R RRRRRRRR.OOOOO. .
+>       .Deprecated("format_value")
+        GGGGGGGGGGG.YYYYYYYYYYYYYY.
+>       count <<- count + 1L
+        ..... RRR ..... R PP
+>       cat(format_value(value))
+        GGG.GGGGGGGGGGGG........
+>       invisible(.self)
+        GGGGGGGGG.......
+>     }
+      .
+>   )
+    .
+> )
+  .
+>
+> create <- function(path = r"(C:\tmp\example)") {
+  GGGGGG RR RRRRRRRR.OOOO R YYYYYYYYYYYYYYYYYYY. .
+>   Example$new(name = basename(path), count = 0)
+    .......RGGG.OOOO R GGGGGGGG....... OOOOO R P.
+> }
+  .
+>
+> # Line comment: https://example.com
+  C CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+> user <- new_user(id = 1L, name = "Kai")
+  .... RR GGGGGGGG.OO R PP. OOOO R YYYYY.
+> example <- create()
+  ....... RR GGGGGG..
+> for (id in Filter(function(n) n %% 2 != 0, 1:3)) {
+  RRR ... RR GGGGGG.RRRRRRRR.O. . RR P RR P. PRP.. .
+>   if (id > 2 && !is.null(user$name)) next
+    RR ... R P RR RGGGGGGG.....R...... RRRR
+>   user$id <- id
+    ....R.. RR ..
+>   example$legacy_print(user)
+    .......RGGGGGGGGGGGG......
+> }
+  .
+>
+> users <- data.frame(id = c(1, 2, NA), `full name` = LETTERS[1:3], check.names = FALSE)
+  ..... RR GGGGGGGGGG.OO R G.P. P. RR.. OOOOO OOOOO R PPPPPPP.PRP.. OOOOOOOOOOO R RRRRR.
+> users |>
+  ..... RR
+>   subset(id %in% c(1, 2) | is.na(id), select = "full name") |>
+    GGGGGG... RRRR G.P. P. R GGGGG..... OOOOOO R YYYYY YYYYY. RR
+>   utils::head(n = 2) |>
+    .......GGGG.O R P. RR
+>   print()
+    GGGGG..
+>
+> model <- lm(mpg ~ wt, data = mtcars)
+  ..... RR GG.... R ... OOOO R .......
+> square <- \(x) x^2
+  ...... RR .... .RP
+> print(c(square(3), sqrt(MAX_COUNT), stats::median(mtcars$mpg), pi, Inf))
+  GGGGG.G.GGGGGG.P.. GGGG............ .......GGGGGG.......R..... PP. RRR..
+> print(coef(model)[["wt"]] < 0 || identical(example$count, 2))
+  GGGGG.GGGG.........YYYY.. R P RR GGGGGGGGG........R...... P..
