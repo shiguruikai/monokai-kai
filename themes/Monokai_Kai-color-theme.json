@@ -238,6 +238,35 @@
       "foreground": "#aa8257",
       "italic": true,
       "bold": false
+    },
+    // Razor（C# 拡張機能）の @* *@ と <!-- --> の記号、HTML の属性値、タグの山括弧。
+    // 拡張機能が対応付けるスコープでは、HTML のファイルと違う色になる。
+    "razorCommentTransition": {
+      "foreground": "#629755",
+      "italic": true
+    },
+    "razorCommentStar": {
+      "foreground": "#629755",
+      "italic": true
+    },
+    "markupCommentPunctuation": {
+      "foreground": "#629755",
+      "italic": true
+    },
+    "markupAttributeQuote": {
+      "foreground": "#ffd866"
+    },
+    "markupAttributeValue": {
+      "foreground": "#ffd866"
+    },
+    "markupTagDelimiter": {
+      "foreground": "#afafaf"
+    },
+    "angleBracket:aspnetcorerazor": {
+      "foreground": "#afafaf"
+    },
+    "forwardSlash:aspnetcorerazor": {
+      "foreground": "#afafaf"
     }
   },
   "tokenColors": [
@@ -342,7 +371,9 @@
         // C# 拡張機能の semantic token（XML ドキュメント）の対応先
         "comment.documentation.cs",
         "comment.documentation.delimiter.cs",
-        "comment.documentation.attribute.name.cs"
+        "comment.documentation.attribute.name.cs",
+        // Razor の @* *@ の記号
+        "meta.comment.razor keyword.control"
       ],
       "settings": {
         "foreground": "#629755",
@@ -593,6 +624,9 @@
         "meta.interpolation.rust",
         "meta.embedded.line.ruby",
         "meta.embedded.line.swift",
+        // Razor の属性値に埋め込んだ @Model.Name
+        "meta.expression.implicit.cshtml",
+        "meta.expression.explicit.cshtml",
         // Dart の "$name" の name
         "meta.embedded.expression.dart variable.parameter",
         // PHP の "{$x}" の $

@@ -1,0 +1,90 @@
+> @* Block comment: https://example.com/docs *@
+  DD DDDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD DD
+~ ii iiiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii ii
+> @page "/users/{id:int}"
+  RRRRR YYYYYYYYYYYYYYYYY
+> @using Example.Models
+  RRRRRR ..............
+~        bbbbbbb bbbbbb
+> @model UserModel
+  RRRRRR BBBBBBBBB
+~        bbbbbbbbb
+> @inject ILogger<UserModel> Logger
+  RRRRRRR BBBBBBB.BBBBBBBBB. bbbbbb
+~         bbbbbbb bbbbbbbbb
+> @{
+  RR
+>   ViewData["Title"] = "Monokai Kai";
+    bbbbbbbb.YYYYYYY. R YYYYYYYY YYYY.
+>   var label = Model.Ratio > 1.5e-3 ? "valid" : "invalid";
+    RRR ..... R ......bbbbb R PPPPRP R YYYYYYY R YYYYYYYYY.
+> }
+  R
+>
+> <!-- Comment: https://example.com/docs -->
+  DDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD DDD
+~ iiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii iii
+> <h2 id="user-@Model.User.Id" class="card @label">@Model.User.Name (@(Model.Count + 1))</h2>
+  <II bbRYYYYYYR......bbbb.bbY bbbbbRYYYYY R.....Y<R......bbbb.bbbb .RR......bbbbb R PR.<<II<
+~  bb                                                                                     bb
+>
+> @if (Model.User != null)
+  RRR .......bbbb RR RRRR.
+> {
+  .
+>   <p title="Status: @Model.User.Status" hidden="@(Model.Count == 0)">@Format(Model.User)</p>
+    <I bbbbbRYYYYYYYY R......bbbb.bbbbbbY bbbbbbRYRR......bbbbb RR PRY<RGGGGGG.......bbbb.<<I<
+~    b                                                                                      b
+> }
+  .
+> else
+  RRRR
+> {
+  .
+>   <p>user@@example.com</p>
+    <I<....PP...........<<I<
+~    b                    b
+> }
+  .
+>
+> <ul>
+  <II<
+~  bb
+>   @foreach (var user in Model.Users.Where(user => user.Id > 0))
+    RRRRRRRR .RRR .... RR ......bbbbb.GGGGG.OOOO RR .....bb R P..
+>   {
+    .
+>     // Line comment: https://example.com
+      CC CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+>     <li>@user.Id: @user.Name</li>
+      <II<R.....bb. R.....bbbb<<II<
+~      bb                       bb
+>   }
+    .
+> </ul>
+  <<II<
+~   bb
+>
+> @functions {
+  RRRRRRRRRR R
+>   private const int MaxCount = 0xff;
+    RRRRRRR RRRRR RRR bbbbbbbb R PPPP.
+>
+>   public static string Format(User value) => $"{value.Name}: {MaxCount}\n";
+    RRRRRR RRRRRR RRRRRR GGGGGG.BBBB OOOOO. RR YYR......bbbbRY R........RPPY.
+~                               bbbb
+> }
+  R
+>
+> @section Scripts {
+  RRRRRRRR ....... R
+>   <script>
+    <IIIIII<
+~    bbbbbb
+>     console.log("1.2.3");
+      ........GGG.YYYYYYY..
+>   </script>
+    <<IIIIII<
+~     bbbbbb
+> }
+  R

@@ -1,0 +1,41 @@
+@* Block comment: https://example.com/docs *@
+@page "/users/{id:int}"
+@using Example.Models
+@model UserModel
+@inject ILogger<UserModel> Logger
+@{
+  ViewData["Title"] = "Monokai Kai";
+  var label = Model.Ratio > 1.5e-3 ? "valid" : "invalid";
+}
+
+<!-- Comment: https://example.com/docs -->
+<h2 id="user-@Model.User.Id" class="card @label">@Model.User.Name (@(Model.Count + 1))</h2>
+
+@if (Model.User != null)
+{
+  <p title="Status: @Model.User.Status" hidden="@(Model.Count == 0)">@Format(Model.User)</p>
+}
+else
+{
+  <p>user@@example.com</p>
+}
+
+<ul>
+  @foreach (var user in Model.Users.Where(user => user.Id > 0))
+  {
+    // Line comment: https://example.com
+    <li>@user.Id: @user.Name</li>
+  }
+</ul>
+
+@functions {
+  private const int MaxCount = 0xff;
+
+  public static string Format(User value) => $"{value.Name}: {MaxCount}\n";
+}
+
+@section Scripts {
+  <script>
+    console.log("1.2.3");
+  </script>
+}

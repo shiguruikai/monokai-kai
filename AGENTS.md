@@ -63,6 +63,7 @@ pnpm run update # スナップショットの更新
 次のファイルは、VSCode の標準の文法と拡張機能の文法の両方でテストします。拡張機能がインストールされていなければ、標準の文法だけでテストします。
 
 - YAML: `redhat.vscode-yaml`
+- Razor: `ms-dotnettools.csharp`
 
 ## リリース手順
 

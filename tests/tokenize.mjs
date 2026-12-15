@@ -59,6 +59,7 @@ const REQUIRED_EXTENSIONS = [
 
 // 標準の文法があるが、拡張機能があるとその文法に置き換わるファイル。両方の文法でテストする。
 const ALTERNATIVE_EXTENSIONS = [
+  [/\.cshtml$/, "ms-dotnettools.csharp"],
   [/\.yaml$/, "redhat.vscode-yaml"],
 ];
 
