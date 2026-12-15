@@ -66,7 +66,7 @@ const CHECKS = [
   ['言語定数', `${PROGRAMS} json toml yaml`, /\b(?:true|True|null|nil|nullptr|undefined)\b/],
   ['this／self', 'cpp cs java js php py rs ts', /\b(?:this|self)(?=\.|->)/],
   ['this／self', 'groovy', /(?<!\{)\bthis(?=\.)/],
-  ['パラメーター名', PROGRAMS, /(?<=\bT |T& |mixed )\$?value(?=\)(?!.*= 0))|\bvalue(?=: T| T\)|\) \{)/, 'kt php rs'],
+  ['パラメーター名', PROGRAMS, /(?<=\bT |T& |mixed )\$?value(?=\)(?!.*= 0))|\bvalue(?=: T| T\)|\) \{)/, 'kt rs'],
   ['アノテーション', 'cpp cs groovy kt py rs ts', /(?<=@|\[)(?:Override|[Dd]eprecated|dataclass|Obsolete|sealed)\b/, 'cs kt'],
   ['アノテーション', 'java php', /(?<=@|#\[\\)Override\b/],
   ['文字列', `${PROGRAMS} toml`, /(["'])1\.2\.3\1/],

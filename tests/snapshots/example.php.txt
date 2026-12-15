@@ -83,7 +83,7 @@
      DD
 ~    ii
 >   public function print(mixed $value): string;
-    RRRRRR RRRRRRRR GGGGG.RRRRR .......R RRRRRR.
+    RRRRRR RRRRRRRR GGGGG.RRRRR OOOOOO.R RRRRRR.
 > }
   .
 >
@@ -94,7 +94,7 @@
   RRRRR RRRRRRRR RRRRR BBBB .
 ~                      bbbb
 >   public function __construct(public int $id, public string $name, public ?Status $status) {}
-    RRRRRR RRRRRRRR GGGGGGGGGGG.RRRRRR RRR .... RRRRRR RRRRRR ...... RRRRRR RBBBBBB ........ ..
+    RRRRRR RRRRRRRR GGGGGGGGGGG.RRRRRR RRR OOO. RRRRRR RRRRRR OOOOO. RRRRRR RBBBBBB OOOOOOO. ..
 ~                                                                            bbbbbb
 >   public function __toString(): string { return $this->name; }
     RRRRRR RRRRRRRR GGGGGGGGGG..R RRRRRR . RRRRRR .RRRR..bbbb. .
@@ -116,7 +116,7 @@
     RRRRRRR RRRRRR ......
 >
 >   public function __construct(string $name) {
-    RRRRRR RRRRRRRR GGGGGGGGGGG.RRRRRR ...... .
+    RRRRRR RRRRRRRR GGGGGGGGGGG.RRRRRR OOOOO. .
 >     $this->name = $name;
       .RRRR..bbbb R ......
 >     self::$count++;
@@ -127,7 +127,7 @@
 >   #[\Override]
     AA.AAAAAAAAA
 >   public function print(mixed $value): string {
-    RRRRRR RRRRRRRR GGGGG.RRRRR .......R RRRRRR .
+    RRRRRR RRRRRRRR GGGGG.RRRRR OOOOOO.R RRRRRR .
 >     $label = preg_match('/^v?(\d+)\.[0-9a-z]+$/i', self::VERSION) ? 'valid' : 'invalid';
       ...... R GGGGGGGGGG.RRRYYYPPRYPP.YYYYYY.RRRRR. RRRR..PPPPPPP. R YYYYYYY R YYYYYYYYY.
 >     return "{$this->name}: {$value} ({$label}, " . 1.5e-3 . ")\n";
@@ -139,7 +139,7 @@
     DDD DDDDDDDDDDD DDD DDDDD DDDDDDDDDDDDDDDDD DDDDDDDD DD
 ~   iii UUUUUUUUUUU iii iUUUU iiiiiiiiiiiiiiiii iiiiiiii ii
 >   public function legacyPrint(mixed $value): void {
-    RRRRRR RRRRRRRR GGGGGGGGGGG.RRRRR .......R RRRR .
+    RRRRRR RRRRRRRR GGGGGGGGGGG.RRRRR OOOOOO.R RRRR .
 >     echo $this->print($value);
       GGGG .RRRR..GGGGG.........
 >   }
@@ -162,7 +162,7 @@
   DDD DDDD TTTTT DDDD DD
 ~ iii UUUU iiiii iiii ii
 > $ids = array_filter([1, 2, 3], fn (int $n): bool => $n % 2 !== 0);
-  .... R GGGGGGGGGGGG..P. P. P.. RR .RRR ...R RRRR .. .. R P RRR P..
+  .... R GGGGGGGGGGGG..P. P. P.. RR .RRR OO.R RRRR .. .. R P RRR P..
 > foreach ($ids as $id) {
   RRRRRRR ..... RR .... .
 >   $example->legacyPrint(new User($id, $user->name, $user->status));

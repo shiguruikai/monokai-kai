@@ -570,6 +570,9 @@
       "scope": [
         "variable.parameter",
         "entity.name.variable.parameter.cs",
+        // PHP の引数の宣言（$ を含む）
+        "meta.function.parameters.php variable.other.php",
+        "meta.function.parameters.php variable.other.php punctuation.definition.variable.php",
         // アノテーションの名前付き引数 (Java)
         "meta.declaration.annotation constant.other.key"
       ],
