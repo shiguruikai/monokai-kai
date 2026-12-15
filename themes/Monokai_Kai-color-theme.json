@@ -267,6 +267,17 @@
     },
     "forwardSlash:aspnetcorerazor": {
       "foreground": "#afafaf"
+    },
+    // Dockerfile（Container Tools 拡張機能）。パス、RUN のコマンド、--from などをすべて parameter として送るので、
+    // 引数の橙にせず、変数を橙にする。macro は行末の \。
+    "parameter:dockerfile": {
+      "foreground": "#dfdfdf"
+    },
+    "variable:dockerfile": {
+      "foreground": "#fc9867"
+    },
+    "macro:dockerfile": {
+      "foreground": "#ab9df2"
     }
   },
   "tokenColors": [

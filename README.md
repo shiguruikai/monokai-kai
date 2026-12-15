@@ -85,6 +85,8 @@ VSCode同梱の「Dark (Visual Studio)」をベースにしたMonokai風のテ�
 | Svelte                           | イベント名とバインド名 `on:click`、`bind:value` | 橙   | ![#fc9867](assets/colors/fc9867.png) | `#fc9867` |      |
 | Svelte                           | `use:`、`transition:` などの関数名              | 緑   | ![#a9dc76](assets/colors/a9dc76.png) | `#a9dc76` |      |
 | Svelte                           | リアクティブ宣言 `$:`                           | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
+| Dockerfile                       | 変数 `${NAME}`（拡張機能がある場合のみ）        | 橙   | ![#fc9867](assets/colors/fc9867.png) | `#fc9867` |      |
+| Dockerfile                       | イメージ名（拡張機能がある場合のみ）            | 青   | ![#78dce8](assets/colors/78dce8.png) | `#78dce8` | 太字 |
 
 ### ログレベルの色
 
