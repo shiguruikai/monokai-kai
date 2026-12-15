@@ -89,6 +89,7 @@ const CHECKS = [
   ['プロパティ名', 'c', /(?<=\b(?:user|example)(?:\.|->))(?:id|name|status)\b/],
   ['プロパティ名', 'rb', /@name\b|@@count\b|\b(?:id|name|status)(?=: )/],
   ['プロパティ名', 'R', /(?<=\$)(?:name|status|count)\b/, 'R'],
+  ['プロパティ名', 'ps1', /(?<=\$file)\.\w+/],
   ['属性名', 'html xml', /(?<= )(?:class|id|version)(?==)/],
   ['設定ファイルのキー', 'editorconfig env ini json properties toml yaml', /\b(?:maxCount|MAX_COUNT|indent_size)\b/],
   ['クラス名', 'cpp cs dart groovy java js kt php py rb rs swift ts', /(?<=\b(?:class|struct) )(?:Example|Base|User)\b/, 'kt'],

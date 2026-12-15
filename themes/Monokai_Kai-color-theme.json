@@ -760,6 +760,8 @@
         "variable.other.object.property",
         "variable.other.property",
         "variable.other.member.c",
+        // PowerShell の .Name（文法は .ToUpper() などのメソッドと区別しない）
+        "variable.other.member.powershell",
         "entity.other.attribute.lua",
         // Swift の user.name、values.count
         "variable.other.swift",

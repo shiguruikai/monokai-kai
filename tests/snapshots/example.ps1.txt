@@ -73,6 +73,10 @@
     YYYYYY .
 >     Write-Message
       GGGGGGGGGGGGG
+>     $file = Get-Item $logFile
+      ..... R GGGGGGGG ........
+>     Write-Output "$($file.Name): $($file.Length)"
+      GGGGGGGGGGGG YRR.....bbbbbRY RR.....bbbbbbbRY
 >     Get-Content $logFile | Sort-Object | Group-Object -NoElement
       GGGGGGGGGGG ........ R GGGGGGGGGGG R GGGGGGGGGGGG R.........
 >   }

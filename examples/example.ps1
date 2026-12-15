@@ -33,6 +33,8 @@ switch ($Command) {
   }
   "stop" {
     Write-Message
+    $file = Get-Item $logFile
+    Write-Output "$($file.Name): $($file.Length)"
     Get-Content $logFile | Sort-Object | Group-Object -NoElement
   }
   default {
