@@ -1,0 +1,50 @@
+> # Project configuration: https://example.com
+  C CCCCCCC CCCCCCCCCCCCCC CCCCCCCCCCCCCCCCCCC
+> ---
+  ...
+> name: Monokai Kai
+  bbbb. YYYYYYY YYY
+> version: !!str 1.2.3
+  bbbbbbb. RRRRR YYYYY
+> private: true
+  bbbbbbb. RRRR
+> maxCount: 255
+  bbbbbbbb. PPP
+> ratio: 1.5e-3
+  bbbbb. PPPPPP
+> homepage: "https://example.com"
+  bbbbbbbb. YYYYYYYYYYYYYYYYYYYYY
+> released: 2026-05-14T10:51:09+09:00
+  bbbbbbbb. YYYYYYYYYYYYYYYYYYYYYYYYY
+> description: |
+  bbbbbbbbbbb. R
+>   A dark theme
+    Y YYYY YYYYY
+>   with "Monokai" colors.
+    YYYY YYYYYYYYY YYYYYYY
+> tags: [
+  bbbb. .
+>   dark,
+    YYYY.
+>   monokai
+    YYYYYYY
+> ]
+  .
+> defaults: &defaults
+  bbbbbbbb. AAAAAAAAA
+>   status: active
+    bbbbbb. YYYYYY
+> users:
+  bbbbb.
+>   - id: 1
+    . bb. P
+>     name: Kai
+      bbbb. YYY
+>     <<: *defaults
+      RR. AAAAAAAAA
+>   - id: 2
+    . bb. P
+>     name: 'Legacy'
+      bbbb. YYYYYYYY
+>     status: ~
+      bbbbbb. R

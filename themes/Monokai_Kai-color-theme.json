@@ -824,6 +824,8 @@
         "punctuation.accessor.colons.r",
         "support.namespace.r",
         "punctuation.access.module",
+        // YAML の拡張機能の文法の :
+        "punctuation.separator.key-value.mapping.yaml",
         // Rust の属性の中の括弧と区切り（属性の色を引き継がない）
         "meta.attribute.rust punctuation.brackets.round",
         "meta.attribute.rust punctuation.comma"
@@ -1045,6 +1047,21 @@
         "string.tag.lua",
         "string.tag.lua punctuation.section.embedded.begin",
         "string.tag.lua punctuation.section.embedded.end"
+      ],
+      "settings": {
+        "foreground": "#e6b422",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "[yaml] アンカー &name、エイリアス *name",
+      "scope": [
+        "punctuation.definition.anchor.yaml",
+        "variable.other.anchor.yaml",
+        "punctuation.definition.alias.yaml",
+        "variable.other.alias.yaml",
+        // 拡張機能の文法
+        "entity.name.type.anchor.yaml"
       ],
       "settings": {
         "foreground": "#e6b422",

@@ -60,6 +60,10 @@ pnpm run update # スナップショットの更新
 - `.editorconfig`: `editorconfig.editorconfig`
 - Angular のテンプレート: `angular.ng-template`
 
+次のファイルは、VSCode の標準の文法と拡張機能の文法の両方でテストします。拡張機能がインストールされていなければ、標準の文法だけでテストします。
+
+- YAML: `redhat.vscode-yaml`
+
 ## リリース手順
 
 パッケージは、リリース用のコミットと内容が一致する状態で作成し、動作を確認したファイルをそのまま公開する。

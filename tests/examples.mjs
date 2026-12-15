@@ -1,7 +1,7 @@
 // テストの対象にするサンプルとテーマ
 import fs from "node:fs";
 import path from "node:path";
-import { loadTheme, missingExtension, tokenizeFile } from "./tokenize.mjs";
+import { grammarsOf, isInstalled, loadTheme, tokenizeFile } from "./tokenize.mjs";
 
 const root = path.join(import.meta.dirname, "..");
 const themeFile = process.env.THEME ?? path.join(root, "themes", "Monokai_Kai-color-theme.json");
@@ -15,14 +15,19 @@ const files = fs
 
 const theme = loadTheme(fs.readFileSync(themeFile, "utf8"));
 
-/** すべてのサンプルをトークン化した結果。拡張機能がなくトークン化できないものは、skip に理由が入る。 */
+/**
+ * すべてのサンプルをトークン化した結果。拡張機能がなくトークン化できないものは、skip に理由が入る。
+ * 2つめの文法の結果は、example.yaml.redhat.vscode-yaml のように拡張機能の ID を付けた名前にする。
+ */
 export const examples = await Promise.all(
-  files.map(async (file) => {
-    const name = path.basename(file);
-    const missing = missingExtension(file);
-    if (missing) return { name, skip: `拡張機能 ${missing} がインストールされていない`, lines: [] };
-    return { name, skip: false, lines: await tokenizeFile(path.join(root, file), theme) };
-  }),
+  files.flatMap((file) =>
+    grammarsOf(file).map(async (id, i) => {
+      const name = path.basename(file) + (i === 0 ? "" : `.${id}`);
+      const example = { name, extension: path.extname(file), skip: false, lines: [] };
+      if (id && !isInstalled(id)) return { ...example, skip: `拡張機能 ${id} がインストールされていない` };
+      return { ...example, lines: await tokenizeFile(path.join(root, file), theme, id) };
+    }),
+  ),
 );
 
 /** スタックトレースを付けずに、メッセージだけでテストを失敗させる。 */

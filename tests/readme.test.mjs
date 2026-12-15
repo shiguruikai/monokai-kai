@@ -1,6 +1,5 @@
 // README の配色表のとおりに、サンプルに色が付くことを確かめる。
 // 期待する色と書体は README から読むので、README とテーマの食い違いも検出する。
-import path from "node:path";
 import { test } from "node:test";
 import { examples, fail, readme } from "./examples.mjs";
 
@@ -56,6 +55,7 @@ const PROGRAMS = "cpp cs go groovy java js kt php py rs ts";
 // prettier-ignore
 const CHECKS = [
   // 文字色
+  ['デフォルト', 'yaml', /(?<=\w):(?= |$)/],
   ['ローカル変数名', 'cs dart go groovy java kt lua php py rb rs swift', /\$?\blabel(?= :?=)/],
   ['ローカル変数名', 'dart', /(?<=\$)(?:_name|label)\b|(?<=\$\{)value\b/],
   ['ローカル変数名', 'R', /\blabel(?= <-)/],
@@ -140,6 +140,7 @@ const CHECKS = [
   ['Markdown: インラインコード', 'md', /inline code|Homepage(?=\])/],
   ['Markdown: コードブロックの言語名', 'md', /(?<=^```)ts/],
   ['設定ファイル: セクション名', 'editorconfig ini toml', /(?<=^\[+\*?)[\w.]+/],
+  ['YAML: アンカー', 'yaml', /[&*]defaults/],
   ['Diff: 追加した行', 'diff', /^\+(?!\+\+).*/],
   ['Diff: 削除した行', 'diff', /^-(?!--).*/],
   ['Diff: 変更した行', 'diff', /^!.*/],
@@ -181,7 +182,7 @@ for (const [place, targets, pattern, exceptions = ""] of CHECKS) {
     const inComment = /コメント/.test(place);
     const problems = [];
     for (const extension of targets.split(" ")) {
-      const sources = examples.filter(({ name, skip }) => !skip && path.extname(name) === `.${extension}`);
+      const sources = examples.filter((example) => !example.skip && example.extension === `.${extension}`);
       const results = sources.map((source) => inspect(source, pattern, expected, inComment));
       const mismatches = results.flatMap((result) => result.mismatches);
       if (sources.length > 0 && results.every(({ count }) => count === 0)) {

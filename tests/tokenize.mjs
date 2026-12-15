@@ -57,13 +57,21 @@ const REQUIRED_EXTENSIONS = [
   [/\.toml$/, "tombi-toml.tombi"],
 ];
 
-const requiredExtension = (file) => REQUIRED_EXTENSIONS.find(([pattern]) => pattern.test(file))?.[1];
+// 標準の文法があるが、拡張機能があるとその文法に置き換わるファイル。両方の文法でテストする。
+const ALTERNATIVE_EXTENSIONS = [
+  [/\.yaml$/, "redhat.vscode-yaml"],
+];
 
-/** トークン化に必要な拡張機能がインストールされていなければ、その ID を返す。 */
-export function missingExtension(file) {
-  const id = requiredExtension(file);
-  return id && !installedExtensions.has(id) ? id : undefined;
+/** テストに使う文法を、拡張機能の ID の配列で返す。VS Code の標準の文法は undefined で表す。 */
+export function grammarsOf(file) {
+  const find = (table) => table.find(([pattern]) => pattern.test(file))?.[1];
+  const required = find(REQUIRED_EXTENSIONS);
+  if (required) return [required];
+  const alternative = find(ALTERNATIVE_EXTENSIONS);
+  return alternative ? [undefined, alternative] : [undefined];
 }
+
+export const isInstalled = (id) => installedExtensions.has(id);
 
 /** 拡張機能の package.json から、ファイルの種類と文法の対応を集める。 */
 function collectGrammars(extensionDirs) {
@@ -117,9 +125,9 @@ const FONT_STYLES = [
 /**
  * ファイルをトークン化し、行ごとに { text, tokens: [{ start, end, color, fontStyle, scopes }] } を返す。
  * fontStyle はテーマの表記と同じく、'italic bold' のように空白で区切る。
+ * id には、文法を使う拡張機能の ID を指定する。
  */
-export async function tokenizeFile(file, theme) {
-  const id = requiredExtension(file);
+export async function tokenizeFile(file, theme, id = grammarsOf(file)[0]) {
   const dirs = id ? [...builtinExtensions, installedExtensions.get(id)] : builtinExtensions;
   const { languages, scopes, files, injections } = collectGrammars(dirs);
   const registry = new textmate.Registry({

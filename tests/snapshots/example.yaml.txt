@@ -31,7 +31,7 @@
 > ]
   .
 > defaults: &defaults
-  bbbbbbbb. .........
+  bbbbbbbb. AAAAAAAAA
 >   status: active
     bbbbbb. YYYYYY
 > users:
@@ -41,7 +41,7 @@
 >     name: Kai
       bbbb. YYY
 >     <<: *defaults
-      bb. .........
+      bb. AAAAAAAAA
 >   - id: 2
     . bb. P
 >     name: 'Legacy'
