@@ -1,0 +1,166 @@
+> =begin
+  DDDDDD
+~ iiiiii
+> Block comment: https://example.com/docs
+  DDDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD
+~ iiiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii
+> =end
+  DDDD
+~ iiii
+>
+> # Sample module for **Monokai Kai** with *italic* and `code` text.
+  C CCCCCC CCCCCC CCC CCCCCCCCC CCCCC CCCC CCCCCCCC CCC CCCCCC CCCCC
+> # @see https://example.com
+  C DDDD TTTTTTTTTTTTTTTTTTT
+~   UUUU iiiiiiiiiiiiiiiiiii
+>
+> require "pathname"
+  RRRRRRR YYYYYYYYYY
+>
+> MAX_COUNT = 0xff
+  PPPPPPPPP R PPPP
+>
+> # Status of a user.
+  C CCCCCC CC C CCCCC
+> module Status
+  RRRRRR BBBBBB
+~        bbbbbb
+>   ACTIVE = :active
+    PPPPPP R PPPPPPP
+>   # @deprecated Use {ACTIVE} instead.
+    C DDDDDDDDDDD DDD DDDDDDDD DDDDDDDD
+~     UUUUUUUUUUU iii iiiiiiii iiiiiiii
+>   LEGACY = :legacy
+    PPPPPP R PPPPPPP
+>   deprecate_constant :LEGACY
+    .................. PPPPPPP
+> end
+  RRR
+>
+> # A type that can format a value.
+  C C CCCC CCCC CCC CCCCCC C CCCCCC
+> module Printable
+  RRRRRR BBBBBBBBB
+~        bbbbbbbbb
+>   # Formats a value.
+    C CCCCCCC C CCCCCC
+>   #
+    C
+>   # @param value [User] The value to format.
+    C DDDDDD TTTTT DTTTTD DDD DDDDD DD DDDDDDD
+~     UUUUUU iiiii iiiiii iii iiiii ii iiiiiii
+>   # @return [String] The formatted text.
+    C DDDDDDD DTTTTTTD DDD DDDDDDDDD DDDDD
+~     UUUUUUU iiiiiiii iii iiiiiiiii iiiii
+>   def print(value)
+    RRR GGGGG.OOOOO.
+>     raise NotImplementedError
+      RRRRR PPPPPPPPPPPPPPPPPPP
+>   end
+    RRR
+> end
+  RRR
+>
+> # An immutable user record.
+  C CC CCCCCCCCC CCCC CCCCCCC
+> User = Data.define(:id, :name, :status)
+  PPPP R BBBB.GGGGGG.PPP. PPPPP. PPPPPPP.
+~        bbbb
+>
+> # Abstract base class.
+  C CCCCCCCC CCCC CCCCCC
+> class Base
+  RRRRR BBBB
+~       bbbb
+> end
+  RRR
+>
+> class Example < Base
+  RRRRR BBBBBBB . BBBB
+~       bbbbbbb   bbbb
+>   include Printable
+    RRRRRRR PPPPPPPPP
+>
+>   VERSION = "1.2.3"
+    PPPPPPP R YYYYYYY
+>   @@count = 0
+    bbbbbbb R P
+>
+>   attr_reader :name
+    RRRRRRRRRRR PPPPP
+>
+>   def self.count = @@count
+    RRR GGGGGGGGGG R bbbbbbb
+>
+>   # @param name [String]
+    C DDDDDD TTTT DTTTTTTD
+~     UUUUUU iiii iiiiiiii
+>   def initialize(name)
+    RRR GGGGGGGGGG.OOOO.
+>     super()
+      RRRRR..
+>     @name = name
+      bbbbb R ....
+>     @@count += 1
+      bbbbbbb RR P
+>   end
+    RRR
+>
+>   def print(value)
+    RRR GGGGG.OOOOO.
+>     label = VERSION.match?(/^v?(\d+)\.[0-9a-z]+$/i) ? "valid" : 'invalid'
+      ..... R BBBBBBB.GGGGGG.RYYY.PPY.PP.YYYYYY.YYRR. R YYYYYYY R YYYYYYYYY
+~             bbbbbbb
+>     "#{@name}: #{value.name} (#{label}, #{1.5e-3})\n"
+      YRRbbbbbRY RR......GGGGR YRR.....RY RRPPPPPPRYPPY
+>   end
+    RRR
+>
+>   # @deprecated Use {#print} instead.
+    C DDDDDDDDDDD DDD DDDDDDDD DDDDDDDD
+~     UUUUUUUUUUU iii iiiiiiii iiiiiiii
+>   # @param value [User]
+    C DDDDDD TTTTT DTTTTD
+~     UUUUUU iiiii iiiiii
+>   def legacy_print(value)
+    RRR GGGGGGGGGGGG.OOOOO.
+>     puts print(value)
+      GGGG GGGGG.......
+>   end
+    RRR
+>
+>   # @return [Example]
+    C DDDDDDD DTTTTTTTD
+~     UUUUUUU iiiiiiiii
+>   def self.create(path: "/tmp/example")
+    RRR GGGGGGGGGGG.OOOOR YYYYYYYYYYYYYY.
+>     new(Pathname.new(path).basename.to_s)
+      RRR.BBBBBBBB.RRR.......GGGGGGGG.GGGG.
+~         bbbbbbbb
+>   end
+    RRR
+> end
+  RRR
+>
+> if __FILE__ == $0
+  RR RRRRRRRR RR WW
+~                bb
+>   # Line comment: https://example.com
+    C CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+>   user = User.new(id: 1, name: "Kai", status: Status::ACTIVE)
+    .... R BBBB.RRR.bbR P. bbbbR YYYYY. bbbbbbR BBBBBB..PPPPPP.
+~          bbbb                                 bbbbbb
+>   example = Example.create
+    ....... R BBBBBBB.GGGGGG
+~             bbbbbbb
+>   [1, 2, 3].select { |n| n % 2 != 0 }.each do |id|
+    .P. P. P..GGGGGG . ROR . R P RR P ..GGGG RR ROOR
+>     example.legacy_print(user.with(id: id))
+      ........GGGGGGGGGGGG......GGGG.bbR ....
+>   end
+    RRR
+>   puts user.status == nil, true, Math.sqrt(MAX_COUNT), Example.count
+    GGGG .....GGGGGG RR RRR. RRRR. BBBB.GGGG.PPPPPPPPP.. BBBBBBB.GGGGG
+~                                  bbbb                  bbbbbbb
+> end
+  RRR

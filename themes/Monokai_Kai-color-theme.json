@@ -322,6 +322,9 @@
         "comment.line.double-dash.documentation.lua string.quoted",
         "comment.line.double-dash.documentation.lua string.quoted punctuation.definition.string",
         "comment.line.double-dash.documentation.lua support.function",
+        // Ruby の YARD の説明文と括弧
+        "comment.line.string.yard.ruby",
+        "comment.line.punctuation.yard.ruby",
         // C# 拡張機能の semantic token（XML ドキュメント）の対応先
         "comment.documentation.cs",
         "comment.documentation.delimiter.cs",
@@ -349,6 +352,9 @@
         "storage.type.annotation.lua",
         "storage.type.class.ldoc",
         "punctuation.definition.block.tag.ldoc",
+        // Ruby の YARD の @param
+        "comment.line.keyword.yard.ruby",
+        "comment.line.keyword.punctuation.yard.ruby",
         // C# 拡張機能の semantic token（XML ドキュメント）の対応先
         "comment.documentation.name.cs"
       ],
@@ -374,6 +380,9 @@
         "comment.line.double-dash.documentation.lua storage.type.generic",
         "comment.line.double-dash.documentation.lua support.class",
         "comment.line.double-dash.documentation.lua variable",
+        // Ruby の YARD の引数名と型名
+        "comment.line.parameter.yard.ruby",
+        "comment.line.type.yard.ruby",
         // C# 拡張機能の semantic token（XML ドキュメント）の対応先
         "comment.documentation.attribute.quotes.cs",
         "comment.documentation.attribute.value.cs"
@@ -496,6 +505,11 @@
         "punctuation.section.embedded.begin",
         "punctuation.section.embedded.end",
         "punctuation.separator.key-value",
+        // Ruby のハッシュのキーとキーワード引数の :、三項演算子の :、ブロック引数を囲む |
+        "punctuation.definition.constant.hashkey.ruby",
+        "punctuation.definition.constant.ruby",
+        "punctuation.separator.other.ruby",
+        "punctuation.separator.variable.ruby",
         "punctuation.separator.types",
         "storage.type.built-in.primitive",
         "storage.type.local.java",
@@ -543,6 +557,7 @@
         "meta.embedded.interpolation",
         "source.groovy.embedded",
         "meta.interpolation.rust",
+        "meta.embedded.line.ruby",
         // PHP の "{$x}" の $
         "variable punctuation.definition.variable.php"
       ],
@@ -602,6 +617,9 @@
         // PHP の引数の宣言（$ を含む）
         "meta.function.parameters.php variable.other.php",
         "meta.function.parameters.php variable.other.php punctuation.definition.variable.php",
+        // Ruby のブロック引数とキーワード引数
+        "variable.other.block.ruby",
+        "constant.other.symbol.hashkey.parameter",
         // アノテーションの名前付き引数 (Java)
         "meta.declaration.annotation constant.other.key"
       ],
@@ -618,7 +636,12 @@
         "constant.other.caps.python",
         "constant.other.class.php",
         "constant.other.php",
-        "support.constant"
+        "support.constant",
+        // Ruby のシンボル
+        "constant.language.symbol",
+        "constant.language.symbol punctuation.definition.constant.ruby",
+        "punctuation.definition.symbol",
+        "punctuation.section.symbol"
       ],
       "settings": {
         "foreground": "#ab9df2",
@@ -689,6 +712,14 @@
         "variable.other.property",
         "variable.other.member.c",
         "entity.other.attribute.lua",
+        // Ruby のインスタンス変数 @name、クラス変数 @@count
+        "variable.other.readwrite.instance.ruby",
+        "variable.other.readwrite.instance.ruby punctuation.definition.variable",
+        "variable.other.readwrite.class.ruby",
+        "variable.other.readwrite.class.ruby punctuation.definition.variable",
+        // Ruby のハッシュのキー
+        "constant.language.symbol.hashkey",
+        "constant.language.symbol.hashkey punctuation.definition.constant.ruby",
         "entity.name.variable.field.cs",
         "entity.name.variable.property.cs",
         // 設定ファイルのキー
@@ -809,7 +840,8 @@
       "name": "正規表現 リテラルの記号",
       "scope": [
         "string.regexp punctuation.definition.string.begin",
-        "string.regexp punctuation.definition.string.end"
+        "string.regexp punctuation.definition.string.end",
+        "punctuation.section.regexp"
       ],
       "settings": {
         "foreground": "#ff6188",
@@ -1006,10 +1038,12 @@
       }
     },
     {
-      "name": "[powershell] 自動変数 $_, $?, $PSScriptRoot など（特殊な変数名）",
+      "name": "特殊な変数名: PowerShell の $_, $?, $PSScriptRoot など、Ruby の $0, $1, $! など",
       "scope": [
         "support.variable.automatic.powershell",
-        "support.variable.automatic.powershell punctuation.definition.variable"
+        "support.variable.automatic.powershell punctuation.definition.variable",
+        "variable.other.readwrite.global.pre-defined.ruby",
+        "variable.other.readwrite.global.pre-defined.ruby punctuation.definition.variable"
       ],
       "settings": {
         "foreground": "#cfcfcf",
