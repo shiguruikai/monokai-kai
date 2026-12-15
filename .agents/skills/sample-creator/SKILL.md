@@ -110,6 +110,9 @@ Use the same data in every file: project `Monokai Kai`, version `1.2.3`, `maxCou
 - **Markdown**: headings, emphasis, strikethrough, inline code, links, image, lists, task list,
   blockquote, table, fenced code (with and without a language), horizontal rule, inline HTML,
   footnote.
+- **Diff**: the output of `git diff` (a changed file with two hunks and a deleted file), then the
+  output of `diff -c`, the only format that marks changed lines with `!`. No blank context lines,
+  because editors trim their leading space. Check the first part with `git apply --numstat`.
 - **Shell (sh / ps1 / bat)**: the same script in each: a `MAX_COUNT` constant, a
   `print_message` function with a defaulted parameter, a `case`/`switch` on the first argument,
   a loop, command substitution, a pipe, a redirect and an exit code.

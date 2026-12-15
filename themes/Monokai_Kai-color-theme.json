@@ -1065,6 +1065,68 @@
         "fontStyle": ""
       }
     },
+    // 差分の配色は git diff の端末の表示に合わせる。
+    // ログの文法も markup.deleted（警告）などを使うので、.diff と .git-commit に限定する。
+    {
+      "name": "[diff] 追加した行",
+      "scope": [
+        "markup.inserted.diff",
+        "markup.inserted.git-commit",
+        "punctuation.definition.inserted.diff"
+      ],
+      "settings": {
+        "foreground": "#a9dc76",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "[diff] 削除した行",
+      "scope": [
+        "markup.deleted.diff",
+        "markup.deleted.git-commit",
+        "punctuation.definition.deleted.diff"
+      ],
+      "settings": {
+        "foreground": "#ff6188",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "[diff] 変更した行",
+      "scope": [
+        "markup.changed.diff",
+        "markup.changed.git-commit",
+        "punctuation.definition.changed.diff"
+      ],
+      "settings": {
+        "foreground": "#ffd866",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "[diff] ヘッダー（ファイル名など）",
+      "scope": [
+        "meta.diff.header",
+        "meta.diff.index",
+        "punctuation.definition.from-file.diff",
+        "punctuation.definition.to-file.diff"
+      ],
+      "settings": {
+        "foreground": "#dfdfdf",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "[diff] 変更箇所の範囲",
+      "scope": [
+        "meta.diff.range",
+        "punctuation.definition.range.diff"
+      ],
+      "settings": {
+        "foreground": "#78dce8",
+        "fontStyle": ""
+      }
+    },
     {
       // SQL の文法は a.b の形をすべて「データベース名.テーブル名」とするが、
       // 実際には「別名.列名」が多い。他の言語のメンバーアクセスにそろえ、

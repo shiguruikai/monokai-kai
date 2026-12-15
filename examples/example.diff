@@ -1,0 +1,43 @@
+# Line comment: https://example.com
+diff --git a/example.ts b/example.ts
+index 1a9c1b9..cbdaf70 100644
+--- a/example.ts
++++ b/example.ts
+@@ -1,6 +1,6 @@
+-const MAX_COUNT = 255;
++const MAX_COUNT = 0xff;
++const VERSION = "1.2.3";
+ enum Status {
+   Active = "active",
+-  /** @deprecated */
+   Legacy = "legacy",
+ }
+@@ -40,4 +40,4 @@ class Example<T> extends Base implements Printable<T> {
+   print(value: T): string {
+-    return `${this.name}: ${value}`;
++    return `${this.name}: ${value}\n`;
+   }
+ }
+diff --git a/legacy.txt b/legacy.txt
+deleted file mode 100644
+index 3b18e51..0000000
+--- a/legacy.txt
++++ /dev/null
+@@ -1 +0,0 @@
+-Monokai Kai
+\ No newline at end of file
+diff -c a/example.sh b/example.sh
+*** a/example.sh
+--- b/example.sh
+***************
+*** 1,4 ****
+  #!/usr/bin/env bash
+  set -euo pipefail
+! readonly MAX_COUNT=255
+  print_message "Monokai Kai"
+--- 1,5 ----
+  #!/usr/bin/env bash
+  set -euo pipefail
+! readonly MAX_COUNT=0xff
+  print_message "Monokai Kai"
++ echo "Exit code: $?"

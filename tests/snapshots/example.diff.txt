@@ -1,0 +1,97 @@
+> # Line comment: https://example.com
+  C CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+> diff --git a/example.ts b/example.ts
+  .... ..... ............ ............
+~ bbbb bbbbb bbbbbbbbbbbb bbbbbbbbbbbb
+> index 1a9c1b9..cbdaf70 100644
+  ..... ................ ......
+~ bbbbb bbbbbbbbbbbbbbbb bbbbbb
+> --- a/example.ts
+  ... ............
+~ bbb bbbbbbbbbbbb
+> +++ b/example.ts
+  ... ............
+~ bbb bbbbbbbbbbbb
+> @@ -1,6 +1,6 @@
+  BB BBBB BBBB BB
+> -const MAX_COUNT = 255;
+  RRRRRR RRRRRRRRR R RRRR
+> +const MAX_COUNT = 0xff;
+  GGGGGG GGGGGGGGG G GGGGG
+> +const VERSION = "1.2.3";
+  GGGGGG GGGGGGG G GGGGGGGG
+>  enum Status {
+   .... ...... .
+>    Active = "active",
+     ...... . .........
+> -  /** @deprecated */
+  R  RRR RRRRRRRRRRR RR
+>    Legacy = "legacy",
+     ...... . .........
+>  }
+   .
+> @@ -40,4 +40,4 @@ class Example<T> extends Base implements Printable<T> {
+  BB BBBBB BBBBB BB ..... .......... ....... .... .......... ............ .
+>    print(value: T): string {
+     ............ ... ...... .
+> -    return `${this.name}: ${value}`;
+  R    RRRRRR RRRRRRRRRRRRRR RRRRRRRRRR
+> +    return `${this.name}: ${value}\n`;
+  G    GGGGGG GGGGGGGGGGGGGG GGGGGGGGGGGG
+>    }
+     .
+>  }
+   .
+> diff --git a/legacy.txt b/legacy.txt
+  .... ..... ............ ............
+~ bbbb bbbbb bbbbbbbbbbbb bbbbbbbbbbbb
+> deleted file mode 100644
+  ....... .... .... ......
+> index 3b18e51..0000000
+  ..... ................
+~ bbbbb bbbbbbbbbbbbbbbb
+> --- a/legacy.txt
+  ... ............
+~ bbb bbbbbbbbbbbb
+> +++ /dev/null
+  ... .........
+~ bbb bbbbbbbbb
+> @@ -1 +0,0 @@
+  BB BB BBBB BB
+> -Monokai Kai
+  RRRRRRRR RRR
+> \ No newline at end of file
+  . .. ....... .. ... .. ....
+> diff -c a/example.sh b/example.sh
+  .... .. ............ ............
+~ bbbb bb bbbbbbbbbbbb bbbbbbbbbbbb
+> *** a/example.sh
+  ... ............
+~ bbb bbbbbbbbbbbb
+> --- b/example.sh
+  ... ............
+~ bbb bbbbbbbbbbbb
+> ***************
+  ...............
+> *** 1,4 ****
+  BBB BBB BBBB
+>   #!/usr/bin/env bash
+    .............. ....
+>   set -euo pipefail
+    ... .... ........
+> ! readonly MAX_COUNT=255
+  Y YYYYYYYY YYYYYYYYYYYYY
+>   print_message "Monokai Kai"
+    ............. ........ ....
+> --- 1,5 ----
+  BBB BBB BBBB
+>   #!/usr/bin/env bash
+    .............. ....
+>   set -euo pipefail
+    ... .... ........
+> ! readonly MAX_COUNT=0xff
+  Y YYYYYYYY YYYYYYYYYYYYYY
+>   print_message "Monokai Kai"
+    ............. ........ ....
+> + echo "Exit code: $?"
+  G GGGG GGGGG GGGGG GGG
