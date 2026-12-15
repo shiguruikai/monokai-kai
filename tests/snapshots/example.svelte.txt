@@ -1,0 +1,180 @@
+> <script lang="ts">
+  <IIIIII bbbbRYYYY<
+~  bbbbbb
+>   import { flip } from "svelte/animate";
+    RRRRRR . .... . RRRR YYYYYYYYYYYYYYYY.
+>   import { fade } from "svelte/transition";
+    RRRRRR . .... . RRRR YYYYYYYYYYYYYYYYYYY.
+>   import { Status, type User } from "./example";
+    RRRRRR . ....... RRRR .... . RRRR YYYYYYYYYYY.
+>   import Example from "./example.svelte";
+    RRRRRR ....... RRRR YYYYYYYYYYYYYYYYYY.
+>
+>   interface Props {
+    RRRRRRRRR IIIII .
+~             bbbbb
+>     users: User[];
+      bbbbbR BBBB...
+~            bbbb
+>     title?: string;
+      bbbbbRR RRRRRR.
+>     nested?: boolean;
+      bbbbbbRR RRRRRRR.
+>   }
+    .
+>
+>   // Line comment: https://example.com/docs
+    CC CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCCCCCCC
+>   let { users, title = "Users", nested = false, ...rest }: Props = $props();
+    RRR . ...... ..... R YYYYYYY. ...... R RRRRR. RRR.... .R BBBBB R .GGGGG...
+~                                                            bbbbb
+>   let name = $state("");
+    RRR .... R .GGGGG.YY..
+>   let selected = $state<number | null>(null);
+    RRR ........ R .GGGGG.RRRRRR R RRRR..RRRR..
+>   let label = $derived(selected === null ? "None" : `User ${selected}`);
+    RRR ..... R .GGGGGGG......... RRR RRRR R YYYYYY R RYYYY RR........RR..
+>
+>   /** Moves the focus to the element. */
+    DDD DDDDD DDD DDDDD DD DDD DDDDDDDD DD
+~   iii iiiii iii iiiii ii iii iiiiiiii ii
+>   function focus(node: HTMLElement) {
+    RRRRRRRR GGGGG.OOOOR BBBBBBBBBBB. .
+~                        bbbbbbbbbbb
+>     node.focus();
+      .....GGGGG...
+>   }
+    .
+>
+>   async function load(id: number | null): Promise<string> {
+    RRRRR RRRRRRRR GGGG.OOR RRRRRR R RRRR.R BBBBBBB.RRRRRR. .
+~                                           bbbbbbb
+>     const response = await fetch(`/users/${id ?? 0}`);
+      RRRRR PPPPPPPP R RRRRR GGGGG.RYYYYYYYRR.. RR PRR..
+>     return response.text();
+      RRRRRR .........GGGG...
+>   }
+    .
+> </script>
+  <<IIIIII<
+~   bbbbbb
+>
+> <svelte:head>
+  <RRRRRRRIIII<
+~         bbbb
+>   <title>{title}</title>
+    <IIIII<R.....R<<IIIII<
+~    bbbbb          bbbbb
+> </svelte:head>
+  <<RRRRRRRIIII<
+~          bbbb
+> <svelte:window onkeydown={(event) => event.key === "Escape" && (selected = null)} />
+  <RRRRRRRIIIIII bbbbbbbbbRR.OOOOO. RR ......bbb RRR YYYYYYYY RR ......... R RRRR.R <<
+~         bbbbbb
+>
+> <!-- Block comment -->
+  DDDD DDDDD DDDDDDD DDD
+~ iiii iiiii iiiiiii iii
+> {#snippet badge(user: User)}
+  .RRRRRRRR GGGGG...... ......
+>   <span class="badge" class:active={user.id === selected} style:color="#ff6188">
+    <IIII bbbbbRYYYYYYY RRRRRRGGGGGGRR.....bb RRR ........R RRRRRRbbbbbRYYYYYYYYY<
+~    bbbb                     bbbbbb
+>     {user.name.toUpperCase()}
+      R.....bbbb.GGGGGGGGGGG..R
+>   </span>
+    <<IIII<
+~     bbbb
+> {/snippet}
+  .RRRRRRRR.
+>
+> <label {...rest}>
+  <IIIII RRRR....R<
+~  bbbbb
+>   Name: <input type="text" bind:value={name} use:focus disabled={nested} placeholder="Name" />
+    ..... <IIIII bbbbRYYYYYY RRRRROOOOORR....R RRRRGGGGG bbbbbbbbRR......R bbbbbbbbbbbRYYYYYY <<
+~          bbbbb
+> </label>
+  <<IIIII<
+~   bbbbb
+> <button type="button" onclick={() => (name = "")}>Clear</button>
+  <IIIIII bbbbRYYYYYYYY bbbbbbbRR.. RR ..... R YY.R<.....<<IIIIII<
+~  bbbbbb                                                  bbbbbb
+>
+> {#if users.length > 0}
+  .RRR ......bbbbbb R P.
+>   <ul>
+    <II<
+~    bb
+>     {#each users as user, index (user.id)}
+      .RRRRR ..... RR ..... ..... ......bb..
+>       {@const active = user.status === Status.Active}
+        .RRRRRR PPPPPP R .....bbbbbb RRR .......bbbbbb.
+>       <li animate:flip={{ duration: 200 }} in:fade out:fade={{ delay: 1.5e2 }} data-index={index}>
+        <II RRRRRRRRGGGGRR. bbbbbbbbR PPP .R RRRGGGG RRRRGGGGRR. bbbbbR PPPPP .R bbbbbbbbbbRR.....R<
+~        bb
+>         {#if active}{@render badge(user)}{:else}{user.name}{/if}
+          .RRR ........RRRRRRR GGGGG........RRRRR.R.....bbbbR.RRR.
+>       </li>
+        <<II<
+~         bb
+>     {/each}
+      .RRRRR.
+>   </ul>
+    <<II<
+~     bb
+> {:else if nested}
+  .RRRRR RR .......
+>   <p transition:fade>No users</p>
+    <I RRRRRRRRRRRGGGG<.. .....<<I<
+~    b                           b
+> {:else}
+  .RRRRR.
+>   <Example {users} title={label} nested={true} />
+    <BBBBBBB R.....R bbbbbRR.....R bbbbbbRRRRRRR <<
+~    bbbbbbb
+> {/if}
+  .RRR.
+>
+> {#key selected}
+  .RRRR .........
+>   {#await load(selected)}
+    .RRRRRR GGGG...........
+>     <p>Loading</p>
+      <I<.......<<I<
+~      b          b
+>   {:then text}
+    .RRRRR .....
+>     {@html text}
+      .RRRRR .....
+>   {:catch error}
+    .RRRRRR ......
+>     <p>{error.message}</p>
+      <I<R......bbbbbbbR<<I<
+~      b                  b
+>   {/await}
+    .RRRRRR.
+> {/key}
+  .RRRR.
+>
+> <style>
+  <IIIII<
+~  bbbbb
+>   .badge {
+    .GGGGG .
+~    bbbbb
+>     color: #ff6188;
+      bbbbbR RPPPPPP.
+>   }
+    .
+>
+>   .active:global(.dark) {
+    .GGGGGGRRRRRRRR.GGGG. .
+~    bbbbbb         bbbb
+>     font-weight: bold;
+      bbbbbbbbbbbR OOOO.
+>   }
+    .
+> </style>
+  <<IIIII<
+~   bbbbb

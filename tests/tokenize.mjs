@@ -54,6 +54,7 @@ const REQUIRED_EXTENSIONS = [
   [/\.editorconfig$/, "editorconfig.editorconfig"],
   [/\.kt$/, "jetbrains.kotlin-server"],
   [/\.properties$/, "redhat.java"],
+  [/\.svelte$/, "svelte.svelte-vscode"],
   [/\.toml$/, "tombi-toml.tombi"],
 ];
 

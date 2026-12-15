@@ -81,6 +81,10 @@ VSCode同梱の「Dark (Visual Studio)」をベースにしたMonokai風のテ�
 | ログ                             | 例外の型名                                      | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
 | ログ                             | スタックトレース                                | 白   | ![#dfdfdf](assets/colors/dfdfdf.png) | `#dfdfdf` |      |
 | ログ                             | 数字、`true`、URL、ハッシュ値                   | 白   | ![#dfdfdf](assets/colors/dfdfdf.png) | `#dfdfdf` |      |
+| Svelte                           | ディレクティブ `on:`、`bind:`、`class:` など    | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
+| Svelte                           | イベント名とバインド名 `on:click`、`bind:value` | 橙   | ![#fc9867](assets/colors/fc9867.png) | `#fc9867` |      |
+| Svelte                           | `use:`、`transition:` などの関数名              | 緑   | ![#a9dc76](assets/colors/a9dc76.png) | `#a9dc76` |      |
+| Svelte                           | リアクティブ宣言 `$:`                           | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
 
 ### ログレベルの色
 

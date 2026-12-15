@@ -1533,6 +1533,63 @@
       }
     },
     {
+      "name": "[svelte] class: と style:、属性の省略形と展開の { }、リアクティブ宣言の $:",
+      "scope": [
+        "meta.directive.class.svelte > entity.other.attribute-name.svelte",
+        "meta.directive.style.svelte > entity.other.attribute-name.svelte",
+        // {name}、{...rest}、{@attach } の括弧。<script generics> の属性名には当てない
+        "meta.scope.tag > meta.tag.start.svelte > entity.other.attribute-name.svelte",
+        "meta.tag.void.svelte > entity.other.attribute-name.svelte",
+        "source.svelte entity.name.label",
+        "source.svelte punctuation.separator.label"
+      ],
+      "settings": {
+        "foreground": "#ff6188",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "[svelte] イベントとバインドの名前 on:click, bind:value（Angular のバインディング対象と同じ色）",
+      "scope": [
+        "meta.directive.on.svelte > entity.name.type.svelte",
+        "meta.directive.bind.svelte > entity.name.type.svelte"
+      ],
+      "settings": {
+        "foreground": "#fc9867",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "[svelte] トランジションの関数 transition:fade",
+      "scope": [
+        "meta.directive.transition.svelte > entity.name.type.svelte"
+      ],
+      "settings": {
+        "foreground": "#a9dc76",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "[svelte] 省略形のクラス名 class:active",
+      "scope": [
+        "meta.directive.class.svelte > variable.parameter.svelte"
+      ],
+      "settings": {
+        "foreground": "#a9dc76",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "[svelte] 省略形のスタイル名 style:color",
+      "scope": [
+        "meta.directive.style.svelte > variable.parameter.svelte"
+      ],
+      "settings": {
+        "foreground": "#ace8ff",
+        "fontStyle": ""
+      }
+    },
+    {
       "name": "[Angular Template] 補間とブロックの括弧 {{ }}, @if () { }",
       "scope": [
         "text.html.derivative punctuation.definition.block.ts"

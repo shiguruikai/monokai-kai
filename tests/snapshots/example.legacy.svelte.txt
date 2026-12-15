@@ -1,0 +1,54 @@
+> <!-- Syntax of Svelte 4 and earlier -->
+  DDDD DDDDDD DD DDDDDD D DDD DDDDDDD DDD
+~ iiii iiiiii ii iiiiii i iii iiiiiii iii
+> <script lang="ts">
+  <IIIIII bbbbRYYYY<
+~  bbbbbb
+>   import { writable } from "svelte/store";
+    RRRRRR . ........ . RRRR YYYYYYYYYYYYYY.
+>   import { fade } from "svelte/transition";
+    RRRRRR . .... . RRRR YYYYYYYYYYYYYYYYYYY.
+>
+>   export let value = "";
+    RRRRRR RRR ..... R YY.
+>   export let active = false;
+    RRRRRR RRR ...... R RRRRR.
+>
+>   const count = writable(0);
+    RRRRR PPPPP R GGGGGGGG.P..
+>
+>   $: color = active ? "#ff6188" : "#858585";
+    RR ..... R ...... R YYYYYYYYY R YYYYYYYYY.
+>   $: if ($count > 2) {
+    RR RR ....... R P. .
+>     $count = 0;
+      ...... R P.
+>   }
+    .
+> </script>
+  <<IIIIII<
+~   bbbbbb
+>
+> <label class:active style:color>
+  <IIIII RRRRRRGGGGGG RRRRRRbbbbb<
+~  bbbbb       bbbbbb
+>   Name: <input {...$$restProps} bind:value on:focus on:keydown|preventDefault={() => ($count += 1)} />
+    ..... <IIIII RRRR...........R RRRRROOOOO RRROOOOO RRROOOOOOO.GGGGGGGGGGGGGGRR.. RR ....... RR P.R <<
+~          bbbbb
+> </label>
+  <<IIIII<
+~   bbbbb
+>
+> {#if active}
+  .RRR .......
+>   <p transition:fade|global>{$count}</p>
+    <I RRRRRRRRRRRGGGG.GGGGGG<R......R<<I<
+~    b                                  b
+>   <svelte:self let:item>{item}</svelte:self>
+    <RRRRRRRIIII RRRROOOO<R....R<<RRRRRRRIIII<
+~           bbbb                         bbbb
+> {/if}
+  .RRR.
+>
+> <slot item={value} />
+  <RRRR bbbbRR.....R <<

@@ -57,6 +57,7 @@ pnpm run update # スナップショットの更新
 - Kotlin: `jetbrains.kotlin-server`
 - TOML: `tombi-toml.tombi`
 - `.properties`: `redhat.java`
+- Svelte: `svelte.svelte-vscode`
 - `.editorconfig`: `editorconfig.editorconfig`
 - Angular のテンプレート: `angular.ng-template`
 
