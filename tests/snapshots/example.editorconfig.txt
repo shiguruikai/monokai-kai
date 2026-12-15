@@ -1,0 +1,37 @@
+> root = true
+  bbbb R RRRR
+>
+> [*]
+  .R.
+> charset = utf-8
+  bbbbbbb R RRRRR
+> insert_final_newline = true
+  bbbbbbbbbbbbbbbbbbbb R RRRR
+> trim_trailing_whitespace = true
+  bbbbbbbbbbbbbbbbbbbbbbbb R RRRR
+> end_of_line = lf
+  bbbbbbbbbbb R RR
+> indent_style = space
+  bbbbbbbbbbbb R RRRRR
+> indent_size = 2
+  bbbbbbbbbbb R P
+> max_line_length = 120
+  bbbbbbbbbbbbbbb R PPP
+>
+> [*.py]
+  .RBBB.
+~   bbb
+> indent_size = 4
+  bbbbbbbbbbb R P
+>
+> [*.java]
+  .RBBBBB.
+~   bbbbb
+> indent_size = 4
+  bbbbbbbbbbb R P
+>
+> [*.go]
+  .RBBB.
+~   bbb
+> indent_style = tab
+  bbbbbbbbbbbb R RRR

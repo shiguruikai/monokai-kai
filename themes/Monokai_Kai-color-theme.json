@@ -418,7 +418,9 @@
         "support.class",
         "support.type.object",
         "meta.tag.custom entity.name.tag",
-        "entity.other.inherited-class"
+        "entity.other.inherited-class",
+        // 設定ファイルのセクション名 (INI)
+        "entity.name.section.group-title"
       ],
       "settings": {
         "foreground": "#78dce8",
@@ -502,6 +504,8 @@
       "scope": [
         "string",
         "punctuation.definition.string",
+        // dotenv の引用符のない値
+        "property.value.dotenv",
         // 文字リテラルの引用符 (Rust, C#)
         "punctuation.definition.char"
       ],
@@ -662,7 +666,11 @@
         "entity.name.variable.property.cs",
         // 設定ファイルのキー
         "entity.name.tag.yaml",
-        "variable.other.key.toml"
+        "variable.other.key.toml",
+        "variable.key.dotenv",
+        // INI, EditorConfig
+        "keyword.other.definition",
+        "support.constant.java-properties"
       ],
       "settings": {
         "foreground": "#ace8ff",

@@ -47,10 +47,13 @@ const installedExtensions = findInstalledExtensions();
 
 // ---- 文法 ----
 
-// VS Code に文法が含まれない言語と、文法を提供する拡張機能
+// 拡張機能の文法を使うファイル。.editorconfig と .properties は VS Code では INI の文法になるが、
+// これらの拡張機能があると専用の文法に置き換わる。
 const REQUIRED_EXTENSIONS = [
   [/\.component\.html$/, "angular.ng-template"],
+  [/\.editorconfig$/, "editorconfig.editorconfig"],
   [/\.kt$/, "jetbrains.kotlin-server"],
+  [/\.properties$/, "redhat.java"],
   [/\.toml$/, "tombi-toml.tombi"],
 ];
 

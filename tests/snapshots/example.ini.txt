@@ -1,0 +1,44 @@
+> ; Project configuration: https://example.com
+  C CCCCCCC CCCCCCCCCCCCCC CCCCCCCCCCCCCCCCCCC
+> # Number sign comment
+  C CCCCCC CCCC CCCCCCC
+> root = true
+  bbbb R ....
+>
+> [project]
+  .BBBBBBB.
+~  bbbbbbb
+> name = Monokai Kai
+  bbbb R ....... ...
+> version = "1.2.3"
+  bbbbbbb R YYYYYYY
+> private = true
+  bbbbbbb R ....
+> maxCount = 255
+  bbbbbbbb R ...
+> ratio = 1.5e-3
+  bbbbb R ......
+> homepage = 'https://example.com'
+  bbbbbbbb R YYYYYYYYYYYYYYYYYYYYY
+> tags = dark, monokai
+  bbbb R ..... .......
+>
+> [users.1]
+  .BBBBBBB.
+~  bbbbbbb
+> id = 1
+  bb R .
+> name = "Kai"
+  bbbb R YYYYY
+> status = active
+  bbbbbb R ......
+>
+> [users.2]
+  .BBBBBBB.
+~  bbbbbbb
+> id = 2
+  bb R .
+> name = "Legacy"
+  bbbb R YYYYYYYY
+> status =
+  bbbbbb R

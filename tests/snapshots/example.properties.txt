@@ -1,0 +1,38 @@
+> # Project configuration: https://example.com
+  C CCCCCCC CCCCCCCCCCCCCC CCCCCCCCCCCCCCCCCCC
+> ! Exclamation mark comment
+  C CCCCCCCCCCC CCCC CCCCCCC
+> name = Monokai Kai
+  bbbb R YYYYYYY YYY
+> version = 1.2.3
+  bbbbbbb R YYYYY
+> private = true
+  bbbbbbb R YYYY
+> maxCount = 255
+  bbbbbbbb R YYY
+> ratio = 1.5e-3
+  bbbbb R YYYYYY
+> homepage: https://example.com
+  bbbbbbbbR YYYYYYYYYYYYYYYYYYY
+> description = A dark theme\n\
+  bbbbbbbbbbb R Y YYYY YYYYYPP.
+>   with "Monokai" colors.
+    YYYY YYYYYYYYY YYYYYYY
+> tags = dark,monokai
+  bbbb R YYYYYYYYYYYY
+> cache\ dir = C:\\example
+  bbbbbP bbb R YYPPYYYYYYY
+>
+> users[0].id = 1
+  bbbbbbbbbbb R Y
+> users[0].name = Kai
+  bbbbbbbbbbbbb R YYY
+> users[0].status = active
+  bbbbbbbbbbbbbbb R YYYYYY
+>
+> users[1].id = 2
+  bbbbbbbbbbb R Y
+> users[1].name = Legacy
+  bbbbbbbbbbbbb R YYYYYY
+> users[1].status
+  bbbbbbbbbbbbbbb

@@ -100,8 +100,9 @@ Use the same data in every file: project `Monokai Kai`, version `1.2.3`, `maxCou
 `ratio` 1.5e-3, homepage `https://example.com`, tags `dark` and `monokai`, and two users
 `{ id: 1, name: "Kai", status: "active" }` and `{ id: 2, name: "Legacy", status: null }`.
 
-- **JSON / YAML / TOML / XML**: the data above. Add comments, anchors, block scalars, tables, dates,
-  entities, CDATA and escapes only where the format supports them.
+- **JSON / YAML / TOML / XML / INI / properties / dotenv**: the data above (upper-case keys in
+  dotenv). Add comments, anchors, block scalars, tables, dates, entities, CDATA and escapes only
+  where the format supports them. The EditorConfig sample is a copy of the repository's settings.
 - **HTML / CSS / SCSS**: the HTML uses the classes and ids that the CSS styles (`.card`, `#app`,
   `.card__title`). CSS and SCSS cover the same selectors; SCSS adds variables, nesting, `&`,
   mixins, placeholders, `@use` with a module function, interpolation and control directives.

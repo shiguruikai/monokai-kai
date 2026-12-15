@@ -52,11 +52,13 @@ pnpm run update # スナップショットの更新
 スナップショットのテストが失敗したときは、表示された変化が意図したものかを確認します。意図したものであれば `pnpm run update` で更新し、テーマやサンプルの変更と同じコミットに含めます。
 テーマもサンプルも変えていないのに失敗したときは、VSCode か拡張機能の更新で文法が変わっています。
 
-Kotlin、TOML、Angular のテンプレートの文法は VSCode に含まれないので、次の拡張機能を使います。インストールされていなければ、そのファイルのテストは省略されます。
+次のファイルは、拡張機能の文法でテストします。拡張機能がインストールされていなければ、そのファイルのテストは省略されます。
 
-- `jetbrains.kotlin-server`
-- `tombi-toml.tombi`
-- `angular.ng-template`
+- Kotlin: `jetbrains.kotlin-server`
+- TOML: `tombi-toml.tombi`
+- `.properties`: `redhat.java`
+- `.editorconfig`: `editorconfig.editorconfig`
+- Angular のテンプレート: `angular.ng-template`
 
 ## リリース手順
 
