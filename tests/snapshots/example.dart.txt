@@ -1,0 +1,166 @@
+> /*
+  DD
+~ ii
+>  * Block comment: https://example.com/docs
+   D DDDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD
+~  i iiiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+>
+> /// Sample module for **Monokai Kai** with *italic* and `code` text.
+  DDD DDDDDD DDDDDD DDD DDDDDDDDD DDDDD DDDD DDDDDDDD DDD TTTTTT DDDDD
+~ iii iiiiii iiiiii iii iiiiiiiii iiiii iiii iiiiiiii iii iiiiii iiiii
+> ///
+  DDD
+~ iii
+> /// See <https://example.com>.
+  DDD DDD DDDDDDDDDDDDDDDDDDDDDD
+~ iii iii iiiiiiiiiiiiiiiiiiiiii
+> library;
+  RRRRRRR.
+>
+> import 'dart:io';
+  RRRRRR YYYYYYYYY.
+> import 'dart:math' as math;
+  RRRRRR YYYYYYYYYYY RR .....
+>
+> const int maxCount = 0xff;
+  RRRRR BBB ........ R PPPP.
+~       bbb
+>
+> /// Status of a [User].
+  DDD DDDDDD DD D TTTTTTD
+~ iii iiiiii ii i iiiiiii
+> enum Status {
+  RRRR BBBBBB .
+~      bbbbbb
+>   active,
+    .......
+>   @Deprecated('Use active instead.')
+    AAAAAAAAAAA.YYYY YYYYYY YYYYYYYYY.
+>   legacy,
+    .......
+> }
+  .
+>
+> /// A type that can format a value.
+  DDD D DDDD DDDD DDD DDDDDD D DDDDDD
+~ iii i iiii iiii iii iiiiii i iiiiii
+> abstract interface class Printable<T> {
+  RRRRRRRR RRRRRRRRR RRRRR BBBBBBBBB.B. .
+~                          bbbbbbbbb b
+>   /// Formats the [value] and returns the text.
+    DDD DDDDDDD DDD TTTTTTT DDD DDDDDDD DDD DDDDD
+~   iii iiiiiii iii iiiiiii iii iiiiiii iii iiiii
+>   String print(T value);
+    BBBBBB GGGGG.B .......
+~   bbbbbb       b
+> }
+  .
+>
+> /// An immutable user record.
+  DDD DD DDDDDDDDD DDDD DDDDDDD
+~ iii ii iiiiiiiii iiii iiiiiii
+> class User {
+  RRRRR BBBB .
+~       bbbb
+>   final int id;
+    RRRRR BBB ...
+~         bbb
+>   final String name;
+    RRRRR BBBBBB .....
+~         bbbbbb
+>   final Status? status;
+    RRRRR BBBBBBR .......
+~         bbbbbb
+>
+>   const User({required this.id, required this.name, this.status});
+    RRRRR BBBB..RRRRRRRR RRRR.... RRRRRRRR RRRR...... RRRR..........
+~         bbbb
+> }
+  .
+>
+> abstract class Base {}
+  RRRRRRRR RRRRR BBBB ..
+~                bbbb
+>
+> class Example<T> extends Base implements Printable<T> {
+  RRRRR BBBBBBB.B. RRRRRRR BBBB RRRRRRRRRR BBBBBBBBB.B. .
+~       bbbbbbb b          bbbb            bbbbbbbbb b
+>   static const String version = '1.2.3';
+    RRRRRR RRRRR BBBBBB ....... R YYYYYYY.
+~                bbbbbb
+>   static int count = 0;
+    RRRRRR BBB ..... R P.
+~          bbb
+>   final String _name;
+    RRRRR BBBBBB ......
+~         bbbbbb
+>
+>   Example(this._name) {
+    BBBBBBB.RRRR....... .
+~   bbbbbbb
+>     count++;
+      .....RR.
+>   }
+    .
+>
+>   @override
+    AAAAAAAAA
+>   String print(T value) {
+    BBBBBB GGGGG.B ...... .
+~   bbbbbb       b
+>     final pattern = RegExp(r'^v?(\d+)\.[0-9a-z]+$', caseSensitive: false);
+      RRRRR ....... R BBBBBB.YYYYYYYYYYYYYYYYYYYYYYY. .............R RRRRR..
+~                     bbbbbb
+>     final label = pattern.hasMatch(version) ? 'valid' : "invalid";
+      RRRRR ..... R ........GGGGGGGG......... R YYYYYYY R YYYYYYYYY.
+>     return '$_name: ${value.toString()} ($label, ${1.5e-3})\n';
+      RRRRRR YR.....Y RR.....RGGGGGGGGRRR YR.....Y RRPPPPPPRYPPY.
+>   }
+    .
+>
+>   @Deprecated('Use print instead.')
+    AAAAAAAAAAA.YYYY YYYYY YYYYYYYYY.
+>   void legacyPrint(T value) {
+    RRRR GGGGGGGGGGG.B ...... .
+~                    b
+>     stdout.write(this.print(value));
+      .......GGGGG.RRRR.GGGGG.........
+>   }
+    .
+>
+>   static Example<User> create() {
+    RRRRRR BBBBBBB.BBBB. GGGGGG.. .
+~          bbbbbbb bbbb
+>     return Example<User>('Example'.toLowerCase());
+      RRRRRR BBBBBBB.BBBB..YYYYYYYYY.GGGGGGGGGGG....
+~            bbbbbbb bbbb
+>   }
+    .
+> }
+  .
+>
+> void main() {
+  RRRR GGGG.. .
+>   // Line comment: https://example.com
+    CC CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+>   const user = User(id: 1, name: 'Kai', status: Status.active);
+    RRRRR .... R BBBB...R P. ....R YYYYY. ......R BBBBBB.........
+~                bbbb                             bbbbbb
+>   final example = Example.create();
+    RRRRR ....... R BBBBBBB.GGGGGG...
+~                   bbbbbbb
+>   for (final id in [1, 2, 3].where((n) => n % 2 != 0)) {
+    RRR .RRRRR .. RR .P. P. P..GGGGG.... RR . R P RR P.. .
+>     example.legacyPrint(User(id: id, name: user.name, status: user.status));
+      ........GGGGGGGGGGG.BBBB...R ... ....R .......... ......R ..............
+~                         bbbb
+>   }
+    .
+>   print([user.status?.name, null, true, math.max(maxCount, Example.count)]);
+    GGGGG.............R...... RRRR. RRRR. .....GGG.......... BBBBBBB..........
+~                                                            bbbbbbb
+> }
+  .

@@ -228,6 +228,12 @@
     "interface.static": {
       "italic": false
     },
+    // Dart の @Deprecated（class 型）や @override（property 型）
+    "*.annotation": {
+      "foreground": "#e6b422",
+      "italic": false,
+      "bold": false
+    },
     "*.intraDocLink": {
       "foreground": "#aa8257",
       "italic": true,
@@ -380,6 +386,8 @@
         "meta.other.type.phpdoc keyword.other.array.phpdoc",
         "comment.block.documentation.cs string.quoted",
         "comment.block.documentation.cs string.quoted punctuation.definition.string",
+        // Dart の [User]
+        "comment.block.documentation.dart variable.name",
         // Lua の注釈のクラス名、引数名、フィールド名
         "comment.line.double-dash.documentation.lua entity.name.variable",
         "comment.line.double-dash.documentation.lua storage.type.generic",
@@ -578,6 +586,8 @@
         "meta.interpolation.rust",
         "meta.embedded.line.ruby",
         "meta.embedded.line.swift",
+        // Dart の "$name" の name
+        "meta.embedded.expression.dart variable.parameter",
         // PHP の "{$x}" の $
         "variable punctuation.definition.variable.php"
       ],
@@ -595,7 +605,9 @@
         // PHP の "{$x}" の { }
         "string punctuation.definition.variable.php",
         // Groovy の "${x}" の ${ }
-        "punctuation.section.embedded.groovy"
+        "punctuation.section.embedded.groovy",
+        // Dart の $, ${ }（文法は、式の中の . と ( ) も区別しない）
+        "meta.embedded.expression.dart"
       ],
       "settings": {
         "foreground": "#ff6188",
