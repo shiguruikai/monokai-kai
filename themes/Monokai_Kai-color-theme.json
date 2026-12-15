@@ -1125,6 +1125,78 @@
       }
     },
     {
+      "name": "[log] レベル: エラー、例外の型",
+      "scope": [
+        "log.error",
+        "log.exceptiontype"
+      ],
+      "settings": {
+        "foreground": "#ff6188",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "[log] レベル: 警告",
+      "scope": [
+        "log.warning"
+      ],
+      "settings": {
+        "foreground": "#ffd866",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "[log] レベル: 情報",
+      "scope": [
+        "log.info"
+      ],
+      "settings": {
+        "foreground": "#ace8ff",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "[log] レベル: デバッグ",
+      "scope": [
+        "log.debug"
+      ],
+      "settings": {
+        "foreground": "#ab9df2",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "[log] レベル: トレース",
+      "scope": [
+        "log.verbose"
+      ],
+      "settings": {
+        "foreground": "#dfdfdf",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "[log] スタックトレース",
+      "scope": [
+        "log.exception"
+      ],
+      "settings": {
+        "foreground": "#dfdfdf",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "[log] 数字、true、URL、ハッシュ値など（文法が数字とほかを区別しないので、数字の色にしない）",
+      "scope": [
+        "text.log constant.language",
+        "log.constant"
+      ],
+      "settings": {
+        "foreground": "#dfdfdf",
+        "fontStyle": ""
+      }
+    },
+    {
       "name": "[yaml] アンカー &name、エイリアス *name",
       "scope": [
         "punctuation.definition.anchor.yaml",

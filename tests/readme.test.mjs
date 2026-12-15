@@ -22,7 +22,8 @@ function readTable(heading) {
   return rows.map((cells) => Object.fromEntries(cells.map((cell, i) => [header[i], cell])));
 }
 
-// 「文字色」の表は適用箇所、「言語ごとの配色」の表は「対象: 要素」で引く。（）の補足は除く。
+// 「文字色」の表は適用箇所、「言語ごとの配色」の表は「対象: 要素」、「ログレベルの色」の表は「ログレベル: レベル」で引く。
+// （）の補足は除く。
 const readmeStyles = [
   ...readTable("文字色").flatMap((row) =>
     row["主な適用箇所"]
@@ -31,6 +32,7 @@ const readmeStyles = [
       .map((place) => [place, row]),
   ),
   ...readTable("言語ごとの配色").map((row) => [`${row["対象"].replace(/（.*?）/g, "")}: ${row["要素"]}`, row]),
+  ...readTable("ログレベルの色").map((row) => [`ログレベル: ${row["レベル"]}`, row]),
 ];
 
 /** README で、指定した名前で始まる行の色と書体を返す。 */
@@ -88,6 +90,7 @@ const CHECKS = [
   ['文字列', `c dart lua R rb swift ${PROGRAMS} toml`, /(["'])1\.2\.3\1/],
   ['文字列', 'env properties', /(?<== ?)1\.2\.3/],
   ['文字列', 'cshtml', /"1\.2\.3"/],
+  ['文字列', 'log', /"Kai"|'text\/html'/],
   ['関数名', `c dart lua R rb swift ${PROGRAMS}`, /\b(?:legacy_?print|create)(?=[(<])/i, 'kt'],
   ['関数名', 'bat', /(?<=^ *)(?:echo|set|type|shift)\b/],
   ['関数名', 'R', /\b(?:new_user|format_value|list|median|new)(?=\()/],
@@ -179,11 +182,22 @@ const CHECKS = [
   ['Makefile: 自動変数', 'mk', /\$[@<^]/],
   ['Makefile: 変数と関数を囲む', 'mk', /\$\(|(?<=\$\(\w+)\)/],
   ['Makefile: 特殊なターゲット', 'mk', /^\.PHONY/],
+  ['ログ: 例外の型名', 'log', /\bSystem\.InvalidOperationException\b/],
+  ['ログ: スタックトレース', 'log', /^ +at .*/],
+  ['ログ: 数字', 'log', /\b(?:255|0xff|true|null|1a9c1b9|01234567-[\w-]+)\b|https:\S+/],
+  // ログレベルの色
+  ['ログレベル: エラー', 'log', /\[ERROR\]|\berror:|\bFATAL\b/],
+  ['ログレベル: 警告', 'log', /\[WARNING\]|\bwarning:/],
+  ['ログレベル: 情報', 'log', /\[INFO\]|\binfo:/],
+  ['ログレベル: デバッグ', 'log', /\[DEBUG\]|\bdebug:/],
+  ['ログレベル: トレース', 'log', /\bTRACE\b/],
 ];
 
 // ---- テスト ----
 
-const isComment = (token) => token.scopes.some((scope) => /^comment|^string\.quoted\.docstring/.test(scope));
+// ログの文法は、コメントではない日時やトレースにも comment を付ける。
+const isComment = ({ scopes }) =>
+  scopes[0] !== "text.log" && scopes.some((scope) => /^comment|^string\.quoted\.docstring/.test(scope));
 
 /** 語に当たる部分の色と書体を調べ、期待と異なるものを返す。 */
 function inspect({ name, lines }, pattern, expected, inComment) {

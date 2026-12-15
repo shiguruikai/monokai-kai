@@ -1,0 +1,13 @@
+2026-12-16 10:00:00.123 [INFO] Server started: https://example.com
+2026-12-16 10:00:01.456 [DEBUG] Loaded 255 users from "config.json" in 1500 ms, cached=true
+2026-12-16 10:00:02.789 [TRACE] GET /users/1 200 'text/html'
+2026-12-16 10:00:03.012 [WARNING] Slow query: 0xff rows, request 01234567-89ab-cdef-0123-456789abcdef
+2026-12-16 10:00:04.345 [ERROR] Failed to update the user "Kai"
+System.InvalidOperationException: The user is not active.
+   at Example.Print(User value) in /src/Example.cs:line 42
+   at Example.Main() in /src/Example.cs:line 10
+2026-12-16T10:00:05+09:00 info: Retrying (2/3)
+2026-12-16T10:00:06+09:00 warning: Connection lost, owner=null
+2026-12-16T10:00:07+09:00 error: Connection refused (127.0.0.1)
+2026-12-16T10:00:08+09:00 debug: Commit 1a9c1b9
+2026-12-16T10:00:09+09:00 FATAL Shutting down

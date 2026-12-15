@@ -78,6 +78,21 @@ VSCode同梱の「Dark (Visual Studio)」をベースにしたMonokai風のテ�
 | Makefile                         | 自動変数 `$@`、`$<`                             | 橙   | ![#fc9867](assets/colors/fc9867.png) | `#fc9867` |      |
 | Makefile                         | 変数と関数を囲む `$( )`                         | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
 | Makefile                         | 特殊なターゲット `.PHONY`                       | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
+| ログ                             | 例外の型名                                      | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
+| ログ                             | スタックトレース                                | 白   | ![#dfdfdf](assets/colors/dfdfdf.png) | `#dfdfdf` |      |
+| ログ                             | 数字、`true`、URL、ハッシュ値                   | 白   | ![#dfdfdf](assets/colors/dfdfdf.png) | `#dfdfdf` |      |
+
+### ログレベルの色
+
+`.log`ファイルと出力パネルのログで、レベルの表示に使う色。
+
+| レベル                     | 色名   | 色                                   | 色コード  | 書体 |
+| -------------------------- | ------ | ------------------------------------ | --------- | ---- |
+| エラー（error、fatal）     | 赤     | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
+| 警告（warning）            | 黄     | ![#ffd866](assets/colors/ffd866.png) | `#ffd866` |      |
+| 情報（info）               | 薄い青 | ![#ace8ff](assets/colors/ace8ff.png) | `#ace8ff` |      |
+| デバッグ（debug）          | 紫     | ![#ab9df2](assets/colors/ab9df2.png) | `#ab9df2` |      |
+| トレース（trace、verbose） | 白     | ![#dfdfdf](assets/colors/dfdfdf.png) | `#dfdfdf` |      |
 
 ### 書体
 
