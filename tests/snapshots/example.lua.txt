@@ -1,0 +1,173 @@
+> --[[
+  DDDD
+~ iiii
+>   Block comment: https://example.com/docs
+    DDDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD
+~   iiiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii
+> ]]
+  DD
+~ ii
+>
+> --- Sample module for **Monokai Kai** with *italic* and `code` text.
+  DDD DDDDDD DDDDDD DDD DDDDDDDDD DDDDD DDDD DDDDDDDD DDD DDDDDD DDDDD
+~ iii iiiiii iiiiii iii iiiiiiiii iiiii iiii iiiiiiii iii iiiiii iiiii
+> ---@see https://example.com
+  DDDDDDD TTTTTDDDTTTTTTTTTTT
+~ iiiUUUU iiiiiiiiiiiiiiiiiii
+>
+> local str = require("string")
+  RRRRR ... R GGGGGGG.YYYYYYYY.
+>
+> local MAX_COUNT <const> = 0xff
+  RRRRR ......... RRRRRRR R PPPP
+>
+> ---Status of a user.
+  DDDDDDDDD DD D DDDDD
+~ iiiiiiiii ii i iiiii
+> ---@enum Status
+  DDDDDDDD TTTTTT
+~ iiiUUUUU iiiiii
+> local Status = {
+  RRRRR ...... R .
+>   ACTIVE = "active",
+    ...... R YYYYYYYY.
+>   ---@deprecated Use ACTIVE instead.
+    DDDDDDDDDDDDDD DDD DDDDDD DDDDDDDD
+~   iiiUUUUUUUUUUU iii iiiiii iiiiiiii
+>   LEGACY = "legacy",
+    ...... R YYYYYYYY.
+> }
+  .
+>
+> ---A type that can format a value.
+  DDDD DDDD DDDD DDD DDDDDD D DDDDDD
+~ iiii iiii iiii iii iiiiii i iiiiii
+> ---@class Printable<T>
+  DDDDDDDDD TTTTTTTTTDTD
+~ iiiUUUUUU iiiiiiiiiiii
+> ---@field print fun(self: Printable, value: T): string
+  DDDDDDDDD TTTTT DDDDTTTTD DDDDDDDDDD TTTTTD DDD DDDDDD
+~ iiiUUUUUU iiiii iiiiiiiii iiiiiiiiii iiiiii iii iiiiii
+>
+> ---An immutable user record.
+  DDDDD DDDDDDDDD DDDD DDDDDDD
+~ iiiii iiiiiiiii iiii iiiiiii
+> ---@class User
+  DDDDDDDDD TTTT
+~ iiiUUUUUU iiii
+> ---@field id integer
+  DDDDDDDDD TT DDDDDDD
+~ iiiUUUUUU ii iiiiiii
+> ---@field name string
+  DDDDDDDDD TTTT DDDDDD
+~ iiiUUUUUU iiii iiiiii
+> ---@field status? Status
+  DDDDDDDDD TTTTTTD DDDDDD
+~ iiiUUUUUU iiiiiii iiiiii
+>
+> ---@class Base
+  DDDDDDDDD TTTT
+~ iiiUUUUUU iiii
+> local Base = {}
+  RRRRR .... R ..
+> Base.__index = Base
+  .....bbbbbbb R ....
+>
+> ---@class Example<T>: Base, Printable<T>
+  DDDDDDDDD TTTTTTTDTDD TTTTD TTTTTTTTTDTD
+~ iiiUUUUUU iiiiiiiiiii iiiii iiiiiiiiiiii
+> ---@field private name string
+  DDDDDDDDD TTTTTTT DDDD DDDDDD
+~ iiiUUUUUU iiiiiii iiii iiiiii
+> local Example = setmetatable({ VERSION = "1.2.3", count = 0 }, Base)
+  RRRRR ....... R GGGGGGGGGGGG.. ....... R YYYYYYY. ..... R P .. .....
+> Example.__index = Example
+  ........bbbbbbb R .......
+>
+> ---@param name string
+  DDDDDDDDD TTTT DDDDDD
+~ iiiUUUUUU iiii iiiiii
+> ---@return Example
+  DDDDDDDDDD DDDDDDD
+~ iiiUUUUUUU iiiiiii
+> function Example.new(name)
+  RRRRRRRR GGGGGGG.GGG.OOOO.
+>   local self = setmetatable({}, Example)
+    RRRRR RRRR R GGGGGGGGGGGG.... ........
+>   self.name = name
+    RRRR.bbbb R ....
+>   Example.count = Example.count + 1
+    ........bbbbb R ........bbbbb R P
+>   return self
+    RRRRRR RRRR
+> end
+  RRR
+>
+> ---Formats a value.
+  DDDDDDDDDD D DDDDDD
+~ iiiiiiiiii i iiiiii
+> ---@param value User The value to format.
+  DDDDDDDDD TTTTT DDDD DDD DDDDD DD DDDDDDD
+~ iiiUUUUUU iiiii iiii iii iiiii ii iiiiiii
+> ---@return string text The formatted text.
+  DDDDDDDDDD DDDDDD DDDD DDD DDDDDDDDD DDDDD
+~ iiiUUUUUUU iiiiii iiii iii iiiiiiiii iiiii
+> function Example:print(value)
+  RRRRRRRR BBBBBBB.GGGGG.OOOOO.
+~          bbbbbbb
+>   local label = Example.VERSION:match("^v?(%d+)%.[0-9a-z]+$") and "valid" or 'invalid'
+    RRRRR ..... R ................GGGGG.YYYYYYYYYYYYYYYYYYYYYY. RRR YYYYYYY RR YYYYYYYYY
+>   return string.format("%s: %s (%s, %g)\n", self.name, value.name, label, 1.5e-3)
+    RRRRRR GGGGGGGGGGGGG.YYYY YY YYYY YYYPPY. RRRR.bbbb. ......bbbb. ...... PPPPPP.
+> end
+  RRR
+>
+> ---@deprecated Use `Example.print` instead.
+  DDDDDDDDDDDDDD DDD DDDDDDDDDDDDDDD DDDDDDDD
+~ iiiUUUUUUUUUUU iii iiiiiiiiiiiiiii iiiiiiii
+> ---@param value User
+  DDDDDDDDD TTTTT DDDD
+~ iiiUUUUUU iiiii iiii
+> function Example:legacyPrint(value)
+  RRRRRRRR BBBBBBB.GGGGGGGGGGG.OOOOO.
+~          bbbbbbb
+>   io.write(self:print(value))
+    GGGGGGGG.RRRR.GGGGG........
+> end
+  RRR
+>
+> ---@return Example<User>
+  DDDDDDDDDD DDDDDDDDDDDDD
+~ iiiUUUUUUU iiiiiiiiiiiii
+> function Example.create()
+  RRRRRRRR GGGGGGG.GGGGGG..
+>   return Example.new(str.lower("Example"))
+    RRRRRR ........GGG.....GGGGG.YYYYYYYYY..
+> end
+  RRR
+>
+> -- Line comment: https://example.com
+  CC CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+> ---@type User
+  DDDDDDDD DDDD
+~ iiiUUUUU iiii
+> local user = { id = 1, name = "Kai", status = Status.ACTIVE }
+  RRRRR .... R . .. R P. .... R YYYYY. ...... R .......bbbbbb .
+> local example = Example.create()
+  RRRRR ....... R ........GGGGGG..
+> for _, id in ipairs({ 1, 2, 3 }) do
+  RRR .. .. RR GGGGGG.. P. P. P .. RR
+>   if id % 2 == 0 then
+    RR .. R P RR P RRRR
+>     goto continue
+      RRRR ........
+>   end
+    RRR
+>   example:legacyPrint({ id = id, name = user.name, status = user.status })
+    ........GGGGGGGGGGG.. .. R ... .... R .....bbbb. ...... R .....bbbbbb ..
+>   ::continue::
+    ............
+> end
+  RRR
+> print(user.status == nil, true, math.max(MAX_COUNT, Example.count), #user.name)
+  GGGGG......bbbbbb RR RRR. RRRR. GGGGGGGG........... ........bbbbb.. R.....bbbb.

@@ -311,6 +311,17 @@
         "comment.line.double-slash.documentation",
         "comment.line.double-slash.documentation punctuation.definition.comment",
         "comment.block.documentation.cs entity.other.attribute-name",
+        // Lua の ---。型の記号や文字列は、説明文にも同じスコープが付くので区別しない。
+        "comment.line.double-dash.documentation.lua",
+        "comment.line.double-dash.documentation.lua punctuation.definition.comment",
+        "comment.line.double-dash.documentation.lua constant.language",
+        "comment.line.double-dash.documentation.lua entity.name.tag.lua",
+        "comment.line.double-dash.documentation.lua keyword.control",
+        "comment.line.double-dash.documentation.lua keyword.operator",
+        "comment.line.double-dash.documentation.lua keyword.other.unit",
+        "comment.line.double-dash.documentation.lua string.quoted",
+        "comment.line.double-dash.documentation.lua string.quoted punctuation.definition.string",
+        "comment.line.double-dash.documentation.lua support.function",
         // C# 拡張機能の semantic token（XML ドキュメント）の対応先
         "comment.documentation.cs",
         "comment.documentation.delimiter.cs",
@@ -334,6 +345,10 @@
         "constant.string.documentation.powershell",
         "keyword.operator.documentation.powershell",
         "comment.block.documentation.cs entity.name.tag",
+        // Lua の注釈（LuaLS、LDoc）
+        "storage.type.annotation.lua",
+        "storage.type.class.ldoc",
+        "punctuation.definition.block.tag.ldoc",
         // C# 拡張機能の semantic token（XML ドキュメント）の対応先
         "comment.documentation.name.cs"
       ],
@@ -354,6 +369,11 @@
         "meta.other.type.phpdoc keyword.other.array.phpdoc",
         "comment.block.documentation.cs string.quoted",
         "comment.block.documentation.cs string.quoted punctuation.definition.string",
+        // Lua の注釈のクラス名、引数名、フィールド名
+        "comment.line.double-dash.documentation.lua entity.name.variable",
+        "comment.line.double-dash.documentation.lua storage.type.generic",
+        "comment.line.double-dash.documentation.lua support.class",
+        "comment.line.double-dash.documentation.lua variable",
         // C# 拡張機能の semantic token（XML ドキュメント）の対応先
         "comment.documentation.attribute.quotes.cs",
         "comment.documentation.attribute.value.cs"
@@ -419,6 +439,8 @@
         "support.type.object",
         "meta.tag.custom entity.name.tag",
         "entity.other.inherited-class",
+        // Lua の function Example:print() の Example
+        "meta.function.lua entity.name.class.lua",
         // 設定ファイルのセクション名 (INI)
         "entity.name.section.group-title"
       ],
@@ -562,7 +584,13 @@
     {
       "name": "変数",
       "scope": [
-        "variable"
+        "variable",
+        // Lua の example:print() の example、async という名前の変数、goto のラベル
+        "entity.name.class.lua",
+        "entity.name.tag.lua",
+        "string.tag.lua",
+        "string.tag.lua punctuation.section.embedded.begin",
+        "string.tag.lua punctuation.section.embedded.end"
       ],
       "settings": {
         "foreground": "#dfdfdf",
@@ -663,6 +691,7 @@
         "variable.other.object.property",
         "variable.other.property",
         "variable.other.member.c",
+        "entity.other.attribute.lua",
         "entity.name.variable.field.cs",
         "entity.name.variable.property.cs",
         // 設定ファイルのキー
