@@ -6,12 +6,13 @@ set /a MAX_COUNT=255
 set "LOG_FILE=%TEMP%\example.log"
 
 if "%~1"=="" (
-  echo Usage: %~nx0 {start^|stop} [name...] 1>&2
+  echo Usage: %~nx0 {start^|stop^|backup} [name...] 1>&2
   exit /b 1
 )
 
 if /i "%~1"=="start" goto :start
 if /i "%~1"=="stop" goto :stop
+if /i "%~1"=="backup" goto :backup
 echo Unknown command: %~1 1>&2
 exit /b 2
 
@@ -24,6 +25,11 @@ goto :start
 :stop
 call :print_message
 type "%LOG_FILE%" | sort
+goto :done
+
+:backup
+copy /y "%LOG_FILE%" ^
+  "%LOG_FILE%.bak" && echo Copied || echo Failed & ver
 
 :done
 echo Exit code: %ERRORLEVEL%

@@ -36,6 +36,7 @@
 - ログ（`.log`と出力パネルのログ）のレベルを、エラーは赤、警告は黄、情報は薄い青、デバッグは紫にし、数字やURLなどを白にする。
 - Svelteの`on:click`や`bind:value`の名前を橙に、`transition:fade`の`fade`を関数の緑に、`class:`と`style:`、`$:`、`{...rest}`の括弧を赤にする。
 - DockerfileのパスやコマンドなどをContainer Toolsの拡張機能があるときも白にし、変数（`${NAME}`）を橙にする。
+- shellの`&&`とバックグラウンド実行の`&`、PowerShellの`&&`と`||`を、ほかの演算子と同じ赤にする。PowerShellの`;`も赤になる。
 
 ## [1.3.0] - 2026-12-12
 

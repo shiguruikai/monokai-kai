@@ -14,8 +14,8 @@
 >
 > if "%~1"=="" (
   RR YOOOYRRYY .
->   echo Usage: %~nx0 {start^|stop} [name...] 1>&2
-    GGGG ...... OOOOO ......P...... ......... PRR.
+>   echo Usage: %~nx0 {start^|stop^|backup} [name...] 1>&2
+    GGGG ...... OOOOO ......P.....P........ ......... PRR.
 >   exit /b 1
     RRRR .. P
 > )
@@ -27,6 +27,9 @@
 > if /i "%~1"=="stop" goto :stop
   RR .. YOOOYRRYYYYYY RRRR .....
 ~                           bbbb
+> if /i "%~1"=="backup" goto :backup
+  RR .. YOOOYRRYYYYYYYY RRRR .......
+~                             bbbbbb
 > echo Unknown command: %~1 1>&2
   GGGG ....... ........ OOO PRR.
 > exit /b 2
@@ -55,6 +58,17 @@
 ~       bbbbbbbbbbbbb
 > type "%LOG_FILE%" | sort
   GGGG YR........RY R GGGG
+> goto :done
+  RRRR .....
+~       bbbb
+>
+> :backup
+  .......
+~  bbbbbb
+> copy /y "%LOG_FILE%" ^
+  GGGG .. YR........RY P
+>   "%LOG_FILE%.bak" && echo Copied || echo Failed & ver
+    YR........RYYYYY RR GGGG ...... RR GGGG ...... R GGG
 >
 > :done
   .....

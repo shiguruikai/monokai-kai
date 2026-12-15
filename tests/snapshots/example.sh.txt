@@ -25,12 +25,31 @@
 > }
   .
 >
+> # Copies a log file and compresses the copy in the background.
+  C CCCCCC C CCC CCCC CCC CCCCCCCCCC CCC CCCC CC CCC CCCCCCCCCCC
+> backup() {
+  GGGGGG.. .
+>   local source="$1" count=0
+    RRRRR ......RYOOY .....RP
+>   [[ ! -s "$source" || "$source" != *.log && -z "${FORCE:-}" ]] && return 1
+    GG R RR YR......Y RR YR......Y RR R.... RR RR YRR.....RRRY GG RR RRRRRR P
+>   mkdir -p backup && cp "$source" backup/ || echo "Failed: \"$source\" (\$log_file)"
+    GGGGG YY YYYYYY RR GG YR......Y YYYYYYY RR GGGG YYYYYYYY PPR......PP YPPYYYYYYYYYY
+>   gzip --force \
+    GGGG YYYYYYY P
+>     --keep "backup/${source##*/}" &
+      YYYYYY YYYYYYYYRR......RRRRRY R
+>   wait && ((count += 1)); echo "$count"
+    GGGG RR ....... RR P... GGGG YR.....Y
+> }
+  .
+>
 > if [[ $# -eq 0 ]]; then
   RR GG OO RRR P GG. RRRR
 >   cat <<EOF >&2
     GGG RRYYY RRR
-> Usage: $0 {start|stop} [name...]
-  YYYYYY OO YYYYYYYYYYYY YYYYYYYYY
+> Usage: $0 {start|stop|backup} [name...]
+  YYYYYY OO YYYYYYYYYYYYYYYYYYY YYYYYYYYY
 > EOF
   YYY
 >   exit 1
@@ -58,6 +77,12 @@
       GGGGGGGGGGGGG
 >     sort "$log_file" | uniq -c
       GGGG YR........Y R GGGG YY
+>     ;;
+      RR
+>   backup)
+    YYYYYYR
+>     backup "$log_file"
+      GGGGGG YR........Y
 >     ;;
       RR
 >   *)

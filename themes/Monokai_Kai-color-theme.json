@@ -1248,8 +1248,9 @@
       }
     },
     {
-      "name": "[shell] キーワード, 展開の記号",
+      "name": "[shell] キーワード, 展開の記号, コマンドをつなぐ && と &",
       "scope": [
+        "source.shell punctuation.separator.statement",
         "source.shell punctuation.terminator.statement.case",
         "source.shell punctuation.definition.variable",
         "source.shell punctuation.definition.variable variable",
@@ -1278,6 +1279,14 @@
       ],
       "settings": {
         "foreground": "#a9dc76",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "[powershell] コマンドをつなぐ && と ||（文法が ; と区別しないので、; も赤になる）",
+      "scope": "punctuation.terminator.statement.powershell",
+      "settings": {
+        "foreground": "#ff6188",
         "fontStyle": ""
       }
     },

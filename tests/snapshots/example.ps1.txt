@@ -10,9 +10,9 @@
 > .PARAMETER Command
   DDDDDDDDDD DDDDDDD
 ~ UUUUUUUUUU UUUUUUU
->   The command to run: start or stop.
-    DDD DDDDDDD DD DDDD DDDDD DD DDDDD
-~   iii iiiiiii ii iiii iiiii ii iiiii
+>   The command to run: start, stop or backup.
+    DDD DDDDDDD DD DDDD DDDDDD DDDD DD DDDDDDD
+~   iii iiiiiii ii iiii iiiiii iiii ii iiiiiii
 > .LINK
   DDDDD
 ~ UUUUU
@@ -57,6 +57,29 @@
 > }
   .
 >
+> # Copies a log file. Requires PowerShell 7 for &&, ||, ?? and ?:.
+  C CCCCCC C CCC CCCCC CCCCCCCC CCCCCCCCCC C CCC CCC CCC CC CCC CCC
+> function Backup-Log {
+  RRRRRRRR GGGGGGGGGG .
+>   param([string]$Path, [switch]$Force)
+    RRRRR..RRRRRR......R .RRRRRR........
+>   if (-not (Test-Path $Path) -or ($Path -notlike "*.log" -and !$Force)) { return }
+    RR .RRRR .GGGGGGGGG ...... RRR ...... RRRRRRRR YYYYYYY RRRR R........ . RRRRRR .
+>   New-Item backup -ItemType Directory -Force && Write-Message "Created" || Write-Error "Failed: `"$Path`" (`$logFile)"
+    GGGGGGGG ...... R........ ......... R..... RR GGGGGGGGGGGGG YYYYYYYYY RR GGGGGGGGGGG YYYYYYYY PP.....PP YPPYYYYYYYYY
+>   Copy-Item -Path $Path `
+    GGGGGGGGG R.... ..... R
+>     -Destination backup `
+      R........... ...... R
+>     -Force
+      R.....
+>   $count = (Get-ChildItem backup).Count ?? 0; $count
+    ...... R .GGGGGGGGGGGGG ............. RR PR ......
+>   $count -gt 1 ? "files" : "file"
+    ...... RRR P R YYYYYYY . YYYYYY
+> }
+  .
+>
 > switch ($Command) {
   RRRRRR .......... .
 >   "start" {
@@ -79,6 +102,12 @@
       GGGGGGGGGGGG YRR.....bbbbbRY RR.....bbbbbbbRY
 >     Get-Content $logFile | Sort-Object | Group-Object -NoElement
       GGGGGGGGGGG ........ R GGGGGGGGGGG R GGGGGGGGGGGG R.........
+>   }
+    .
+>   "backup" {
+    YYYYYYYY .
+>     Backup-Log $logFile
+      GGGGGGGGGG ........
 >   }
     .
 >   default {

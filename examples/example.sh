@@ -13,9 +13,19 @@ print_message() {
   echo "$line" >> "$log_file"
 }
 
+# Copies a log file and compresses the copy in the background.
+backup() {
+  local source="$1" count=0
+  [[ ! -s "$source" || "$source" != *.log && -z "${FORCE:-}" ]] && return 1
+  mkdir -p backup && cp "$source" backup/ || echo "Failed: \"$source\" (\$log_file)"
+  gzip --force \
+    --keep "backup/${source##*/}" &
+  wait && ((count += 1)); echo "$count"
+}
+
 if [[ $# -eq 0 ]]; then
   cat <<EOF >&2
-Usage: $0 {start|stop} [name...]
+Usage: $0 {start|stop|backup} [name...]
 EOF
   exit 1
 fi
@@ -30,6 +40,9 @@ case "$1" in
   stop)
     print_message
     sort "$log_file" | uniq -c
+    ;;
+  backup)
+    backup "$log_file"
     ;;
   *)
     echo "Unknown command: $1" >&2
