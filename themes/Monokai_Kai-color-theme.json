@@ -662,6 +662,7 @@
         "variable.object.property",
         "variable.other.object.property",
         "variable.other.property",
+        "variable.other.member.c",
         "entity.name.variable.field.cs",
         "entity.name.variable.property.cs",
         // 設定ファイルのキー

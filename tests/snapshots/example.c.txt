@@ -1,0 +1,153 @@
+> /*
+  DD
+~ ii
+>  * Block comment: https://example.com/docs
+   D DDDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD
+~  i iiiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+> #include <math.h>
+  .RRRRRRR YYYYYYYY
+> #include <stdbool.h>
+  .RRRRRRR YYYYYYYYYYY
+> #include <stdio.h>
+  .RRRRRRR YYYYYYYYY
+> #include <string.h>
+  .RRRRRRR YYYYYYYYYY
+>
+> #define MAX_COUNT 0xff
+  .RRRRRR GGGGGGGGG PPPP
+> #define IS_ODD(n) ((n) % 2 != 0)
+  .RRRRRR GGGGGG.O. .... R P RR P.
+>
+> /** Status of a User. */
+  DDD DDDDDD DD D DDDDD DD
+~ iii iiiiii ii i iiiii ii
+> typedef enum Status {
+  RRRRRRR RRRR ...... .
+>   STATUS_ACTIVE,
+    ..............
+>   /** @deprecated Use STATUS_ACTIVE instead. */
+    DDD DDDDDDDDDDD DDD DDDDDDDDDDDDD DDDDDDDD DD
+~   iii UUUUUUUUUUU iii iiiiiiiiiiiii iiiiiiii ii
+>   STATUS_LEGACY,
+    ..............
+> } Status;
+  . .......
+>
+> /** A function that formats a value. */
+  DDD D DDDDDDDD DDDD DDDDDDD D DDDDDD DD
+~ iii i iiiiiiii iiii iiiiiii i iiiiii ii
+> typedef int (*Printable)(const void *value, char *text, size_t size);
+  RRRRRRR RRR .R...........RRRRR RRRR R...... RRRR R..... RRRRRR ......
+>
+> /** An immutable user record. */
+  DDD DD DDDDDDDDD DDDD DDDDDDD DD
+~ iii ii iiiiiiiii iiii iiiiiii ii
+> typedef struct User {
+  RRRRRRR RRRRRR .... .
+>   int id;
+    RRR ...
+>   const char *name;
+    RRRRR RRRR R.....
+>   Status status;
+    ...... .......
+> } User;
+  . .....
+>
+> /** Sample type for **Monokai Kai** with *italic* and `code` text. */
+  DDD DDDDDD DDDD DDD DDDDDDDDD DDDDD DDDD DDDDDDDD DDD DDDDDD DDDDD DD
+~ iii iiiiii iiii iii iiiiiiiii iiiii iiii iiiiiiii iii iiiiii iiiii ii
+> struct Example {
+  RRRRRR ....... .
+>   const char *name;
+    RRRRR RRRR R.....
+>   Printable print;
+    ......... ......
+> };
+  ..
+>
+> static const char *const VERSION = "1.2.3";
+  RRRRRR RRRRR RRRR RRRRRR ....... R YYYYYYY.
+> static unsigned int count = 0;
+  RRRRRR RRRRRRRR RRR ..... R P.
+>
+> /**
+  DDD
+~ iii
+>  * Formats a value.
+   D DDDDDDD D DDDDDD
+~  i iiiiiii i iiiiii
+>  * @param value The value to format.
+   D DDDDDD TTTTT DDD DDDDD DD DDDDDDD
+~  i UUUUUU iiiii iii iiiii ii iiiiiii
+>  * @param text The buffer for the formatted text.
+   D DDDDDD TTTT DDD DDDDDD DDD DDD DDDDDDDDD DDDDD
+~  i UUUUUU iiii iii iiiiii iii iii iiiiiiiii iiiii
+>  * @return The length of the formatted text.
+   D DDDDDDD DDD DDDDDD DD DDD DDDDDDDDD DDDDD
+~  i UUUUUUU iii iiiiii ii iii iiiiiiiii iiiii
+>  */
+   DD
+~  ii
+> static int print(const void *value, char *text, size_t size) {
+  RRRRRR RRR GGGGG.RRRRR RRRR ROOOOO. RRRR ROOOO. RRRRRR OOOO. .
+>   const User *user = value;
+    RRRRR .... R.... R ......
+>   const char *label = strchr(VERSION, '.') != NULL ? "valid" : "invalid";
+    RRRRR RRRR R..... R GGGGGG......... YYY. RR RRRR R YYYYYYY R YYYYYYYYY.
+>   return snprintf(text, size, "%s: %d (%s, %g)\n", user->name, user->id, label, 1.5e-3f);
+    RRRRRR GGGGGGGG...... ..... YPPY PP YPPY PPYPPY. ......bbbb. ......bb. ...... PPPPPPR..
+> }
+  .
+>
+> /** @deprecated Use print() instead. */
+  DDD DDDDDDDDDDD DDD DDDDDDD DDDDDDDD DD
+~ iii UUUUUUUUUUU iii iiiiiii iiiiiiii ii
+> static void legacyPrint(const struct Example *example, const User *value) {
+  RRRRRR RRRR GGGGGGGGGGG.RRRRR RRRRRR ....... ROOOOOOO. RRRRR .... ROOOOO. .
+>   char text[MAX_COUNT];
+    RRRR ................
+>   if (example->print(value, text, sizeof(text)) > 0) {
+    RR ..........GGGGG....... ..... RRRRRR....... R P. .
+>     fputs(text, stdout);
+      GGGGG...... ........
+>   }
+    .
+> }
+  .
+>
+> static struct Example create(void) {
+  RRRRRR RRRRRR ....... GGGGGG.RRRR. .
+>   count++;
+    .....RR.
+>   return (struct Example){.name = "Example", .print = print};
+    RRRRRR .RRRRRR .............. R YYYYYYYYY. ...... R .......
+> }
+  .
+>
+> int main(void) {
+  RRR GGGG.RRRR. .
+>   // Line comment: https://example.com
+    CC CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+>   const User user = {.id = 1, .name = "Kai", .status = STATUS_ACTIVE};
+    RRRRR .... .... R .... R P. ..... R YYYYY. ....... R ...............
+>   const struct Example example = create();
+    RRRRR RRRRRR ....... ....... R GGGGGG...
+>   for (int id = 1; id <= 3; id++) {
+    RRR .RRR .. R P. .. RR P. ..RR. .
+>     if (IS_ODD(id)) {
+      RR .GGGGGG..... .
+>       legacyPrint(&example, &(User){.id = id, .name = user.name, .status = user.status});
+        GGGGGGGGGGG.R........ R.......... R ... ..... R .....bbbb. ....... R .....bbbbbb...
+>     }
+      .
+>   }
+    .
+>   printf("%s %d %g\n", example.name, user.status == STATUS_ACTIVE && true, fmax(MAX_COUNT, (double)count));
+    GGGGGG.YPP PP PPPPY. ........bbbb. .....bbbbbb RR ............. RR RRRR. GGGG........... .RRRRRR.........
+>   return 0;
+    RRRRRR P.
+> }
+  .
