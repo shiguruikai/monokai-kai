@@ -73,6 +73,7 @@ const CHECKS = [
   ['文字列', `c lua rb ${PROGRAMS} toml`, /(["'])1\.2\.3\1/],
   ['文字列', 'env properties', /(?<== ?)1\.2\.3/],
   ['関数名', `c lua rb ${PROGRAMS}`, /\b(?:legacy_?print|create)(?=[(<])/i, 'kt'],
+  ['関数名', 'bat', /(?<=^ *)(?:echo|set|type|shift)\b/],
   ['CSSのクラス名', 'css scss', /(?<=\.)card(?:__title)?\b/],
   ['ID名', 'css', /(?<=#)app\b/],
   ['プロパティ名', 'cpp cs groovy java js kt lua php py rs ts', /(?<=\b(?:this|self)(?:\.|->))#?_?name_?\b/, 'groovy kt py rs'],
@@ -92,9 +93,11 @@ const CHECKS = [
   ['ハイパーリンク', 'css md', /(?<=\()https:[^ )]+/],
   ['数字', `c lua rb ${PROGRAMS} env sh`, /\b(?:0xff|255)\b/],
   ['数字', 'c cpp go java js json lua php py rb rs toml ts yaml', /\b1\.5e-3/],
+  ['数字', 'bat', /\b255\b/],
   ['定数', `c lua rb ${PROGRAMS} sh`, /\b(?:MAX_COUNT|MaxCount)(?=(?:: \w+| <const>)? ?=)|(?<=#define )MAX_COUNT/, 'c cpp cs groovy java kt lua sh'],
   ['列挙型メンバー', 'cpp cs groovy java kt php rs ts', /(?<=^ +(?:case )?)(?:ACTIVE|Active)\b/, 'kt rs'],
   ['コメント', `c lua rb ${PROGRAMS}`, /(?:\/\/|#|--) Line comment.*/],
+  ['コメント', 'bat', /rem Line comment.*/],
   ['ブロックコメント', 'c cpp cs go groovy java js kt lua php rb rs ts', /Block comment.*/],
   ['ドキュメントコメントのタグ', 'c cpp groovy java js lua php rb ts', /@(?:param|deprecated)\b/, 'groovy'],
   ['ドキュメントコメント内の型名', 'c cpp groovy java js lua php rb ts', /(?<=@param (?:T |\{T\} )?)\$?value\b/, 'groovy php'],
@@ -125,6 +128,9 @@ const CHECKS = [
   ['Ruby: シンボル', 'rb', /(?<!:):(?:active|legacy|id|name|status)\b/i],
   ['Ruby: 正規表現の区切り', 'rb', /\/(?=\^v)|(?<=\$)\/i/],
   ['shell: 位置パラメーター', 'sh', /\$[01?#@]/],
+  ['バッチファイル: ラベル', 'bat', /(?<=:)(?:start|stop|done|print_message)\b/],
+  ['バッチファイル: 引数', 'bat', /%~1|%%T/],
+  ['バッチファイル: 変数を囲む', 'bat', /[%!](?=\w+[%!])|(?<=[%!]\w+)[%!]/],
 ];
 
 // ---- テスト ----

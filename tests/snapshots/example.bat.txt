@@ -1,71 +1,84 @@
 > @echo off
-  RRRRR RRR
+  RGGGG ...
+~       bbb
 > rem Line comment: https://example.com
-  RRR CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+  CCC CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
 > setlocal EnableDelayedExpansion
-  RRRRRRRR RRRRRRRRRRRRRRRRRRRRRR
+  GGGGGGGG ......................
+~          bbbbbbbbbbbbbbbbbbbbbb
 >
 > set /a MAX_COUNT=255
-  RRR .. .........RPPP
+  GGG .. .........RPPP
 > set "LOG_FILE=%TEMP%\example.log"
-  RRR Y........R......YYYYYYYYYYYYY
+  GGG Y........RR....RYYYYYYYYYYYYY
 >
 > if "%~1"=="" (
-  RR Y.OOYRRYY .
+  RR YOOOYRRYY .
 >   echo Usage: %~nx0 {start^|stop} [name...] 1>&2
-    RRRR ...... .OOOO ......P...... ......... PRR.
+    GGGG ...... OOOOO ......P...... ......... PRR.
 >   exit /b 1
     RRRR .. P
 > )
   .
 >
 > if /i "%~1"=="start" goto :start
-  RR .. Y.OOYRRYYYYYYY RRRR .RRRRR
+  RR .. YOOOYRRYYYYYYY RRRR ......
+~                            bbbbb
 > if /i "%~1"=="stop" goto :stop
-  RR .. Y.OOYRRYYYYYY RRRR .RRRR
+  RR .. YOOOYRRYYYYYY RRRR .....
+~                           bbbb
 > echo Unknown command: %~1 1>&2
-  RRRR ....... ........ .OO PRR.
+  GGGG ....... ........ OOO PRR.
 > exit /b 2
   RRRR .. P
 >
 > :start
-  .RRRRR
+  ......
+~  bbbbb
 > shift
-  RRRRR
+  GGGGG
 > if "%~1"=="" goto :done
-  RR Y.OOYRRYY RRRR .RRRR
+  RR YOOOYRRYY RRRR .....
+~                    bbbb
 > call :print_message "Hello, %~1 (max: %MAX_COUNT%)"
-  RRRR .RRRRRRRRRRRRR YYYYYYY .OO YYYYY ...........YY
+  RRRR .............. YYYYYYY OOO YYYYY R.........RYY
+~       bbbbbbbbbbbbb
 > goto :start
-  RRRR .RRRRR
+  RRRR ......
+~       bbbbb
 >
 > :stop
-  .RRRR
+  .....
+~  bbbb
 > call :print_message
-  RRRR .RRRRRRRRRRRRR
+  RRRR ..............
+~       bbbbbbbbbbbbb
 > type "%LOG_FILE%" | sort
-  RRRR Y..........Y R RRRR
+  GGGG YR........RY R GGGG
 >
 > :done
-  .RRRR
+  .....
+~  bbbb
 > echo Exit code: %ERRORLEVEL%
-  RRRR .... ..... ............
+  GGGG .... ..... R..........R
 > exit /b 0
   RRRR .. P
 >
 > rem Prints a timestamped message and appends it to the log file.
-  RRR CCCCCC C CCCCCCCCCCC CCCCCCC CCC CCCCCCC CC CC CCC CCC CCCCC
+  CCC CCCCCC C CCCCCCCCCCC CCCCCCC CCC CCCCCCC CC CC CCC CCC CCCCC
 > :print_message
-  .RRRRRRRRRRRRR
+  ..............
+~  bbbbbbbbbbbbb
 > set "MESSAGE=%~1"
-  RRR Y.......R.OOY
+  GGG Y.......ROOOY
 > if not defined MESSAGE set "MESSAGE=Monokai Kai"
-  RR RRR RRRRRRR ....... RRR Y.......RYYYYYYY YYYY
+  RR RRR ....... ....... GGG Y.......RYYYYYYY YYYY
+~        bbbbbbb
 > for /f "delims=" %%T in ('time /t') do set "NOW=%%T"
-  RRR .. YYYYYYYYY ..O RR ...... .... RR RRR Y...R..OY
+  RRR .. YYYYYYYYY OOO RR ...... .... RR GGG Y...ROOOY
 > echo [!NOW!] !MESSAGE!
-  RRRR ....... .........
+  GGGG .R...R. R.......R
 > echo [!NOW!] !MESSAGE!>> "%LOG_FILE%"
-  RRRR ....... .........RR Y..........Y
+  GGGG .R...R. R.......RRR YR........RY
 > exit /b 0
   RRRR .. P

@@ -289,7 +289,9 @@
       "name": "コメント",
       "scope": [
         "comment.line",
-        "punctuation.definition.comment"
+        "punctuation.definition.comment",
+        // バッチファイルの rem
+        "keyword.command.rem.batchfile"
       ],
       "settings": {
         "foreground": "#858585",
@@ -589,7 +591,9 @@
         "support.function",
         "variable.function",
         "meta.method.groovy",
-        "meta.function-call.generic.python"
+        "meta.function-call.generic.python",
+        // バッチファイルのコマンド echo, set など
+        "keyword.command.batchfile"
       ],
       "settings": {
         "foreground": "#a9dc76",
@@ -990,6 +994,31 @@
       ],
       "settings": {
         "foreground": "#e6b422",
+        "fontStyle": ""
+      }
+    },
+    {
+      // 文法がラベルと区別しない echo off の off や if defined の defined も、この色になる。
+      "name": "[bat] ラベル",
+      "scope": "keyword.other.special-method.batchfile",
+      "settings": {
+        "foreground": "#dfdfdf",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "[bat] 変数を囲む記号 %name%, !name!",
+      "scope": "variable.other.readwrite.batchfile punctuation.definition.variable",
+      "settings": {
+        "foreground": "#ff6188",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "[bat] 引数 %1 と for の変数 %%i の記号",
+      "scope": "variable.parameter punctuation.definition.variable.batchfile",
+      "settings": {
+        "foreground": "#fc9867",
         "fontStyle": ""
       }
     },
