@@ -1,0 +1,165 @@
+> /*
+  DD
+~ ii
+>  * Block comment: https://example.com/docs
+   D DDDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD
+~  i iiiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+>
+> /// Sample module for **Monokai Kai** with *italic* and `code` text.
+  DDD DDDDDD DDDDDD DDD DDDDDDDDD DDDDD DDDD DDDDDDDD DDD DDDDDD DDDDD
+~ iii iiiiii iiiiii iii iiiiiiiii iiiii iiii iiiiiiii iii iiiiii iiiii
+> ///
+  DDD
+~ iii
+> /// - SeeAlso: https://example.com
+  DDD D DDDDDDDD DDDDDDDDDDDDDDDDDDD
+~ iii i iiiiiiii iiiiiiiiiiiiiiiiiii
+> import Foundation
+  RRRRRR ..........
+~        bbbbbbbbbb
+>
+> let maxCount = 0xff
+  RRR ........ R PPPP
+>
+> /// Status of a ``User``.
+  DDD DDDDDD DD D DDDDDDDDD
+~ iii iiiiii ii i iiiiiiiii
+> enum Status: String {
+  RRRR BBBBBB. BBBBBB .
+~      BBBBBB  bbbbbb
+>   case active
+    RRRR PPPPPP
+~        BBBBBB
+>   @available(*, deprecated, message: "Use active instead.")
+    AAAAAAAAAA.R. RRRRRRRRRR. RRRRRRRR YYYY YYYYYY YYYYYYYYY.
+>   case legacy = "legacy"
+    RRRR PPPPPP R YYYYYYYY
+~        BBBBBB
+> }
+  .
+>
+> /// A type that can format a value.
+  DDD D DDDD DDDD DDD DDDDDD D DDDDDD
+~ iii i iiii iiii iii iiiiii i iiiiii
+> protocol Printable<T> {
+  RRRRRRRR IIIIIIIII... .
+~          bbbbbbbbb
+>   associatedtype T
+    RRRRRRRRRRRRRR I
+~                  b
+>
+>   /// Formats a value.
+    DDD DDDDDDD D DDDDDD
+~   iii iiiiiii i iiiiii
+>   ///
+    DDD
+~   iii
+>   /// - Parameter value: The value to format.
+    DDD D DDDDDDDDD DDDDDD DDD DDDDD DD DDDDDDD
+~   iii i iiiiiiiii iiiiii iii iiiii ii iiiiiii
+>   /// - Returns: The formatted text.
+    DDD D DDDDDDDD DDD DDDDDDDDD DDDDD
+~   iii i iiiiiiii iii iiiiiiiii iiiii
+>   func print(_ value: T) -> String
+    RRRR GGGGG.O OOOOO. .. RR BBBBBB
+~                             bbbbbb
+> }
+  .
+>
+> /// An immutable user record.
+  DDD DD DDDDDDDDD DDDD DDDDDDD
+~ iii ii iiiiiiiii iiii iiiiiii
+> struct User {
+  RRRRRR BBBB .
+~        bbbb
+>   let id: Int
+    RRR ... BBB
+~           bbb
+>   let name: String
+    RRR ..... BBBBBB
+~             bbbbbb
+>   let status: Status?
+    RRR ....... ......R
+> }
+  .
+>
+> class Base {
+  RRRRR BBBB .
+~       bbbb
+>   static var count = 0
+    RRRRRR RRR ..... R P
+> }
+  .
+>
+> final class Example<T>: Base, Printable {
+  RRRRR RRRRR BBBBBBB.I.. BBBB. BBBBBBBBB .
+~             bbbbbbb b   bbbb  bbbbbbbbb
+>   static var version: String { "1.2.3" }
+    RRRRRR RRR ........ BBBBBB . YYYYYYY .
+~                       bbbbbb
+>   private let name: String
+    RRRRRRR RRR ..... BBBBBB
+~                     bbbbbb
+>
+>   init(name: String) {
+    RRRR.OOOO. BBBBBB. .
+~              bbbbbb
+>     self.name = name
+      RRRR.bbbb R ....
+>     super.init()
+      RRRRR.RRRR..
+>     Base.count += 1
+      BBBB.bbbbb RR P
+~     bbbb
+>   }
+    .
+>
+>   func print(_ value: T) -> String {
+    RRRR GGGGG.O OOOOO. .. RR BBBBBB .
+~                             bbbbbb
+>     let pattern = #/^v?(\d+)\.[0-9a-z]+$/#.ignoresCase()
+      RRR ....... R YYBYG.PPG.OO.YYYYYY.GBYY.GGGGGGGGGGG..
+>     let label = Example.version.contains(pattern) ? "valid" : "invalid"
+      RRR ..... R ........bbbbbbb.GGGGGGGG......... R YYYYYYY R YYYYYYYYY
+>     return "\(self.name): \(value) (\(label), \(1.5e-3))\n"
+      RRRRRR YRRRRRR.bbbbRY RR.....R YRR.....RY RRPPPPPPRYPPY
+>   }
+    .
+>
+>   @available(*, deprecated, message: "Use print(_:) instead.")
+    AAAAAAAAAA.R. RRRRRRRRRR. RRRRRRRR YYYY YYYYYYYYY YYYYYYYYY.
+>   func legacyPrint(_ value: T) {
+    RRRR GGGGGGGGGGG.O OOOOO. .. .
+>     Swift.print(print(value))
+      ......GGGGG.GGGGG........
+>   }
+    .
+>
+>   static func create(from path: String = "/tmp/example") -> Example<User> {
+    RRRRRR RRRR GGGGGG.OOOO OOOO. BBBBBB R YYYYYYYYYYYYYY. RR ............. .
+~                                 bbbbbb
+>     return Example<User>(name: URL(fileURLWithPath: path).lastPathComponent)
+      RRRRRR .......R....R.GGGG. GGG.GGGGGGGGGGGGGGG. ......bbbbbbbbbbbbbbbbb.
+>   }
+    .
+> }
+  .
+>
+> // Line comment: https://example.com
+  CC CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+> let user = User(id: 1, name: "Kai", status: .active)
+  RRR .... R GGGG.GG. P. GGGG. YYYYY. GGGGGG. .bbbbbb.
+> let example = Example<User>.create()
+  RRR ....... R .......R....R.GGGGGG..
+> for id in [1, 2, 3].filter({ $0 % 2 != 0 }) {
+  RRR .. RR .P. P. P..GGGGGG.. OO R P RR P .. .
+>   example.legacyPrint(User(id: id, name: user.name, status: user.status))
+    ........GGGGGGGGGGG.GGGG.GG. ... GGGG. .....bbbb. GGGGGG. .....bbbbbb..
+> }
+  .
+> print(user.status?.rawValue ?? "none", user.status == nil, true, max(maxCount, Base.count))
+  GGGGG......bbbbbbR.bbbbbbbb RR YYYYYY. .....bbbbbb RR RRR. RRRR. GGG.......... BBBB.bbbbb..
+~                                                                                bbbb

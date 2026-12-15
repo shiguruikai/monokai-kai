@@ -43,36 +43,36 @@ VSCode同梱の「Dark (Visual Studio)」をベースにしたMonokai風のテ�
 
 ### 言語ごとの配色
 
-| 対象                      | 要素                                            | 色名 | 色                                   | 色コード  | 書体 |
-| ------------------------- | ----------------------------------------------- | ---- | ------------------------------------ | --------- | ---- |
-| 文字列                    | 埋め込み式の記号 `${ }`、`{ }`（Kotlin を除く） | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
-| 文字列                    | エスケープ `\n`                                 | 紫   | ![#ab9df2](assets/colors/ab9df2.png) | `#ab9df2` |      |
-| 文字列                    | プレースホルダー `%s`（C/C++、Go、Python）      | 紫   | ![#ab9df2](assets/colors/ab9df2.png) | `#ab9df2` |      |
-| 正規表現（JS/TS、Python） | 区切りの `/` とフラグ（JS/TS）、後方参照 `\1`   | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
-| 正規表現（JS/TS、Python） | 文字クラス `\d`、`.`                            | 紫   | ![#ab9df2](assets/colors/ab9df2.png) | `#ab9df2` |      |
-| 正規表現（JS/TS、Python） | アンカー `^`、`$`                               | 青   | ![#78dce8](assets/colors/78dce8.png) | `#78dce8` |      |
-| 正規表現（JS/TS、Python） | 量指定子 `?`、`+`、`{2,}`                       | 緑   | ![#a9dc76](assets/colors/a9dc76.png) | `#a9dc76` |      |
-| 正規表現（JS/TS、Python） | 文字のエスケープ `\.`                           | 橙   | ![#fc9867](assets/colors/fc9867.png) | `#fc9867` |      |
-| 正規表現（JS/TS、Python） | グループと文字集合の括弧 `( )`、`[ ]`           | 白   | ![#dfdfdf](assets/colors/dfdfdf.png) | `#dfdfdf` |      |
-| CSS                       | 疑似クラス・疑似要素の名前 `hover`、`before`    | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
-| CSS                       | 値のキーワード `bold`、メディアタイプ `screen`  | 橙   | ![#fc9867](assets/colors/fc9867.png) | `#fc9867` |      |
-| Markdown                  | 見出し                                          | 青   | ![#78dce8](assets/colors/78dce8.png) | `#78dce8` | 太字 |
-| Markdown                  | 記号 `#`、`-`、リンクの括弧 `[ ]( )`            | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
-| Markdown                  | インラインコード、リンクのテキスト              | 黄   | ![#ffd866](assets/colors/ffd866.png) | `#ffd866` |      |
-| Markdown                  | コードブロックの言語名                          | 金   | ![#e6b422](assets/colors/e6b422.png) | `#e6b422` |      |
-| 設定ファイル（INI、TOML） | セクション名 `[name]`                           | 青   | ![#78dce8](assets/colors/78dce8.png) | `#78dce8` | 太字 |
-| Diff                      | 追加した行                                      | 緑   | ![#a9dc76](assets/colors/a9dc76.png) | `#a9dc76` |      |
-| Diff                      | 削除した行                                      | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
-| Diff                      | 変更した行 `!`、Git の `modified:`              | 黄   | ![#ffd866](assets/colors/ffd866.png) | `#ffd866` |      |
-| Diff                      | ヘッダー `diff`、`index`、`---`、`+++`          | 白   | ![#dfdfdf](assets/colors/dfdfdf.png) | `#dfdfdf` | 太字 |
-| Diff                      | 変更箇所の範囲 `@@ -1,6 +1,6 @@`                | 青   | ![#78dce8](assets/colors/78dce8.png) | `#78dce8` |      |
-| Lua                       | `goto` のラベル `::name::`                      | 金   | ![#e6b422](assets/colors/e6b422.png) | `#e6b422` |      |
-| Ruby                      | シンボル `:name`                                | 紫   | ![#ab9df2](assets/colors/ab9df2.png) | `#ab9df2` |      |
-| Ruby                      | 正規表現の区切りの `/` とフラグ                 | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
-| shell                     | 位置パラメーター、特殊パラメーター `$1`、`$?`   | 橙   | ![#fc9867](assets/colors/fc9867.png) | `#fc9867` |      |
-| バッチファイル            | ラベル `:name`                                  | 白   | ![#dfdfdf](assets/colors/dfdfdf.png) | `#dfdfdf` | 太字 |
-| バッチファイル            | 引数 `%1`、`for` の変数 `%%i`                   | 橙   | ![#fc9867](assets/colors/fc9867.png) | `#fc9867` |      |
-| バッチファイル            | 変数を囲む `%`、`!`                             | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
+| 対象                             | 要素                                            | 色名 | 色                                   | 色コード  | 書体 |
+| -------------------------------- | ----------------------------------------------- | ---- | ------------------------------------ | --------- | ---- |
+| 文字列                           | 埋め込み式の記号 `${ }`、`{ }`（Kotlin を除く） | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
+| 文字列                           | エスケープ `\n`                                 | 紫   | ![#ab9df2](assets/colors/ab9df2.png) | `#ab9df2` |      |
+| 文字列                           | プレースホルダー `%s`（C/C++、Go、Python）      | 紫   | ![#ab9df2](assets/colors/ab9df2.png) | `#ab9df2` |      |
+| 正規表現（JS/TS、Python、Swift） | 区切りの `/` とフラグ（JS/TS）、後方参照 `\1`   | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
+| 正規表現（JS/TS、Python、Swift） | 文字クラス `\d`、`.`                            | 紫   | ![#ab9df2](assets/colors/ab9df2.png) | `#ab9df2` |      |
+| 正規表現（JS/TS、Python、Swift） | アンカー `^`、`$`                               | 青   | ![#78dce8](assets/colors/78dce8.png) | `#78dce8` |      |
+| 正規表現（JS/TS、Python、Swift） | 量指定子 `?`、`+`、`{2,}`                       | 緑   | ![#a9dc76](assets/colors/a9dc76.png) | `#a9dc76` |      |
+| 正規表現（JS/TS、Python、Swift） | 文字のエスケープ `\.`                           | 橙   | ![#fc9867](assets/colors/fc9867.png) | `#fc9867` |      |
+| 正規表現（JS/TS、Python、Swift） | グループと文字集合の括弧 `( )`、`[ ]`           | 白   | ![#dfdfdf](assets/colors/dfdfdf.png) | `#dfdfdf` |      |
+| CSS                              | 疑似クラス・疑似要素の名前 `hover`、`before`    | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
+| CSS                              | 値のキーワード `bold`、メディアタイプ `screen`  | 橙   | ![#fc9867](assets/colors/fc9867.png) | `#fc9867` |      |
+| Markdown                         | 見出し                                          | 青   | ![#78dce8](assets/colors/78dce8.png) | `#78dce8` | 太字 |
+| Markdown                         | 記号 `#`、`-`、リンクの括弧 `[ ]( )`            | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
+| Markdown                         | インラインコード、リンクのテキスト              | 黄   | ![#ffd866](assets/colors/ffd866.png) | `#ffd866` |      |
+| Markdown                         | コードブロックの言語名                          | 金   | ![#e6b422](assets/colors/e6b422.png) | `#e6b422` |      |
+| 設定ファイル（INI、TOML）        | セクション名 `[name]`                           | 青   | ![#78dce8](assets/colors/78dce8.png) | `#78dce8` | 太字 |
+| Diff                             | 追加した行                                      | 緑   | ![#a9dc76](assets/colors/a9dc76.png) | `#a9dc76` |      |
+| Diff                             | 削除した行                                      | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
+| Diff                             | 変更した行 `!`、Git の `modified:`              | 黄   | ![#ffd866](assets/colors/ffd866.png) | `#ffd866` |      |
+| Diff                             | ヘッダー `diff`、`index`、`---`、`+++`          | 白   | ![#dfdfdf](assets/colors/dfdfdf.png) | `#dfdfdf` | 太字 |
+| Diff                             | 変更箇所の範囲 `@@ -1,6 +1,6 @@`                | 青   | ![#78dce8](assets/colors/78dce8.png) | `#78dce8` |      |
+| Lua                              | `goto` のラベル `::name::`                      | 金   | ![#e6b422](assets/colors/e6b422.png) | `#e6b422` |      |
+| Ruby                             | シンボル `:name`                                | 紫   | ![#ab9df2](assets/colors/ab9df2.png) | `#ab9df2` |      |
+| Ruby                             | 正規表現の区切りの `/` とフラグ                 | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
+| shell                            | 位置パラメーター、特殊パラメーター `$1`、`$?`   | 橙   | ![#fc9867](assets/colors/fc9867.png) | `#fc9867` |      |
+| バッチファイル                   | ラベル `:name`                                  | 白   | ![#dfdfdf](assets/colors/dfdfdf.png) | `#dfdfdf` | 太字 |
+| バッチファイル                   | 引数 `%1`、`for` の変数 `%%i`                   | 橙   | ![#fc9867](assets/colors/fc9867.png) | `#fc9867` |      |
+| バッチファイル                   | 変数を囲む `%`、`!`                             | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
 
 ### 書体
 

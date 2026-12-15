@@ -312,6 +312,9 @@
         // C++ の ///、C# の XML ドキュメントの属性名
         "comment.line.double-slash.documentation",
         "comment.line.double-slash.documentation punctuation.definition.comment",
+        // Swift の ///
+        "comment.line.triple-slash.documentation",
+        "comment.line.triple-slash.documentation punctuation.definition.comment",
         "comment.block.documentation.cs entity.other.attribute-name",
         // Lua の ---。型の記号や文字列は、説明文にも同じスコープが付くので区別しない。
         "comment.line.double-dash.documentation.lua",
@@ -416,6 +419,9 @@
         "support.function.attribute.powershell",
         "meta.attribute.powershell punctuation.section.bracket",
         "meta.attribute.rust",
+        // Swift の @available
+        "storage.modifier.attribute.swift",
+        "punctuation.definition.attribute.swift",
         "punctuation.section.attribute",
         // Python のデコレーターに使う組み込み型 @staticmethod など
         "meta.function.decorator support.type.python"
@@ -450,6 +456,8 @@
         "support.type.object",
         "meta.tag.custom entity.name.tag",
         "entity.other.inherited-class",
+        // Swift の組み込み型 Int, String など（どれも構造体で、文法は Element や Base も含める）
+        "support.type.swift",
         // Lua の function Example:print() の Example
         "meta.function.lua entity.name.class.lua",
         // 設定ファイルのセクション名 (INI)
@@ -465,7 +473,10 @@
       "scope": [
         "entity.name.namespace",
         "entity.name.type.namespace",
-        "entity.name.type.package.go"
+        "entity.name.type.package.go",
+        // Swift の import のモジュール名
+        "meta.import.swift entity.name.type.swift",
+        "entity.name.type.module.swift"
       ],
       "settings": {
         "foreground": "#dfdfdf",
@@ -488,8 +499,13 @@
         "entity.name.interface",
         "entity.name.type.interface",
         "entity.name.type.alias",
-        // 型パラメーター（文法が型引数と区別できる C# のみ）
-        "entity.name.type.type-parameter"
+        // Swift のプロトコル、型エイリアス
+        "entity.name.type.protocol.swift",
+        "entity.name.type.typealias.swift",
+        // 型パラメーター（文法が型引数と区別できる C# と Swift のみ）
+        "entity.name.type.type-parameter",
+        "variable.language.generic-parameter.swift",
+        "variable.language.associatedtype.swift"
       ],
       "settings": {
         "foreground": "#30c0ff",
@@ -519,6 +535,7 @@
         "storage",
         "support.type.builtin",
         "support.type.primitive",
+        "support.type.any.swift",
         "variable.language"
       ],
       "settings": {
@@ -560,6 +577,7 @@
         "source.groovy.embedded",
         "meta.interpolation.rust",
         "meta.embedded.line.ruby",
+        "meta.embedded.line.swift",
         // PHP の "{$x}" の $
         "variable punctuation.definition.variable.php"
       ],
@@ -621,6 +639,9 @@
         // PHP の引数の宣言（$ を含む）
         "meta.function.parameters.php variable.other.php",
         "meta.function.parameters.php variable.other.php punctuation.definition.variable.php",
+        // Swift の引数ラベル（宣言のみ）とクロージャーの $0
+        "meta.parameter-clause.swift entity.name.function.swift",
+        "variable.language.closure-parameter.swift",
         // Ruby のブロック引数とキーワード引数
         "variable.other.block.ruby",
         "constant.other.symbol.hashkey.parameter",
@@ -716,6 +737,9 @@
         "variable.other.property",
         "variable.other.member.c",
         "entity.other.attribute.lua",
+        // Swift の user.name、values.count
+        "variable.other.swift",
+        "support.variable.swift",
         // Ruby のインスタンス変数 @name、クラス変数 @@count
         "variable.other.readwrite.instance.ruby",
         "variable.other.readwrite.instance.ruby punctuation.definition.variable",
@@ -856,6 +880,8 @@
       "name": "正規表現 文字クラス",
       "scope": [
         "constant.other.character-class.regexp",
+        // Swift
+        "constant.character.character-class.regexp",
         // Python
         "support.other.match.any.regexp",
         "support.other.escape.special.regexp"
