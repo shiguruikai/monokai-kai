@@ -66,6 +66,7 @@ VSCode同梱の「Dark (Visual Studio)」をベースにしたMonokai風のテ�
 | Diff                      | 変更した行 `!`、Git の `modified:`              | 黄   | ![#ffd866](assets/colors/ffd866.png) | `#ffd866` |      |
 | Diff                      | ヘッダー `diff`、`index`、`---`、`+++`          | 白   | ![#dfdfdf](assets/colors/dfdfdf.png) | `#dfdfdf` | 太字 |
 | Diff                      | 変更箇所の範囲 `@@ -1,6 +1,6 @@`                | 青   | ![#78dce8](assets/colors/78dce8.png) | `#78dce8` |      |
+| Lua                       | `goto` のラベル `::name::`                      | 金   | ![#e6b422](assets/colors/e6b422.png) | `#e6b422` |      |
 | shell                     | 位置パラメーター、特殊パラメーター `$1`、`$?`   | 橙   | ![#fc9867](assets/colors/fc9867.png) | `#fc9867` |      |
 
 ### 書体

@@ -160,13 +160,13 @@
 >   if id % 2 == 0 then
     RR .. R P RR P RRRR
 >     goto continue
-      RRRR ........
+      RRRR AAAAAAAA
 >   end
     RRR
 >   example:legacyPrint({ id = id, name = user.name, status = user.status })
     ........GGGGGGGGGGG.. .. R ... .... R .....bbbb. ...... R .....bbbbbb ..
 >   ::continue::
-    ............
+    AAAAAAAAAAAA
 > end
   RRR
 > print(user.status == nil, true, math.max(MAX_COUNT, Example.count), #user.name)

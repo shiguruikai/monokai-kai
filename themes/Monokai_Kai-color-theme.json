@@ -585,12 +585,9 @@
       "name": "変数",
       "scope": [
         "variable",
-        // Lua の example:print() の example、async という名前の変数、goto のラベル
+        // Lua の example:print() の example、async という名前の変数
         "entity.name.class.lua",
-        "entity.name.tag.lua",
-        "string.tag.lua",
-        "string.tag.lua punctuation.section.embedded.begin",
-        "string.tag.lua punctuation.section.embedded.end"
+        "entity.name.tag.lua"
       ],
       "settings": {
         "foreground": "#dfdfdf",
@@ -949,6 +946,18 @@
       ],
       "settings": {
         "foreground": "#ff6188",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "[lua] goto のラベル",
+      "scope": [
+        "string.tag.lua",
+        "string.tag.lua punctuation.section.embedded.begin",
+        "string.tag.lua punctuation.section.embedded.end"
+      ],
+      "settings": {
+        "foreground": "#e6b422",
         "fontStyle": ""
       }
     },

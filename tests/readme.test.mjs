@@ -119,6 +119,7 @@ const CHECKS = [
   ['Diff: 変更した行', 'diff', /^!.*/],
   ['Diff: ヘッダー', 'diff', /^(?:diff|index|---|\+\+\+|\*\*\*) (?!\d).*/],
   ['Diff: 変更箇所の範囲', 'diff', /^@@ .+? @@|^(?:---|\*\*\*) \d.*/],
+  ['Lua: `goto` のラベル', 'lua', /(?<=goto )continue|::continue::/],
   ['shell: 位置パラメーター', 'sh', /\$[01?#@]/],
 ];
 
