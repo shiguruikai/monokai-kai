@@ -373,6 +373,10 @@
         "comment.line.double-dash.documentation.lua string.quoted",
         "comment.line.double-dash.documentation.lua string.quoted punctuation.definition.string",
         "comment.line.double-dash.documentation.lua support.function",
+        // Mojo のドキュメント文字列（文法は、変数に代入した """ と区別しない）と、その中のコードブロックの記号
+        "source.mojo > string.quoted.multi.python",
+        "source.mojo > string.quoted.multi.python > punctuation.definition.string",
+        "source.mojo > string.quoted.multi.python > meta.embedded.block.mojo > string.quoted.single.python",
         // Ruby の YARD の説明文と括弧
         "comment.line.string.yard.ruby",
         "comment.line.punctuation.yard.ruby",
@@ -642,6 +646,8 @@
         "meta.interpolation.rust",
         "meta.embedded.line.ruby",
         "meta.embedded.line.swift",
+        // Mojo のドキュメント文字列の中のコードブロック
+        "string.quoted.multi.python > meta.embedded.block.mojo",
         // Razor の属性値に埋め込んだ @Model.Name
         "meta.expression.implicit.cshtml",
         "meta.expression.explicit.cshtml",
@@ -824,6 +830,8 @@
         // Haskell のレコードのフィールド
         "variable.other.member.haskell",
         "variable.other.member.definition.haskell",
+        // Mojo の self.name
+        "source.mojo meta.attribute.python",
         // Swift の user.name、values.count
         "variable.other.swift",
         "support.variable.swift",

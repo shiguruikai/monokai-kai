@@ -62,7 +62,7 @@ const CHECKS = [
   ['ローカル変数名', 'cs dart go groovy java kt lua php py rb rs swift', /\$?\blabel(?= :?=)/],
   ['ローカル変数名', 'dart', /(?<=\$)(?:_name|label)\b|(?<=\$\{)value\b/],
   ['ローカル変数名', 'R', /\blabel(?= <-)/],
-  ['ローカル変数名', 'hs', /\blabel(?= =)/],
+  ['ローカル変数名', 'hs mojo', /\blabel(?= =)/],
   ['ローカル変数名', 'less scss', /[@$](?:accent|radius|width|style)\b/],
   ['ローカル変数名', 'mk', /(?<=\$\()(?:CC|CFLAGS)\b/],
   ['名前空間', 'cpp cs go php', /(?<=^(?:namespace|package) )\w+/],
@@ -76,6 +76,7 @@ const CHECKS = [
   ['キーワード', `c dart lua rb swift ${PROGRAMS}`, /(?<!from |')\b(?:return|if|for|foreach|class|struct|enum|interface|import|const|static)\b/],
   ['キーワード', 'R', /\b(?:function|if|else|for|next)\b/],
   ['キーワード', 'hs', /\b(?:module|where|import|qualified|data|newtype|type|class|instance|deriving|infixl|case|let|do)\b/],
+  ['キーワード', 'mojo', /(?<!comptime )\b(?:from|import|comptime|trait|struct|def|raises|var|return|if|for|raise|try|except)\b/],
   ['キーワード', 'cshtml', /(?<=@)(?:page|model|using|inject|if|foreach|functions|section)\b|\belse\b/],
   ['キーワード', 'less', /!important|@(?:import|media)\b|\bwhen\b/],
   ['キーワード', 'mk', /^(?:ifeq|else ifdef|endif|define|endef|include|export)\b/],
@@ -83,22 +84,27 @@ const CHECKS = [
   ['演算子', `c dart lua rb swift ${PROGRAMS}`, /(?<= )(?:=|:=|!=|!==|%)(?= )/],
   ['演算子', 'R', /(?<= )(?:<-|<<-|%in%|%%|!=|~)(?= )|\$(?=\w)/],
   ['演算子', 'hs', /(?<= )(?:=|::|->|<-|=>|==|<>|\+\+|\|>|\.)(?= )/],
+  ['演算子', 'mojo', /(?<= )(?:=|%|==|!=)(?= )/],
   ['演算子', 'bat sh', /&&|\|\||(?<= )&(?= ver|$)/],
   ['演算子', 'ps1', /-(?:and|or|not|gt|notlike)\b|\?\?|&&|\|\|/],
   ['プリミティブ型', 'c cpp cs dart go groovy java php rs ts', /\b(?:int|bool|void|number|u32)\b/, 'dart'],
   ['言語定数', `c dart lua rb swift ${PROGRAMS} json toml yaml`, /\b(?:true|True|null|nil|nullptr|undefined)\b/],
   ['言語定数', 'R', /\b(?:NULL|TRUE|FALSE|NA|Inf)\b/],
   ['言語定数', 'hs', /(?<=pure )\(\)/],
+  ['言語定数', 'mojo', /\b(?:True|None)\b/],
   ['this／self', 'cpp cs dart java js lua php py rb rs swift ts', /\b(?:this|self)(?=\.|->)/, 'rb'],
   ['this／self', 'groovy', /(?<!\{)\bthis(?=\.)/],
+  ['this／self', 'mojo', /(?<!\{)\bself(?=\.)/],
   ['パラメーター名', `c dart lua rb swift ${PROGRAMS}`, /(?<=\bT |T& |mixed )\$?value(?=\)(?!.*= 0))|\bvalue(?=: T| T\)|\) \{)|(?<=(?::|def )print\()value(?=\)$)/, 'dart kt rs'],
   ['パラメーター名', 'R', /(?<=\bfunction\()\w+|(?<=\bnew_user\()id\b/],
+  ['パラメーター名', 'mojo', /\b(?:name|value)(?=: [\w.]+[,)])/],
   ['アノテーション', 'cpp cs dart groovy kt py rs ts', /(?<=@|\[)(?:Override|[Dd]eprecated|dataclass|Obsolete|sealed)\b/, 'cs kt'],
   ['アノテーション', 'java php', /(?<=@|#\[\\)Override\b/],
   ['アノテーション', 'swift', /@available/],
+  ['アノテーション', 'mojo', /@(?:fieldwise_init|deprecated)\b/],
   ['文字列', `c dart lua R rb swift ${PROGRAMS} toml`, /(["'])1\.2\.3\1/],
   ['文字列', 'env properties', /(?<== ?)1\.2\.3/],
-  ['文字列', 'hs', /"1\.2\.3"/],
+  ['文字列', 'hs mojo', /"1\.2\.3"/],
   ['文字列', 'cshtml', /"1\.2\.3"/],
   ['文字列', 'log', /"Kai"|'text\/html'/],
   ['文字列', 'svelte', /"(?:badge|Name|button)"/],
@@ -106,6 +112,7 @@ const CHECKS = [
   ['関数名', 'bat', /(?<=^ *)(?:echo|set|type|shift)\b/],
   ['関数名', 'R', /\b(?:new_user|format_value|list|median|new)(?=\()/],
   ['関数名', 'hs', /(?<=^ *)\w+(?= ::)/],
+  ['関数名', 'mojo', /(?<!Use )\b(?:create|print|main|\w*format|isActive)(?=\()/],
   ['関数名', 'cshtml', /\bFormat(?=\()/],
   ['関数名', 'less', /\b(?:rgba|darken|isnumber)(?=\()/],
   ['関数名', 'mk', /^(?:all|build|clean)(?=:)|\b(?:wildcard|call)\b/],
@@ -117,6 +124,7 @@ const CHECKS = [
   ['プロパティ名', 'c', /(?<=\b(?:user|example)(?:\.|->))(?:id|name|status)\b/],
   ['プロパティ名', 'rb', /@name\b|@@count\b|\b(?:id|name|status)(?=: )/],
   ['プロパティ名', 'hs', /\b(?:userId|userName|userStatus|runExample)(?= (?:=|::))/],
+  ['プロパティ名', 'mojo', /(?<=(?<!\{)\b(?:self|user|entry)\.)(?:name|value|key)\b/],
   ['プロパティ名', 'R', /(?<=\$)(?:name|status|count)\b/, 'R'],
   ['プロパティ名', 'cshtml', /(?<=Model\.)(?:User|Count)\b/],
   ['プロパティ名', 'ps1', /(?<=\$file)\.\w+/],
@@ -129,6 +137,7 @@ const CHECKS = [
   ['クラス名', 'lua', /(?<=^function )Example(?=:)/],
   ['クラス名', 'swift', /(?<=: )(?:Int|String)$/],
   ['クラス名', 'hs', /(?<=^(?:data|newtype|type|instance Printable) )\w+|(?<=:: )Int$|(?<=:: IO )\(\)/],
+  ['クラス名', 'mojo', /(?<=^struct )User\b/],
   ['クラス名', 'svelte', /(?<=<)Example\b/],
   ['列挙型', 'cpp cs dart groovy java kt php rs swift ts', /(?<=\benum (?:class )?)Status\b/, 'dart groovy kt'],
   ['インターフェース名', 'cs groovy java kt php ts', /(?<=\binterface )I?Printable\b/, 'groovy java kt'],
@@ -147,6 +156,7 @@ const CHECKS = [
   ['数字', 'c cpp dart go java js json lua php py R rb rs swift toml ts yaml', /\b1\.5e-3/],
   ['数字', 'bat', /\b255\b/],
   ['数字', 'hs', /\b0xff\b|\b1\.5e-3/],
+  ['数字', 'mojo', /\b0xFF\b|\b4\.0\b/],
   ['数字', 'less', /(?<=#)(?:ff6188|a9dc76|858585)\b/],
   ['定数', `c lua rb ${PROGRAMS} sh`, /\b(?:MAX_COUNT|MaxCount)(?=(?:: \w+| <const>)? ?=)|(?<=#define )MAX_COUNT/, 'c cpp cs groovy java kt lua sh'],
   ['定数', 'dart swift', /(?<=^(?:let|const int) )maxCount/, 'dart swift'],
@@ -157,7 +167,7 @@ const CHECKS = [
   ['列挙型メンバー', 'hs', /\b(?:Active|Legacy|Just|Left|Right|True)\b|(?<== )(?:User|Example)\b/],
   ['コメント', `c dart lua R rb swift ${PROGRAMS}`, /(?:\/\/|#|--) Line comment.*/],
   ['コメント', 'bat', /rem Line comment.*/],
-  ['コメント', 'hs', /(?:\/\/|#|--) Line comment.*/],
+  ['コメント', 'hs mojo', /(?:\/\/|#|--) Line comment.*/],
   ['コメント', 'cshtml', /\/\/ Line comment.*/],
   ['コメント', 'less', /\/\/ Line comment.*/],
   ['コメント', 'mk', /# Line comment.*/],
@@ -167,7 +177,8 @@ const CHECKS = [
   ['ブロックコメント', 'svelte', /<!-- .*-->/],
   ['ドキュメントコメント', 'dart swift', /\/\/\/ An immutable user record\./],
   ['ドキュメントコメント', 'R', /(?<=#' )Creates a user record\./],
-  ['ドキュメントコメント', 'hs', /An immutable user record\./],
+  ['ドキュメントコメント', 'hs mojo', /An immutable user record\./],
+  ['ドキュメントコメント', 'mojo', /"""|```(?:mojo)?/],
   ['ドキュメントコメントのタグ', 'c cpp groovy java js lua php R rb ts', /@(?:param|deprecated)\b/, 'groovy'],
   ['ドキュメントコメント内の型名', 'c cpp groovy java js lua php R rb ts', /(?<=@param (?:T |\{T\} )?)\$?value\b/, 'groovy php'],
   ['ドキュメントコメント内の型名', 'dart', /\[(?:User|value)\]/],
@@ -178,7 +189,7 @@ const CHECKS = [
   ['文字列: 埋め込み式の記号', 'cshtml', /@(?=label|Model)/],
   ['文字列: 埋め込み式の記号', 'less', /@\{|(?<=@\{\w+)\}/],
   ['文字列: 埋め込み式の記号', 'svelte', /(?<=<(?:label|input|Example) )\{|(?<=\{(?:users|\.\.\.rest|\.\.\.\$\$restProps))\}|(?<=[>=])\{(?![#:/@])/],
-  ['文字列: エスケープ', 'c cpp cs dart go groovy hs java js kt lua php py R rb rs swift ts', /\\n/],
+  ['文字列: エスケープ', 'c cpp cs dart go groovy hs java js kt lua mojo php py R rb rs swift ts', /\\n/],
   ['文字列: エスケープ', 'sh', /\\(?:["$]|$)/],
   ['文字列: エスケープ', 'bat', /\^(?=$|\|)/],
   ['文字列: エスケープ', 'ps1', /`["$]/],
@@ -231,8 +242,11 @@ const CHECKS = [
 // ---- テスト ----
 
 // ログの文法は、コメントではない日時やトレースにも comment を付ける。
+// Mojo の文法は、ドキュメント文字列に docstring を付けない。
 const isComment = ({ scopes }) =>
-  scopes[0] !== "text.log" && scopes.some((scope) => /^comment|^string\.quoted\.docstring/.test(scope));
+  scopes[0] !== "text.log" &&
+  (scopes.some((scope) => /^comment|^string\.quoted\.docstring/.test(scope)) ||
+    (scopes[0] === "source.mojo" && scopes[1] === "string.quoted.multi.python"));
 
 /** 語に当たる部分の色と書体を調べ、期待と異なるものを返す。 */
 function inspect({ name, lines }, pattern, expected, inComment) {

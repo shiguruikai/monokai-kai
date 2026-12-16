@@ -8,7 +8,7 @@ VSCode同梱の「Dark (Visual Studio)」をベースにしたMonokai風のテ�
 
 次の言語とファイル形式の配色を、サンプルで確認している。ほかの言語にも、共通の分類に従って色が付く。
 
-- **プログラミング言語**: C、C++、C#、Dart、Go、Groovy、Haskell（※1）、Java、JavaScript、Kotlin（※1）、Lua、PHP、Python、R、Ruby、Rust、Swift、TypeScript
+- **プログラミング言語**: C、C++、C#、Dart、Go、Groovy、Haskell（※1）、Java、JavaScript、Kotlin（※1）、Lua、Mojo（※1）、PHP、Python、R、Ruby、Rust、Swift、TypeScript
 - **シェル**: シェルスクリプト、PowerShell、バッチファイル
 - **Web**: HTML、CSS、SCSS、Less、JSX、TSX、Angular のテンプレート（※1）、Razor、Svelte（※1）
 - **データ、設定ファイル**: JSON、YAML、TOML（※1）、XML、INI、`.env`、`.properties`、`.editorconfig`

@@ -1,0 +1,176 @@
+> """
+  DDD
+~ iii
+> Sample module for **Monokai Kai** with *italic* and `code` text.
+  DDDDDD DDDDDD DDD DDDDDDDDD DDDDD DDDD DDDDDDDD DDD DDDDDD DDDDD
+~ iiiiii iiiiii iii iiiiiiiii iiiii iiii iiiiiiii iii iiiiii iiiii
+>
+> See: https://example.com
+  DDDD DDDDDDDDDDDDDDDDDDD
+~ iiii iiiiiiiiiiiiiiiiiii
+> """
+  DDD
+~ iii
+>
+> from std.collections import Dict
+  RRRR ............... RRRRRR ....
+> from std.os import getenv
+  RRRR ...... RRRRRR ......
+>
+> comptime MAX_COUNT = 0xFF
+  RRRRRRRR ......... R PPPP
+>
+>
+> trait Printable:
+  RRRRR BBBBBBBBB.
+~       bbbbbbbbb
+>     """A type that can format a value."""
+      DDDD DDDD DDDD DDD DDDDDD D DDDDDDDDD
+~     iiii iiii iiii iii iiiiii i iiiiiiiii
+>
+>     def format(self, value: Int) -> String:
+      RRR GGGGGG.OOOO. OOOOO. .... .. .......
+>         """
+          DDD
+~         iii
+>         Formats a value.
+          DDDDDDD D DDDDDD
+~         iiiiiii i iiiiii
+>
+>         Args:
+          DDDDD
+~         iiiii
+>             value: The value to format.
+              DDDDDD DDD DDDDD DD DDDDDDD
+~             iiiiii iii iiiii ii iiiiiii
+>
+>         Returns:
+          DDDDDDDD
+~         iiiiiiii
+>             The formatted text.
+              DDD DDDDDDDDD DDDDD
+~             iii iiiiiiiii iiiii
+>         """
+          DDD
+~         iii
+>         ...
+          ...
+>
+>
+> @fieldwise_init
+  AAAAAAAAAAAAAAA
+> struct User(Copyable, Movable, Writable):
+  RRRRRR BBBB.BBBBBBBB. BBBBBBB. BBBBBBBB..
+~        bbbb bbbbbbbb  bbbbbbb  bbbbbbbb
+>     """
+      DDD
+~     iii
+>     An immutable user record.
+      DD DDDDDDDDD DDDD DDDDDDD
+~     ii iiiiiiiii iiii iiiiiii
+>
+>     ```mojo
+      DDDDDDD
+~     iiiiiii
+>     var user = User(1, "Kai")
+      RRR .... R GGGG.P. YYYYY.
+>     print(user.name)
+      GGGGG......bbbb.
+>     ```
+      DDD
+~     iii
+>     """
+      DDD
+~     iii
+>
+>     var id: Int
+      RRR ... ...
+>     var name: String
+      RRR ..... ......
+>
+>
+> struct Example[T: Copyable & Writable](Printable):
+  RRRRRR .......... ........ R .....................
+>     comptime VERSION = "1.2.3"
+      RRRRRRRR ....... R YYYYYYY
+>
+>     var name: String
+      RRR ..... ......
+>     var value: Self.T
+      RRR ...... .....b
+>
+>     def __init__(out self, var name: String, value: Self.T):
+      RRR GGGGGGGG.RRR OOOO. RRR OOOO. ....... OOOOO. .....b..
+>         self.name = name^
+          RRRR.bbbb R ....R
+>         self.value = value.copy()
+          RRRR.bbbbb R ......GGGG..
+>
+>     def format(self, value: Int) -> String:
+      RRR GGGGGG.OOOO. OOOOO. .... .. .......
+>         var label = "valid" if Self.VERSION.startswith("1") else "invalid"
+          RRR ..... R YYYYYYY RR .....PPPPPPP.GGGGGGGGGG.YYY. RRRR YYYYYYYYY
+>         return String(t"{self.name}: {value} ({label}, {1.5e-3})\n")
+          RRRRRR GGGGGG..YPPPPPPPPPPPY PPPPPPP YPPPPPPPY YYYYYYYYYPPY.
+>
+>     def rename(mut self, var name: String):
+      RRR GGGGGG.RRR OOOO. RRR OOOO. ........
+>         self.name = name^
+          RRRR.bbbb R ....R
+>
+>     @deprecated("Use format() instead.")
+      AAAAAAAAAAA.YYYY YYYYYYYY YYYYYYYYY.
+>     def legacy_format(self, value: Int) -> String:
+      RRR GGGGGGGGGGGGG.OOOO. OOOOO. .... .. .......
+>         return self.format(value)
+          RRRRRR RRRR.GGGGGG.......
+>
+>
+> def create(name: String) raises -> Example[User]:
+  RRR GGGGGG.OOOO. ....... RRRRRR .. ..............
+>     if not name:
+      RR RRR .....
+>         raise Error("The name is empty.")
+          RRRRR GGGGG.YYYY YYYY YY YYYYYYY.
+>     return Example[User](name.copy(), User(1, "Kai"))
+      RRRRRR ...................GGGG... GGGG.P. YYYYY..
+>
+>
+> def main() raises:
+  RRR GGGG.. RRRRRR.
+>     # Line comment: https://example.com
+      C CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+>     var example = create(getenv("NAME", "example"))
+      RRR ....... R GGGGGG.GGGGGG.YYYYYY. YYYYYYYYY..
+>     example.rename("renamed")
+      ........GGGGGG.YYYYYYYYY.
+>     comptime for i in range(3):
+      RRRRRRRR ... . RR GGGGG.P..
+>         comptime if i % 2 != 0:
+          RRRRRRRR .. . R P RR P.
+>             print(example.format(i), end="")
+              GGGGG.........GGGGGG.... OOORYY.
+>
+>     var scores: Dict[String, Int] = {"alice": 95, "bob": MAX_COUNT}
+      RRR ....... ............ .... R .YYYYYYY. PP. YYYYY. PPPPPPPPP.
+>     for entry in scores.items():
+      RRR ..... RR .......GGGGG...
+>         print(entry.key, entry.value)
+          GGGGG.......bbb. ......bbbbb.
+>
+>     var vector = SIMD[DType.float32, 4](1.0, 2.0, 3.0, 4.0)
+      RRR ...... R PPPP.......bbbbbbb. P..PPP. PPP. PPP. PPP.
+>     var total: Optional[Float32] = None
+      RRR ...... ................. R RRRR
+>     try:
+      RRR.
+>         total = vector.reduce_add()
+          ..... R .......GGGGGGGGGG..
+>         _ = create("")
+          . R GGGGGG.YY.
+>     except error:
+      RRRRRR ......
+>         print(t"{example.value.name}: {error}")
+          GGGGG..YPPPPPPPPPPPPPPPPPPPPY PPPPPPPY.
+>     print(total is not None and True)
+      GGGGG...... RR RRR RRRR RRR RRRR.

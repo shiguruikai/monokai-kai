@@ -56,6 +56,7 @@ pnpm run update # スナップショットの更新
 
 - Haskell: `haskell.language-haskell`
 - Kotlin: `jetbrains.kotlin-server`
+- Mojo: `modular-mojotools.vscode-mojo`
 - TOML: `tombi-toml.tombi`
 - `.properties`: `redhat.java`
 - Svelte: `svelte.svelte-vscode`
