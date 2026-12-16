@@ -70,7 +70,7 @@ VSCode同梱の「Dark (Visual Studio)」をベースにしたMonokai風のテ�
 | CSS                              | 疑似クラス・疑似要素の名前 `hover`、`before`    | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
 | CSS                              | 値のキーワード `bold`、メディアタイプ `screen`  | 橙   | ![#fc9867](assets/colors/fc9867.png) | `#fc9867` |      |
 | Markdown                         | 見出し                                          | 青   | ![#78dce8](assets/colors/78dce8.png) | `#78dce8` | 太字 |
-| Markdown                         | 記号 `#`、`-`、リンクの括弧 `[ ]( )`            | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
+| Markdown                         | 記号 `#`、`-`、リンクの括弧 `[ ]`、`( )`        | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
 | Markdown                         | インラインコード、リンクのテキスト              | 黄   | ![#ffd866](assets/colors/ffd866.png) | `#ffd866` |      |
 | Markdown                         | コードブロックの言語名                          | 金   | ![#e6b422](assets/colors/e6b422.png) | `#e6b422` |      |
 | 設定ファイル（INI、TOML）        | セクション名 `[name]`                           | 青   | ![#78dce8](assets/colors/78dce8.png) | `#78dce8` | 太字 |
