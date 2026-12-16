@@ -2,7 +2,7 @@
   "name": "monokai-kai",
   "displayName": "Monokai Kai",
   "description": "A Monokai-style dark theme based on VS Code's Dark (Visual Studio). VSCode同梱の「Dark (Visual Studio)」をベースにしたMonokai風のテーマ。",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "publisher": "shiguruikai",
   "license": "MIT",
   "repository": {
