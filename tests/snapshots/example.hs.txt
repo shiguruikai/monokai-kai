@@ -1,0 +1,217 @@
+> {-# LANGUAGE DerivingStrategies #-}
+  ... RRRRRRRR RRRRRRRRRRRRRRRRRR ...
+> {-# LANGUAGE LambdaCase #-}
+  ... RRRRRRRR RRRRRRRRRR ...
+>
+> {-
+  DD
+~ ii
+>   Block comment: https://example.com/docs
+    DDDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD
+~   iiiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii
+> -}
+  DD
+~ ii
+>
+> -- |
+  DD D
+~ ii i
+> -- Module      : Main
+  DD DDDDDD      D DDDD
+~ ii iiiiii      i iiii
+> -- Description : Sample module for __Monokai Kai__ with /italic/ and @code@ text.
+  DD DDDDDDDDDDD D DDDDDD DDDDDD DDD DDDDDDDDD DDDDD DDDD DDDDDDDD DDD DDDDDD DDDDD
+~ ii iiiiiiiiiii i iiiiii iiiiii iii iiiiiiiii iiiii iiii iiiiiiii iii iiiiii iiiii
+> --
+  DD
+~ ii
+> -- See <https://example.com>.
+  DD DDD DDDDDDDDDDDDDDDDDDDDDD
+~ ii iii iiiiiiiiiiiiiiiiiiiiii
+> module Main (main, Status (..), Printable (..)) where
+  RRRRRR .... .GGGG. BBBBBB ..... BBBBBBBBB ..... RRRRR
+~        bbbb        bbbbbb       bbbbbbbbb
+>
+> import Data.Char (toUpper)
+  RRRRRR ......... .GGGGGGG.
+~        bbbbbbbbb
+> import Data.List (intercalate)
+  RRRRRR ......... .GGGGGGGGGGG.
+~        bbbbbbbbb
+> import qualified Data.Map.Strict as Map
+  RRRRRR RRRRRRRRR ............... RR ...
+~                  bbbbbbbbbbbbbbb    bbb
+> import Data.Maybe (mapMaybe)
+  RRRRRR .......... .GGGGGGGG.
+~        bbbbbbbbbb
+>
+> maxCount :: Int
+  GGGGGGGG RR BBB
+~             bbb
+> maxCount = 0xff
+  ........ R PPPP
+>
+> -- | Status of a 'User'.
+  DD D DDDDDD DD D DDDDDDD
+~ ii i iiiiii ii i iiiiiii
+> data Status
+  RRRR BBBBBB
+~      bbbbbb
+>   = Active
+    R PPPPPP
+~     BBBBBB
+>   | Legacy -- ^ Use 'Active' instead.
+    R PPPPPP DD D DDD DDDDDDDD DDDDDDDD
+~     BBBBBB ii i iii iiiiiiii iiiiiiii
+>   deriving stock (Eq, Show, Enum, Bounded)
+    RRRRRRRR RRRRR .II. IIII. IIII. IIIIIII.
+~                   bb  bbbb  bbbb  bbbbbbb
+>
+> -- | A type that can format a value.
+  DD D D DDDD DDDD DDD DDDDDD D DDDDDD
+~ ii i i iiii iiii iii iiiiii i iiiiii
+> class Printable a where
+  RRRRR IIIIIIIII . RRRRR
+~       bbbbbbbbb
+>   -- | Formats a value.
+    DD D DDDDDDD D DDDDDD
+~   ii i iiiiiii i iiiiii
+>   render ::
+    GGGGGG RR
+>     -- | The value to format.
+      DD D DDD DDDDD DD DDDDDDD
+~     ii i iii iiiii ii iiiiiii
+>     a ->
+      . RR
+>     -- | The formatted text.
+      DD D DDD DDDDDDDDD DDDDD
+~     ii i iii iiiiiiiii iiiii
+>     String
+      BBBBBB
+~     bbbbbb
+>   render _ = "value"
+    ...... . R YYYYYYY
+>
+> -- | An immutable user record.
+  DD D DD DDDDDDDDD DDDD DDDDDDD
+~ ii i ii iiiiiiiii iiii iiiiiii
+> data User = User
+  RRRR BBBB R PPPP
+~      bbbb   BBBB
+>   { userId :: !Int
+    . bbbbbb RR RBBB
+~                bbb
+>   , userName :: String
+    . bbbbbbbb RR BBBBBB
+~                 bbbbbb
+>   , userStatus :: Maybe Status
+    . bbbbbbbbbb RR BBBBB BBBBBB
+~                   bbbbb bbbbbb
+>   }
+    .
+>   deriving stock (Eq, Show)
+    RRRRRRRR RRRRR .II. IIII.
+~                   bb  bbbb
+>
+> newtype Example a = Example {runExample :: a -> String}
+  RRRRRRR BBBBBBB . R PPPPPPP .bbbbbbbbbb RR . RR BBBBBB.
+~         bbbbbbb     BBBBBBB                     bbbbbb
+>
+> type Users = Map.Map Int User
+  RRRR BBBBB R ....BBB BBB BBBB
+~      bbbbb   bbbbbbb bbb bbbb
+>
+> instance Printable User where
+  RRRRRRRR BBBBBBBBB BBBB RRRRR
+~          bbbbbbbbb bbbb
+>   render User {userId = n, userName = name} = name ++ "#" ++ show n
+    ...... PPPP .bbbbbb R .. bbbbbbbb R ..... R .... RR YYY RR .... .
+~          BBBB
+>
+> instance (Printable a) => Printable [a] where
+  RRRRRRRR .BBBBBBBBB .. RR BBBBBBBBB ... RRRRR
+~           bbbbbbbbb       bbbbbbbbb
+>   render = intercalate ", " . map render
+    ...... R ........... YY Y R ... ......
+>
+> {-# DEPRECATED legacyRender "Use 'render' instead." #-}
+  ... RRRRRRRRRR ............ YYYY YYYYYYYY YYYYYYYYY ...
+> legacyRender :: (Printable a, Show b) => a -> b -> String
+  GGGGGGGGGGGG RR .BBBBBBBBB .. BBBB .. RR . RR . RR BBBBBB
+~                  bbbbbbbbb    bbbb                 bbbbbb
+> legacyRender value extra = render value <> ": " <> show extra
+  ............ ..... ..... R ...... ..... RR YY Y RR .... .....
+>
+> describe :: Status -> String
+  GGGGGGGG RR BBBBBB RR BBBBBB
+~             bbbbbb    bbbbbb
+> describe = \case
+  ........ R RRRRR
+>   Active -> "active"
+    PPPPPP RR YYYYYYYY
+~   BBBBBB
+>   Legacy -> "legacy"
+    PPPPPP RR YYYYYYYY
+~   BBBBBB
+>
+> infixl 1 |>
+  RRRRRR P RR
+>
+> (|>) :: a -> (a -> b) -> b
+  GGGG RR . RR .. RR .. RR .
+> x |> f = f x
+  . RR . R . .
+>
+> -- | Looks up users by ID.
+  DD D DDDDD DD DDDDD DD DDD
+~ ii i iiiii ii iiiii ii iii
+> findUsers :: Users -> [Int] -> Either String [User]
+  GGGGGGGGG RR BBBBB RR .BBB. RR BBBBBB BBBBBB .BBBB.
+~              bbbbb     bbb     bbbbbb bbbbbb  bbbb
+> findUsers users ids
+  ......... ..... ...
+>   | null found = Left "no users"
+    R .... ..... R PPPP YYY YYYYYY
+~                  BBBB
+>   | otherwise = Right found
+    R ......... R PPPPP .....
+~                 BBBBB
+>   where
+    RRRRR
+>     found = mapMaybe (`Map.lookup` users) ids
+      ..... R ........ .R....RRRRRRR ...... ...
+~                        bbbb
+>
+> main :: IO ()
+  GGGG RR BB BB
+~         bb bb
+> main = do
+  .... R RR
+>   -- Line comment: https://example.com
+    CC CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+>   let user = User {userId = 1, userName = "Kai", userStatus = Just Active}
+    RRR .... R PPPP .bbbbbb R P. bbbbbbbb R YYYYY. bbbbbbbbbb R PPPP PPPPPP.
+~              BBBB                                             BBBB BBBBBB
+>       users = Map.fromList [(n, user {userId = n}) | n <- [1 .. 3], odd n]
+        ..... R ............ .... .... .bbbbbb R ... R . RR .P RR P.. ... ..
+~               bbbb
+>       label = if take 1 "1.2.3" == "1" then 'v' else '\n'
+        ..... R RR .... P YYYYYYY RR YYY RRRR YYY RRRR YPPY
+>   case findUsers users [1, 2, 3] of
+    RRRR ......... ..... .P. P. P. RR
+>     Left message -> putStrLn message
+      PPPP ....... RR ........ .......
+~     BBBB
+>     Right found -> putStrLn (runExample (Example render) found)
+      PPPPP ..... RR ........ ........... .PPPPPPP ....... ......
+~     BBBBB                                BBBBBBB
+>   total <- pure $ sum (Map.keys users)
+    ..... RR .... R ... ......... ......
+~                        bbbb
+>   print (total, label, 1.5e-3 :: Double, maxCount, True, minBound :: Status)
+    ..... ....... ...... PPPPPP RR BBBBBB. ......... PPPP. ........ RR BBBBBB.
+~                                  bbbbbb            BBBB              bbbbbb
+>   map toUpper "line\tbreak\n" |> putStr
+    ... ....... YYYYYPPYYYYYPPY RR ......
+>   pure ()
+    .... RR

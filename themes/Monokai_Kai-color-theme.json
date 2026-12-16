@@ -515,6 +515,10 @@
         "entity.other.inherited-class",
         // Swift の組み込み型 Int, String など（どれも構造体で、文法は Element や Base も含める）
         "support.type.swift",
+        // Haskell の型名（文法は、型クラスの名前を宣言と deriving でしか区別しない）
+        "storage.type.haskell",
+        // Haskell の型の ()。値の () は言語定数の赤
+        "support.constant.unit.haskell",
         // Lua の function Example:print() の Example
         "meta.function.lua entity.name.class.lua",
         // 設定ファイルのセクション名 (INI)
@@ -559,6 +563,9 @@
         // Swift のプロトコル、型エイリアス
         "entity.name.type.protocol.swift",
         "entity.name.type.typealias.swift",
+        // Haskell の型クラス
+        "meta.declaration.class.haskell storage.type.haskell",
+        "meta.deriving.haskell storage.type.haskell",
         // 型パラメーター（文法が型引数と区別できる C# と Swift のみ）
         "entity.name.type.type-parameter",
         "variable.language.generic-parameter.swift",
@@ -753,7 +760,9 @@
         "entity.name.variable.enum-member.cs",
         "constant.other.enum.java",
         "constant.enum.php",
-        "constant.enum.name.groovy"
+        "constant.enum.name.groovy",
+        // Haskell のデータ構成子 Just, Left（文法は True と False も区別しない）
+        "constant.other.haskell"
       ],
       "settings": {
         "foreground": "#ab9df2",
@@ -812,6 +821,9 @@
         // PowerShell の .Name（文法は .ToUpper() などのメソッドと区別しない）
         "variable.other.member.powershell",
         "entity.other.attribute.lua",
+        // Haskell のレコードのフィールド
+        "variable.other.member.haskell",
+        "variable.other.member.definition.haskell",
         // Swift の user.name、values.count
         "variable.other.swift",
         "support.variable.swift",

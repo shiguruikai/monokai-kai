@@ -52,6 +52,7 @@ const installedExtensions = findInstalledExtensions();
 const REQUIRED_EXTENSIONS = [
   [/\.component\.html$/, "angular.ng-template"],
   [/\.editorconfig$/, "editorconfig.editorconfig"],
+  [/\.hs$/, "haskell.language-haskell"],
   [/\.kt$/, "jetbrains.kotlin-server"],
   [/\.properties$/, "redhat.java"],
   [/\.svelte$/, "svelte.svelte-vscode"],

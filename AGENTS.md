@@ -54,6 +54,7 @@ pnpm run update # スナップショットの更新
 
 次のファイルは、拡張機能の文法でテストします。拡張機能がインストールされていなければ、そのファイルのテストは省略されます。
 
+- Haskell: `haskell.language-haskell`
 - Kotlin: `jetbrains.kotlin-server`
 - TOML: `tombi-toml.tombi`
 - `.properties`: `redhat.java`
