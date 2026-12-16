@@ -1,0 +1,193 @@
+> //! Sample module for **Monokai Kai** with *italic* and `code` text.
+  DDD DDDDDD DDDDDD DDD DDDDDDDDD DDDDD DDDD DDDDDDDD DDD DDDDDD DDDDD
+~ iii iiiiii iiiiii iii iiiiiiiii iiiii iiii iiiiiiii iii iiiiii iiiii
+> //!
+  DDD
+~ iii
+> //! See https://example.com
+  DDD DDD DDDDDDDDDDDDDDDDDDD
+~ iii iii iiiiiiiiiiiiiiiiiii
+>
+> const std = @import("std");
+  RRRRR ... R GGGGGGG.YYYYY..
+> const assert = std.debug.assert;
+  RRRRR ...... R .................
+>
+> pub const max_count: u32 = 0xff;
+  RRR RRRRR .........R RRR R PPPP.
+>
+> const banner =
+  RRRRR ...... R
+>     \\Monokai Kai
+      YYYYYYYYY YYY
+>     \\  A multiline string.
+      YY  Y YYYYYYYYY YYYYYYY
+> ;
+  .
+>
+> /// Status of a `User`.
+  DDD DDDDDD DD D DDDDDDD
+~ iii iiiiii ii i iiiiiii
+> pub const Status = enum(u8) {
+  RRR RRRRR ...... R RRRR.RR. .
+>     active,
+      .......
+>     /// Deprecated: use `active` instead.
+      DDD DDDDDDDDDDD DDD DDDDDDDD DDDDDDDD
+~     iii iiiiiiiiiii iii iiiiiiii iiiiiiii
+>     legacy = 2,
+      ...... R P.
+>
+>     pub fn isActive(self: Status) bool {
+      RRR RR GGGGGGGG.....R ....... RRRR .
+>         return self == .active;
+          RRRRRR .... RR ........
+>     }
+      .
+> };
+  ..
+>
+> /// An immutable user record.
+  DDD DD DDDDDDDDD DDDD DDDDDDD
+~ iii ii iiiiiiiii iiii iiiiiii
+> pub const User = struct {
+  RRR RRRRR .... R RRRRRR .
+>     id: u32,
+      ..R RRR.
+>     name: []const u8,
+      ....R ..RRRRR RR.
+>     status: ?Status = null,
+      ......R R...... R RRRR.
+> };
+  ..
+>
+> const Value = union(enum) {
+  RRRRR ..... R RRRRR.RRRR. .
+>     int: i64,
+      ...R RRR.
+>     text: []const u8,
+      ....R ..RRRRR RR.
+>     none,
+      .....
+> };
+  ..
+>
+> /// Errors returned by `Example.create`.
+  DDD DDDDDD DDDDDDDD DD DDDDDDDDDDDDDDDDD
+~ iii iiiiii iiiiiiii ii iiiiiiiiiiiiiiiii
+> pub const CreateError = error{ EmptyName, TooLong };
+  RRR RRRRR ........... R RRRRR. .......... ....... ..
+>
+> /// Returns a type that can format a value.
+  DDD DDDDDDD D DDDD DDDD DDD DDDDDD D DDDDDD
+~ iii iiiiiii i iiii iiii iii iiiiii i iiiiii
+> pub fn Example(comptime T: type) type {
+  RRR RR GGGGGGG.RRRRRRRR .R RRRR. RRRR .
+>     return struct {
+      RRRRRR RRRRRR .
+>         const Self = @This();
+          RRRRR .... R GGGGG...
+>         pub const version = "1.2.3";
+          RRR RRRRR ....... R YYYYYYY.
+>         var count: usize = 0;
+          RRR .....R RRRRR R P.
+>
+>         name: []const u8,
+          ....R ..RRRRR RR.
+>
+>         pub fn create(name: []const u8) CreateError!Self {
+          RRR RR GGGGGG.....R ..RRRRR RR. ...........R.... .
+>             if (name.len == 0) return error.EmptyName;
+              RR ......... RR P. RRRRRR RRRRR.PPPPPPPPP.
+~                                             BBBBBBBBB
+>             if (name.len > max_count) return CreateError.TooLong;
+              RR ......... R .......... RRRRRR ....................
+>             count += 1;
+              ..... RR P.
+>             return .{ .name = name };
+              RRRRRR .. ..... R .... ..
+>         }
+          .
+>
+>         /// Formats a value into the buffer.
+          DDD DDDDDDD D DDDDD DDDD DDD DDDDDDD
+~         iii iiiiiii i iiiii iiii iii iiiiiii
+>         pub fn print(self: *const Self, buffer: []u8, value: T) ![]u8 {
+          RRR RR GGGGG.....R RRRRRR ..... ......R ..RR. .....R .. R..RR .
+>             const label = if (std.mem.startsWith(u8, version, "1")) "valid" else "invalid";
+              RRRRR ..... R RR .........GGGGGGGGGG.RR. ........ YYY.. YYYYYYY RRRR YYYYYYYYY.
+>             return std.fmt.bufPrint(buffer, "{s}: {any} ({s}, {d})\n", .{ self.name, value, label, 1.5e-3 });
+              RRRRRR ........GGGGGGGG........ YYYYY YYYYY YYYYY YYYYPPY. .. .......... ...... ...... PPPPPP ...
+>         }
+          .
+>     };
+      ..
+> }
+  .
+>
+> pub fn main() !void {
+  RRR RR GGGG.. RRRRR .
+>     // Line comment: https://example.com
+      CC CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+>     const user: User = .{ .id = 1, .name = "Kai", .status = .active };
+      RRRRR ....R .... R .. ... R P. ..... R YYYYY. ....... R ....... ..
+>     const example = try Example(User).create("example");
+      RRRRR ....... R RRR GGGGGGG.......GGGGGG.YYYYYYYYY..
+>     defer std.debug.print("{s}\n", .{banner});
+      RRRRR ..........GGGGG.YYYYPPY. ...........
+>
+>     var buffer: [256]u8 = undefined;
+      RRR ......R .PPP.RR R RRRRRRRRR.
+>     for ([_]u32{ 1, 2, 3 }, 0..) |id, index| {
+      RRR ....RRR. P. P. P .. P... R... .....R .
+>         if (id % 2 == 0 and index > 0) continue;
+          RR ... R P RR P RRR ..... R P. RRRRRRRR.
+>         const text: []const u8 = example.print(&buffer, .{ .id = id, .name = user.name }) catch |err| switch (err) {
+          RRRRR ....R ..RRRRR RR R ........GGGGG.R....... .. ... R ... ..... R ......... .. RRRRR R...R RRRRRR ..... .
+>             error.NoSpaceLeft => "too long",
+              RRRRR.PPPPPPPPPPP RR YYYY YYYYY.
+~                   BBBBBBBBBBB
+>         };
+          ..
+>         std.debug.print("{s}", .{text});
+          ..........GGGGG.YYYYY. .........
+>     }
+      .
+>
+>     var i: usize = 0;
+      RRR .R RRRRR R P.
+>     const root = outer: while (i < max_count) : (i += 1) {
+      RRRRR .... R AAAAAR RRRRR .. R .......... R .. RR P. .
+>         if (i * i >= 64) break :outer i;
+          RR .. R . RR PP. RRRRR .AAAAA ..
+>     } else 0;
+      . RRRR P.
+>     assert(root == 8);
+      GGGGGG..... RR P..
+>
+>     const value: Value = .{ .int = -42 };
+      RRRRR .....R ..... R .. .... R RPP ..
+>     switch (value) {
+      RRRRRR ....... .
+>         .int => |n| std.debug.print("{d} {c}\n", .{ @abs(n), 'K' }),
+          .... RR R.R ..........GGGGG.YYYY YYYPPY. .. GGGG.... YYY ...
+>         .text => |text| std.debug.print("{s}\n", .{text}),
+          ..... RR R....R ..........GGGGG.YYYYPPY. .........
+>         .none => {},
+          ..... RR ...
+>     }
+      .
+>     const status = user.status orelse unreachable;
+      RRRRR ...... R ........... RRRRRR RRRRRRRRRRR.
+>     std.debug.print("{t} {}\n", .{ status, status.isActive() or false });
+      ..........GGGGG.YYYY YYPPY. .. ....... .......GGGGGGGG.. RR RRRRR ...
+> }
+  .
+>
+> test "create rejects an empty name" {
+  RRRR YYYYYYY YYYYYYY YY YYYYY YYYYY .
+>     try std.testing.expectError(error.EmptyName, Example(u8).create(""));
+      RRR ............GGGGGGGGGGG.RRRRR.PPPPPPPPP. GGGGGGG.RR..GGGGGG.YY...
+~                                       BBBBBBBBB
+> }
+  .

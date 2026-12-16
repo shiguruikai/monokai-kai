@@ -278,6 +278,23 @@
     },
     "macro:dockerfile": {
       "foreground": "#ab9df2"
+    },
+    // Zig（ZLS）。組み込みの型 u32 とユーザー定義の型をどちらも type として送るので、型名の青にする。
+    "type:zig": {
+      "foreground": "#78dce8",
+      "bold": true
+    },
+    // 関数の外で宣言した const（var には mutable も付く）
+    "variable.static:zig": {
+      "foreground": "#ab9df2"
+    },
+    "variable.static.mutable:zig": {
+      "foreground": "#dfdfdf"
+    },
+    "errorTag:zig": {
+      "foreground": "#ab9df2",
+      "italic": true,
+      "bold": true
     }
   },
   "tokenColors": [
@@ -768,7 +785,9 @@
         "constant.enum.php",
         "constant.enum.name.groovy",
         // Haskell のデータ構成子 Just, Left（文法は True と False も区別しない）
-        "constant.other.haskell"
+        "constant.other.haskell",
+        // Zig の error.EmptyName
+        "entity.name.error.zig"
       ],
       "settings": {
         "foreground": "#ab9df2",
@@ -1114,8 +1133,9 @@
       }
     },
     {
-      "name": "[lua] goto のラベル",
+      "name": "[lua] goto のラベル、[zig] ブロックとループのラベル",
       "scope": [
+        "entity.name.label.zig",
         "string.tag.lua",
         "string.tag.lua punctuation.section.embedded.begin",
         "string.tag.lua punctuation.section.embedded.end"

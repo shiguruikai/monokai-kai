@@ -58,6 +58,7 @@ const REQUIRED_EXTENSIONS = [
   [/\.properties$/, "redhat.java"],
   [/\.svelte$/, "svelte.svelte-vscode"],
   [/\.toml$/, "tombi-toml.tombi"],
+  [/\.zig$/, "ziglang.vscode-zig"],
 ];
 
 // 標準の文法があるが、拡張機能があるとその文法に置き換わるファイル。両方の文法でテストする。

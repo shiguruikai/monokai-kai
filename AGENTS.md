@@ -62,6 +62,7 @@ pnpm run update # スナップショットの更新
 - Svelte: `svelte.svelte-vscode`
 - `.editorconfig`: `editorconfig.editorconfig`
 - Angular のテンプレート: `angular.ng-template`
+- Zig: `ziglang.vscode-zig`
 
 次のファイルは、VSCode の標準の文法と拡張機能の文法の両方でテストします。拡張機能がインストールされていなければ、標準の文法だけでテストします。
 

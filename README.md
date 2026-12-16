@@ -8,7 +8,7 @@ VSCode同梱の「Dark (Visual Studio)」をベースにしたMonokai風のテ�
 
 次の言語とファイル形式の配色を、サンプルで確認している。ほかの言語にも、共通の分類に従って色が付く。
 
-- **プログラミング言語**: C、C++、C#、Dart、Go、Groovy、Haskell（※1）、Java、JavaScript、Kotlin（※1）、Lua、Mojo（※1）、PHP、Python、R、Ruby、Rust、Swift、TypeScript
+- **プログラミング言語**: C、C++、C#、Dart、Go、Groovy、Haskell（※1）、Java、JavaScript、Kotlin（※1）、Lua、Mojo（※1）、PHP、Python、R、Ruby、Rust、Swift、TypeScript、Zig（※1）
 - **シェル**: シェルスクリプト、PowerShell、バッチファイル
 - **Web**: HTML、CSS、SCSS、Less、JSX、TSX、Angular のテンプレート（※1）、Razor、Svelte（※1）
 - **データ、設定ファイル**: JSON、YAML、TOML（※1）、XML、INI、`.env`、`.properties`、`.editorconfig`
@@ -100,6 +100,7 @@ VSCode同梱の「Dark (Visual Studio)」をベースにしたMonokai風のテ�
 | Svelte                           | リアクティブ宣言 `$:`                           | 赤   | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` |      |
 | Dockerfile                       | 変数 `${NAME}`（拡張機能がある場合のみ）        | 橙   | ![#fc9867](assets/colors/fc9867.png) | `#fc9867` |      |
 | Dockerfile                       | イメージ名（拡張機能がある場合のみ）            | 青   | ![#78dce8](assets/colors/78dce8.png) | `#78dce8` | 太字 |
+| Zig                              | ラベル `outer:`                                 | 金   | ![#e6b422](assets/colors/e6b422.png) | `#e6b422` |      |
 
 ### ログレベルの色
 
