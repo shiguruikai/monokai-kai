@@ -632,6 +632,15 @@
         // GDScript の型注釈と get:/set(v): の :（引数の p := 1 は文法が : と = に分ける）、関数の宣言の末尾の :
         "punctuation.separator.annotation.gdscript",
         "punctuation.section.function.begin.gdscript",
+        // Python、Mojo の :（型注釈、ブロックの末尾、lambda、辞書、スライス）と戻り値の型の ->
+        "punctuation.separator.colon.python",
+        "punctuation.separator.annotation.python",
+        "punctuation.separator.annotation.result.python",
+        "punctuation.section.class.begin.python",
+        "punctuation.section.function.begin.python",
+        "punctuation.section.function.lambda.begin.python",
+        "punctuation.separator.dict.python",
+        "punctuation.separator.slice.python",
         "variable.language"
       ],
       "settings": {

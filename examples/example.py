@@ -79,3 +79,5 @@ if __name__ == "__main__":
     for n in filter(lambda n: n % 2 != 0, [1, 2, 3]):
         example.legacy_print(replace(user, id=n))
     print(user.status.value.upper() if user.status else None, max(MAX_COUNT, Example.count), True)
+    counts = {"max": MAX_COUNT}
+    print(counts["max"], [1, 2, 3][:2])

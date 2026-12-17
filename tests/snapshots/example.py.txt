@@ -28,13 +28,13 @@
   RRRR ........ RRRRRR ..........
 >
 > MAX_COUNT: Final = 0xff
-  PPPPPPPPP. ..... R PPPP
+  PPPPPPPPPR ..... R PPPP
 > T = TypeVar("T")
   . R GGGGGGG.YYY.
 >
 >
 > class Status(Enum):
-  RRRRR BBBBBB.BBBB..
+  RRRRR BBBBBB.BBBB.R
 ~       bbbbbb bbbb
 >     """Status of a user."""
       DDDDDDDDD DD D DDDDDDDD
@@ -50,14 +50,14 @@
 >
 >
 > class Printable(Protocol[T]):
-  RRRRR BBBBBBBBB..............
+  RRRRR BBBBBBBBB.............R
 ~       bbbbbbbbb
 >     """A type that can format a value."""
       DDDD DDDD DDDD DDD DDDDDD D DDDDDDDDD
 ~     iiii iiii iiii iii iiiiii i iiiiiiiii
 >
 >     def print(self, value: T) -> str:
-      RRR GGGGG.OOOO. OOOOO. .. .. BBB.
+      RRR GGGGG.OOOO. OOOOOR .. RR BBBR
 ~                                  iii
 >         """
           DDD
@@ -82,24 +82,24 @@
 > @dataclass(frozen=True)
   AAAAAAAAAA.OOOOOORRRRR.
 > class User:
-  RRRRR BBBB.
+  RRRRR BBBBR
 ~       bbbb
 >     """An immutable user record."""
       DDDDD DDDDDDDDD DDDD DDDDDDDDDD
 ~     iiiii iiiiiiiii iiii iiiiiiiiii
 >
 >     id: int
-      GG. BBB
+      GGR BBB
 ~         iii
 >     name: str
-      ..... BBB
+      ....R BBB
 ~           iii
 >     status: Status | None = None
-      ....... ...... R RRRR R RRRR
+      ......R ...... R RRRR R RRRR
 >
 >
 > class Base(ABC):
-  RRRRR BBBB.PPP..
+  RRRRR BBBB.PPP.R
 ~       bbbb
 >     """Abstract base class."""
       DDDDDDDDDDD DDDD DDDDDDDDD
@@ -107,16 +107,16 @@
 >
 >
 > class Example(Base, Printable[T]):
-  RRRRR BBBBBBB.BBBB. ..............
+  RRRRR BBBBBBB.BBBB. .............R
 ~       bbbbbbb bbbb
 >     VERSION: Final = "1.2.3"
-      PPPPPPP. ..... R YYYYYYY
+      PPPPPPPR ..... R YYYYYYY
 >     count: ClassVar[int] = 0
-      ...... .........BBB. R P
+      .....R .........BBB. R P
 ~                     iii
 >
 >     def __init__(self, name: str) -> None:
-      RRR GGGGGGGG.OOOO. OOOO. BBB. .. RRRR.
+      RRR GGGGGGGG.OOOO. OOOOR BBB. RR RRRRR
 ~                              iii
 >         self._name = name
           RRRR...... R ....
@@ -124,7 +124,7 @@
           ............. RR P
 >
 >     def print(self, value: T) -> str:
-      RRR GGGGG.OOOO. OOOOO. .. .. BBB.
+      RRR GGGGG.OOOO. OOOOOR .. RR BBBR
 ~                                  iii
 >         pattern = re.compile(r"^v?(\d+)\.[0-9a-z]+$", re.IGNORECASE)
           ....... R ...GGGGGGG.RRBYG.PPG.OO.YYYYYY.GBR. ...PPPPPPPPPP.
@@ -136,20 +136,20 @@
 >     @deprecated("Use print() instead.")
       AAAAAAAAAAA.YYYY YYYYYYY YYYYYYYYY.
 >     def legacy_print(self, value: T) -> None:
-      RRR GGGGGGGGGGGG.OOOO. OOOOO. .. .. RRRR.
+      RRR GGGGGGGGGGGG.OOOO. OOOOOR .. RR RRRRR
 >         print(self.print(value))
           GGGGG.RRRR.GGGGG........
 >
 >     @staticmethod
       AAAAAAAAAAAAA
 >     def create() -> "Example[User]":
-      RRR GGGGGG.. .. YYYYYYYYYYYYYYY.
+      RRR GGGGGG.. RR YYYYYYYYYYYYYYYR
 >         return Example[User](os.path.basename("/tmp/example"))
           RRRRRR ......................GGGGGGGG.YYYYYYYYYYYYYY..
 >
 >
 > if __name__ == "__main__":
-  RR ........ RR YYYYYYYYYY.
+  RR ........ RR YYYYYYYYYYR
 >     # Line comment: https://example.com
       C CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
 >     user = User(1, "Kai", Status.ACTIVE)
@@ -157,8 +157,12 @@
 >     example = Example.create()
       ....... R ........GGGGGG..
 >     for n in filter(lambda n: n % 2 != 0, [1, 2, 3]):
-      RRR . RR GGGGGG.RRRRRR O. . R P RR P. .P. P. P...
+      RRR . RR GGGGGG.RRRRRR OR . R P RR P. .P. P. P..R
 >         example.legacy_print(replace(user, id=n))
           ........GGGGGGGGGGGG.GGGGGGG...... OOR...
 >     print(user.status.value.upper() if user.status else None, max(MAX_COUNT, Example.count), True)
       GGGGG...................GGGGG.. RR ........... RRRR RRRR. GGG.PPPPPPPPP. ............... RRRR.
+>     counts = {"max": MAX_COUNT}
+      ...... R .YYYYYR PPPPPPPPP.
+>     print(counts["max"], [1, 2, 3][:2])
+      GGGGG........YYYYY.. .P. P. P..RP..
