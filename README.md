@@ -8,10 +8,10 @@ VSCode同梱の「Dark (Visual Studio)」をベースにしたMonokai風のテ�
 
 次の言語とファイル形式の配色を、サンプルで確認している。ほかの言語にも、共通の分類に従って色が付く。
 
-- **プログラミング言語**: C、C++、C#、Dart、Go、Groovy、Haskell（※1）、Java、JavaScript、Kotlin（※1）、Lua、Mojo（※1）、PHP、Python、R、Ruby、Rust、Swift、TypeScript、Zig（※1）
+- **プログラミング言語**: C、C++、C#、Dart、GDScript（※1）、Go、Godot のシェーダー（※1）、Groovy、Haskell（※1）、Java、JavaScript、Kotlin（※1）、Lua、Mojo（※1）、PHP、Python、R、Ruby、Rust、Swift、TypeScript、Zig（※1）
 - **シェル**: シェルスクリプト、PowerShell、バッチファイル
 - **Web**: HTML、CSS、SCSS、Less、JSX、TSX、Angular のテンプレート（※1）、Razor、Svelte（※1）
-- **データ、設定ファイル**: JSON、YAML、TOML（※1）、XML、INI、`.env`、`.properties`、`.editorconfig`
+- **データ、設定ファイル**: JSON、YAML、TOML（※1）、XML、INI、`.env`、`.properties`、`.editorconfig`、Godot のシーンとリソース（※1）
 - **そのほか**: Markdown、SQL、Diff、Dockerfile（※2）、Makefile、ログ
 
 ※1 VSCodeの標準の機能だけでは色分けされないため、その言語の拡張機能が必要。\
@@ -60,7 +60,7 @@ VSCode同梱の「Dark (Visual Studio)」をベースにしたMonokai風のテ�
 | --- | --- | --- | --- | --- | --- |
 | 文字列 | 埋め込み式の記号 `${ }`、`{ }`（Kotlin を除く） | 赤 | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` | |
 | 文字列 | エスケープ `\n` | 紫 | ![#ab9df2](assets/colors/ab9df2.png) | `#ab9df2` | |
-| 文字列 | プレースホルダー `%s`（C/C++、Go、Python） | 紫 | ![#ab9df2](assets/colors/ab9df2.png) | `#ab9df2` | |
+| 文字列 | プレースホルダー `%s`（C/C++、GDScript、Go、Python） | 紫 | ![#ab9df2](assets/colors/ab9df2.png) | `#ab9df2` | |
 | 正規表現（JS/TS、Python、Swift） | 区切りの `/` とフラグ（JS/TS）、後方参照 `\1` | 赤 | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` | |
 | 正規表現（JS/TS、Python、Swift） | 文字クラス `\d`、`.` | 紫 | ![#ab9df2](assets/colors/ab9df2.png) | `#ab9df2` | |
 | 正規表現（JS/TS、Python、Swift） | アンカー `^`、`$` | 青 | ![#78dce8](assets/colors/78dce8.png) | `#78dce8` | |
@@ -101,6 +101,10 @@ VSCode同梱の「Dark (Visual Studio)」をベースにしたMonokai風のテ�
 | Dockerfile | 変数 `${NAME}`（拡張機能がある場合のみ） | 橙 | ![#fc9867](assets/colors/fc9867.png) | `#fc9867` | |
 | Dockerfile | イメージ名（拡張機能がある場合のみ） | 青 | ![#78dce8](assets/colors/78dce8.png) | `#78dce8` | 太字 |
 | Zig | ラベル `outer:` | 金 | ![#e6b422](assets/colors/e6b422.png) | `#e6b422` | |
+| GDScript | ノードの参照 `$Label`、`&"name"`、`^"path"` の記号 | 赤 | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` | |
+| GDScript | ノードのパス、StringName の文字列 | 紫 | ![#ab9df2](assets/colors/ab9df2.png) | `#ab9df2` | |
+| Godot のシーン | ノードの名前とパス `name="Label"` | 紫 | ![#ab9df2](assets/colors/ab9df2.png) | `#ab9df2` | |
+| Godot のシーン | リソースのパス `"res://example.gd"` | 緑 | ![#a9dc76](assets/colors/a9dc76.png) | `#a9dc76` | |
 
 ### ログレベルの色
 

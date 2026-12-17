@@ -1,0 +1,51 @@
+; Scene for the sample: https://example.com
+[gd_scene load_steps=5 format=3 uid="uid://cmonokaikai"]
+
+[ext_resource type="Script" uid="uid://bmonokaikai" path="res://example.gd" id="1_kai"]
+
+[sub_resource type="Shader" id="Shader_kai"]
+code = "shader_type canvas_item;
+
+uniform vec4 tint : source_color = vec4(1.0);
+
+void fragment() {
+	COLOR *= tint;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kai"]
+shader = SubResource("Shader_kai")
+shader_parameter/tint = Color(1, 0.38, 0.53, 1)
+
+[sub_resource type="GDScript" id="GDScript_kai"]
+script/source = "extends Label
+
+
+func _ready() -> void:
+	text = 'Monokai Kai'
+"
+
+[node name="Example" type="Node"]
+script = ExtResource("1_kai")
+level = 3
+metadata/version = "1.2.3"
+metadata/max_count = 255
+metadata/ratio = 1.5e-3
+metadata/visible = true
+metadata/tags = PackedStringArray("dark", "monokai")
+metadata/users = [{
+"id": 1,
+"name": "Kai",
+"status": "active"
+}, {
+"id": 2,
+"name": "Legacy",
+"status": null
+}]
+
+[node name="Label" type="Label" parent="."]
+material = SubResource("ShaderMaterial_kai")
+position = Vector2(16, 8)
+script = SubResource("GDScript_kai")
+
+[connection signal="printed" from="." to="Label" method="set_text"]

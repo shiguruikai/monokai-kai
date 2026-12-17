@@ -1,0 +1,84 @@
+> /*
+  DD
+~ ii
+>  * Block comment: https://example.com/docs
+   D DDDDD DDDDDDDD DDDDDDDDDDDDDDDDDDDDDDDD
+~  i iiiii iiiiiiii iiiiiiiiiiiiiiiiiiiiiiii
+>  */
+   DD
+~  ii
+> shader_type canvas_item;
+  RRRRRRRRRRR BBBBBBBBBBB.
+~             bbbbbbbbbbb
+> render_mode unshaded, blend_mix;
+  RRRRRRRRRRR BBBBBBBB. BBBBBBBBB.
+~             bbbbbbbb  bbbbbbbbb
+>
+> const int MAX_COUNT = 0xff;
+  RRRRR RRR WWWWWWWWW R PPPP.
+~           bbbbbbbbb
+>
+> struct Wave {
+  RRRRRR BBBB .
+~        bbbb
+> 	float speed;
+  	RRRRR bbbbb.
+> 	vec2 offset;
+  	RRRR bbbbbb.
+> };
+  ..
+>
+> uniform vec4 tint : source_color = vec4(1.0, 0.38, 0.53, 1.0);
+  RRRRRRR RRRR .... R AAAAAAAAAAAA R RRRR.PPP. PPPP. PPPP. PPP..
+> uniform float ratio : hint_range(0.0, 1.0) = 1.5e-3;
+  RRRRRRR RRRRR ..... R AAAAAAAAAA.PPP. PPP. R PPPPPP.
+> uniform sampler2D noise : filter_linear_mipmap, repeat_enable;
+  RRRRRRR RRRRRRRRR ..... R AAAAAAAAAAAAAAAAAAAA. AAAAAAAAAAAAA.
+> uniform bool enabled = true;
+  RRRRRRR RRRR ....... R RRRR.
+>
+> varying vec2 world_uv;
+  RRRRRRR RRRR .........
+>
+> // Line comment: https://example.com
+  CC CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+> float wave(Wave value, float time) {
+  RRRRR GGGG.BBBB ...... RRRRR ..... .
+~            bbbb
+> 	return sin(time * value.speed + PI) * 0.5 + 0.5;
+  	RRRRRR GGG..... R ......bbbbb R PP. R PPP R PPP.
+> }
+  .
+>
+> void vertex() {
+  RRRR GGGGGG.. .
+> 	world_uv = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
+  	........ R .WWWWWWWWWWWW R RRRR.WWWWWW. PPP. PPP...bb.
+~ 	            bbbbbbbbbbbb        bbbbbb
+> }
+  .
+>
+> void fragment() {
+  RRRR GGGGGGGG.. .
+> 	Wave value = Wave(2.0, vec2(0.0));
+  	BBBB ..... R BBBB.PPP. RRRR.PPP...
+~ 	bbbb         bbbb
+> 	vec4 color = texture(TEXTURE, UV) * texture(noise, world_uv).r * tint;
+  	RRRR ..... R GGGGGGG.WWWWWWW. WW. R GGGGGGG....... ..........b R .....
+~ 	                     bbbbbbb  bb
+> 	for (int i = 0; i < MAX_COUNT; i++) {
+  	RRR .RRR . R P. . R WWWWWWWWW. .RR. .
+~ 	                    bbbbbbbbb
+> 		if (enabled && color.a < ratio) {
+  		RR ........ RR ......b R ...... .
+> 			discard;
+  			RRRRRRR.
+> 		}
+  		.
+> 	}
+  	.
+> 	COLOR = vec4(color.rgb * wave(value, TIME), color.a);
+  	WWWWW R RRRR.......bbb R GGGG....... WWWW.. ......b..
+~ 	bbbbb                                bbbb
+> }
+  .

@@ -63,6 +63,7 @@ pnpm run update # スナップショットの更新
 - `.editorconfig`: `editorconfig.editorconfig`
 - Angular のテンプレート: `angular.ng-template`
 - Zig: `ziglang.vscode-zig`
+- GDScript、Godot のシェーダーとシーン: `geequlim.godot-tools`
 
 次のファイルは、VSCode の標準の文法と拡張機能の文法の両方でテストします。拡張機能がインストールされていなければ、標準の文法だけでテストします。
 

@@ -35,3 +35,9 @@
 ~   bbb
 > indent_style = tab
   bbbbbbbbbbbb R RRR
+>
+> [*.{gd,gdshader,tscn}]
+  .RB.BB.BBBBBBBB.BBBB..
+~   b bb bbbbbbbb bbbb
+> indent_style = tab
+  bbbbbbbbbbbb R RRR

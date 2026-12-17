@@ -1,0 +1,168 @@
+> @tool
+  AAAAA
+> class_name Example
+  RRRRRRRRRR BBBBBBB
+~            bbbbbbb
+> extends Node
+  RRRRRRR BBBB
+~         bbbb
+> ## Sample class for [b]Monokai Kai[/b] with [i]italic[/i] and [code]code[/code] text.
+  CC CCCCCC CCCCC CCC CCCCCCCCCC CCCCCCC CCCC CCCCCCCCCCCCC CCC CCCCCCCCCCCCCCCCC CCCCC
+> ##
+  CC
+> ## @tutorial: https://example.com
+  CC CCCCCCCCCC CCCCCCCCCCCCCCCCCCC
+>
+> ## Emitted after a value is printed.
+  CC CCCCCCC CCCCC C CCCCC CC CCCCCCCC
+> signal printed(text: String)
+  RRRRRR GGGGGGG.OOOOR BBBBBB.
+~                      bbbbbb
+>
+> ## Status of a [User].
+  CC CCCCCC CC C CCCCCCC
+> enum Status {
+  RRRR BBBBBB .
+~      bbbbbb
+> 	ACTIVE,
+  	PPPPPP.
+> 	## @deprecated: Use [constant ACTIVE] instead.
+  	CC CCCCCCCCCCCC CCC CCCCCCCCC CCCCCCC CCCCCCCC
+> 	LEGACY,
+  	PPPPPP.
+> }
+  .
+>
+> const MAX_COUNT = 0xff
+  RRRRR PPPPPPPPP R PPPP
+> const VERSION = "1.2.3"
+  RRRRR PPPPPPP R YYYYYYY
+>
+> static var count := 0
+  RRRRRR RRR ..... RR P
+>
+> @export_range(0, 10) var level := 1:
+  AAAAAAAAAAAAA.P. PP. RRR ..... RR PR
+> 	set(value):
+  	GGG.OOOOO.R
+> 		level = value
+  		..... R .....
+> @onready var _label: Label = $Label
+  AAAAAAAA RRR ......R BBBBB R RPPPPP
+~                      bbbbb
+> var _name: String
+  RRR .....R BBBBBB
+~            bbbbbb
+>
+>
+> ## An immutable user record.
+  CC CC CCCCCCCCC CCCC CCCCCCC
+> class User:
+  RRRRR BBBB.
+~       bbbb
+> 	var id: int
+  	RRR ..R BBB
+~ 	        bbb
+> 	var name: String
+  	RRR ....R BBBBBB
+~ 	          bbbbbb
+> 	var status: Status
+  	RRR ......R BBBBBB
+~ 	            bbbbbb
+>
+>
+> 	func _init(p_id: int, p_name: String, p_status := Status.ACTIVE) -> void:
+  	RRRR GGGGG.OOOOR BBB. OOOOOOR BBBBBB. OOOOOOOO RR BBBBBB.RRRRRR. RR BBBBR
+~ 	                 bbb          bbbbbb              bbbbbb            bbbb
+> 		id = p_id
+  		.. R ....
+> 		name = p_name
+  		.... R ......
+> 		status = p_status
+  		...... R ........
+>
+>
+> func _init(p_name := "example") -> void:
+  RRRR GGGGG.OOOOOO RR YYYYYYYYY. RR BBBBR
+~                                    bbbb
+> 	self._name = p_name
+  	RRRR.bbbbb R ......
+> 	count += 1
+  	..... RR P
+>
+>
+> #region Printing
+  CCCCCCC CCCCCCCC
+> ## Formats a value.
+  CC CCCCCCC C CCCCCC
+> func print_value(value: Variant) -> String:
+  RRRR GGGGGGGGGGG.OOOOOR BBBBBBB. RR BBBBBBR
+~                         bbbbbbb     bbbbbb
+> 	var regex := RegEx.create_from_string("(?i)^v?(\\d+)\\.[0-9a-z]+$")
+  	RRR ..... RR BBBBB.GGGGGGGGGGGGGGGGGG.YYYYYYYYYPPYYYPPYYYYYYYYYYYY.
+~ 	             bbbbb
+> 	var label := "valid" if regex.search(VERSION) else "invalid"
+  	RRR ..... RR YYYYYYY RR ......GGGGGG.PPPPPPP. RRRR YYYYYYYYY
+> 	return "%s: %s (%s, %s)\n" % [_name, value, label, 1.5e-3]
+  	RRRRRR YPPY PP YPPY PPYPPY R ....... ...... ...... PPPPPP.
+>
+>
+> ## @deprecated: Use [method print_value] instead.
+  CC CCCCCCCCCCCC CCC CCCCCCC CCCCCCCCCCCC CCCCCCCC
+> func legacy_print(value: Variant) -> void:
+  RRRR GGGGGGGGGGGG.OOOOOR BBBBBBB. RR BBBBR
+~                          bbbbbbb     bbbb
+> 	var text := print_value(value)
+  	RRR .... RR GGGGGGGGGGG.......
+> 	if _label:
+  	RR .......
+> 		_label.text = text
+  		.......bbbb R ....
+> 	printed.emit(text)
+  	........GGGG......
+> 	print(text)
+  	GGGGG......
+> #endregion
+  CCCCCCCCCC
+>
+>
+> static func create() -> Example:
+  RRRRRR RRRR GGGGGG.. RR BBBBBBBR
+~                         bbbbbbb
+> 	return Example.new("Example".to_snake_case())
+  	RRRRRR BBBBBBB.GGG.YYYYYYYYY.GGGGGGGGGGGGG...
+~ 	       bbbbbbb
+>
+>
+> func _ready() -> void:
+  RRRR GGGGGG.. RR BBBBR
+~                  bbbb
+> 	# Line comment: https://example.com
+  	C CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
+> 	var user := User.new(1, "Kai", Status.ACTIVE)
+  	RRR .... RR BBBB.GGG.P. YYYYY. BBBBBB.RRRRRR.
+~ 	            bbbb               bbbbbb
+> 	var example := Example.create()
+  	RRR ....... RR BBBBBBB.GGGGGG..
+~ 	               bbbbbbb
+> 	for id: int in [1, 2, 3].filter(func(n: int) -> bool: return n % 2 != 0):
+  	RRR ... BBB RR .P. P. P..GGGGGG.RRRR.OR BBB. RR BBBB. RRRRRR . R P RR P..
+~ 	        bbb                             bbb     bbbb
+> 		example.legacy_print(User.new(id, user.name))
+  		........GGGGGGGGGGGG.BBBB.GGG.... .....bbbb..
+~ 		                     bbbb
+> 	match user.status:
+  	RRRRR .....bbbbbb.
+> 		Status.ACTIVE when Input.is_action_pressed(&"ui_accept"):
+  		BBBBBB.RRRRRR RRRR BBBBB.GGGGGGGGGGGGGGGGG.RPPPPPPPPPPP..
+~ 		bbbbbb             bbbbb
+> 			await get_tree().process_frame
+  			RRRRR GGGGGGGG................
+> 		_:
+  		P.
+> 			pass
+  			RRRR
+> 	print(user.name.to_upper() if user else null, maxi(MAX_COUNT, count), has_node(^"Label"), true)
+  	GGGGG......bbbb.GGGGGGGG.. RR .... RRRR RRRR. GGGG.PPPPPPPPP. ....... GGGGGGGG.RPPPPPPP.. RRRR.
+> 	example.queue_free()
+  	........GGGGGGGGGG..

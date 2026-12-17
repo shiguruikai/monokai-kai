@@ -17,3 +17,6 @@ indent_size = 4
 
 [*.go]
 indent_style = tab
+
+[*.{gd,gdshader,tscn}]
+indent_style = tab

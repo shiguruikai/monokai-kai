@@ -1,0 +1,104 @@
+> ; Scene for the sample: https://example.com
+  C CCCCC CCC CCC CCCCCCC CCCCCCCCCCCCCCCCCCC
+> [gd_scene load_steps=5 format=3 uid="uid://cmonokaikai"]
+  .RRRRRRRR bbbbbbbbbbRP bbbbbbRP bbbRYYYYYYYYYYYYYYYYYYY.
+>
+> [ext_resource type="Script" uid="uid://bmonokaikai" path="res://example.gd" id="1_kai"]
+  .RRRRRRRRRRRR bbbbRBBBBBBBB bbbRYYYYYYYYYYYYYYYYYYY bbbbRGGGGGGGGGGGGGGGGGG bbRYYYYYYY.
+~                    bbbbbbbb
+>
+> [sub_resource type="Shader" id="Shader_kai"]
+  .RRRRRRRRRRRR bbbbRBBBBBBBB bbRYYYYYYYYYYYY.
+~                    bbbbbbbb
+> code = "shader_type canvas_item;
+  bbbb . .RRRRRRRRRRR BBBBBBBBBBB.
+~                     bbbbbbbbbbb
+>
+> uniform vec4 tint : source_color = vec4(1.0);
+  RRRRRRR RRRR .... R AAAAAAAAAAAA R RRRR.PPP..
+>
+> void fragment() {
+  RRRR GGGGGGGG.. .
+> 	COLOR *= tint;
+  	WWWWW RR .....
+~ 	bbbbb
+> }
+  .
+> "
+  .
+>
+> [sub_resource type="ShaderMaterial" id="ShaderMaterial_kai"]
+  .RRRRRRRRRRRR bbbbRBBBBBBBBBBBBBBBB bbRYYYYYYYYYYYYYYYYYYYY.
+~                    bbbbbbbbbbbbbbbb
+> shader = SubResource("Shader_kai")
+  bbbbbb R RRRRRRRRRRR.YYYYYYYYYYYY.
+> shader_parameter/tint = Color(1, 0.38, 0.53, 1)
+  bbbbbbbbbbbbbbbbbbbbb R BBBBB.P. PPPP. PPPP. P.
+~                         bbbbb
+>
+> [sub_resource type="GDScript" id="GDScript_kai"]
+  .RRRRRRRRRRRR bbbbRBBBBBBBBBB bbRYYYYYYYYYYYYYY.
+~                    bbbbbbbbbb
+> script/source = "extends Label
+  bbbbbbbbbbbbb . .RRRRRRR BBBBB
+~                          bbbbb
+>
+>
+> func _ready() -> void:
+  RRRR GGGGGG.. RR BBBBR
+~                  bbbb
+> 	text = 'Monokai Kai'
+  	.... R YYYYYYYY YYYY
+> "
+  .
+>
+> [node name="Example" type="Node"]
+  .RRRR bbbbRPPPPPPPPP bbbbRBBBBBB.
+~                           bbbbbb
+> script = ExtResource("1_kai")
+  bbbbbb R RRRRRRRRRRR.YYYYYYY.
+> level = 3
+  bbbbb R P
+> metadata/version = "1.2.3"
+  bbbbbbbbbbbbbbbb R YYYYYYY
+> metadata/max_count = 255
+  bbbbbbbbbbbbbbbbbb R PPP
+> metadata/ratio = 1.5e-3
+  bbbbbbbbbbbbbb R PPPPPP
+> metadata/visible = true
+  bbbbbbbbbbbbbbbb R RRRR
+> metadata/tags = PackedStringArray("dark", "monokai")
+  bbbbbbbbbbbbb R BBBBBBBBBBBBBBBBB.YYYYYY. YYYYYYYYY.
+~                 bbbbbbbbbbbbbbbbb
+> metadata/users = [{
+  bbbbbbbbbbbbbb R ..
+> "id": 1,
+  YYYY. P.
+> "name": "Kai",
+  YYYYYY. YYYYY.
+> "status": "active"
+  YYYYYYYY. YYYYYYYY
+> }, {
+  .. .
+> "id": 2,
+  YYYY. P.
+> "name": "Legacy",
+  YYYYYY. YYYYYYYY.
+> "status": null
+  YYYYYYYY. ....
+> }]
+  ..
+>
+> [node name="Label" type="Label" parent="."]
+  .RRRR bbbbRPPPPPPP bbbbRBBBBBBB bbbbbbRPPP.
+~                         bbbbbbb
+> material = SubResource("ShaderMaterial_kai")
+  bbbbbbbb R RRRRRRRRRRR.YYYYYYYYYYYYYYYYYYYY.
+> position = Vector2(16, 8)
+  bbbbbbbb R BBBBBBB.PP. P.
+~            bbbbbbb
+> script = SubResource("GDScript_kai")
+  bbbbbb R RRRRRRRRRRR.YYYYYYYYYYYYYY.
+>
+> [connection signal="printed" from="." to="Label" method="set_text"]
+  .RRRRRRRRRR bbbbbbRYYYYYYYYY bbbbRYYY bbRYYYYYYY bbbbbbRYYYYYYYYYY.

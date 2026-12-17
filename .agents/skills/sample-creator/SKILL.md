@@ -17,7 +17,7 @@ language, so that two files can be compared side by side).
 - Name every file `example.<ext>`. Languages whose convention names the file after its class use
   `Example.<ext>` (Java, Kotlin, C#, Groovy). Angular templates use `example.component.html`.
 - English, ASCII only. LF line endings. Final newline. Max 120 columns.
-- Indentation follows `.editorconfig`: 2 spaces; Python and Java 4 spaces; Go uses tabs (gofmt).
+- Indentation follows `.editorconfig`: 2 spaces; Python and Java 4 spaces; Go and Godot files use tabs.
 - About 40-90 lines for programming languages, 20-60 lines for data, markup and shell files.
 - Supplements (`example.tsx` for JSX, `example.component.html` for Angular templates) cover only
   what their base language sample cannot show, and reuse its names (`User`, `Status`).
@@ -29,6 +29,8 @@ language, so that two files can be compared side by side).
   semantic tokens. Keep the project files minimal. After editing either sample, run
   `cargo check` or `dotnet build` in its directory: the only expected warning is the deprecation
   warning.
+- The Godot samples share `examples/godot/`: `example.gd` (GDScript), `example.gdshader` (shader)
+  and `example.tscn` (scene, which embeds a short shader and script).
 
 ## Common skeleton for programming languages
 

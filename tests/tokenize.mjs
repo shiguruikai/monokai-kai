@@ -52,6 +52,7 @@ const installedExtensions = findInstalledExtensions();
 const REQUIRED_EXTENSIONS = [
   [/\.component\.html$/, "angular.ng-template"],
   [/\.editorconfig$/, "editorconfig.editorconfig"],
+  [/\.(?:gd|gdshader|tscn)$/, "geequlim.godot-tools"],
   [/\.hs$/, "haskell.language-haskell"],
   [/\.kt$/, "jetbrains.kotlin-server"],
   [/\.mojo$/, "modular-mojotools.vscode-mojo"],

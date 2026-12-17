@@ -354,7 +354,9 @@
         "comment.line",
         "punctuation.definition.comment",
         // バッチファイルの rem
-        "keyword.command.rem.batchfile"
+        "keyword.command.rem.batchfile",
+        // GDScript の #region、#endregion
+        "keyword.language.region.gdscript"
       ],
       "settings": {
         "foreground": "#858585",
@@ -502,7 +504,9 @@
         "punctuation.definition.attribute.swift",
         "punctuation.section.attribute",
         // Python のデコレーターに使う組み込み型 @staticmethod など
-        "meta.function.decorator support.type.python"
+        "meta.function.decorator support.type.python",
+        // Godot のシェーダーのヒント source_color、hint_range など
+        "support.type.annotation.gdshader"
       ],
       "settings": {
         "foreground": "#e6b422",
@@ -608,6 +612,8 @@
         "punctuation.section.embedded.begin",
         "punctuation.section.embedded.end",
         "punctuation.separator.key-value",
+        // Godot のシーンとリソース（.tscn、.tres）の =
+        "punctuation.definition.keyValue.gdresource",
         // Ruby のハッシュのキーとキーワード引数の :、三項演算子の :、ブロック引数を囲む |
         "punctuation.definition.constant.hashkey.ruby",
         "punctuation.definition.constant.ruby",
@@ -621,6 +627,11 @@
         "support.type.builtin",
         "support.type.primitive",
         "support.type.any.swift",
+        // Godot のシェーダーの型 float、vec4、sampler2D など
+        "support.type.gdshader",
+        // GDScript の型注釈と get:/set(v): の :（引数の p := 1 は文法が : と = に分ける）、関数の宣言の末尾の :
+        "punctuation.separator.annotation.gdscript",
+        "punctuation.section.function.begin.gdscript",
         "variable.language"
       ],
       "settings": {
@@ -749,7 +760,9 @@
         "variable.other.block.ruby",
         "constant.other.symbol.hashkey.parameter",
         // アノテーションの名前付き引数 (Java)
-        "meta.declaration.annotation constant.other.key"
+        "meta.declaration.annotation constant.other.key",
+        // GDScript のセッター set(v): の引数
+        "meta.variable.declaration.setter.gdscript variable.other.gdscript"
       ],
       "settings": {
         "foreground": "#fc9867",
@@ -765,6 +778,8 @@
         "constant.other.class.php",
         "constant.other.php",
         "support.constant",
+        // Godot のシェーダーの PI、TAU、E
+        "constant.language.float.gdshader",
         // Ruby のシンボル
         "constant.language.symbol",
         "constant.language.symbol punctuation.definition.constant.ruby",
@@ -864,6 +879,8 @@
         "constant.language.symbol.hashkey punctuation.definition.constant.ruby",
         "entity.name.variable.field.cs",
         "entity.name.variable.property.cs",
+        // Godot のシェーダーの構造体のフィールド（宣言と value.speed）と1文字のスウィズル（.r、.a）
+        "entity.name.variable.field.gdshader",
         // 設定ファイルのキー
         "entity.name.tag.yaml",
         "variable.other.key.toml",
@@ -1331,6 +1348,15 @@
       }
     },
     {
+      // 文法は、& と ^ に列挙型メンバーのスコープを付ける。
+      "name": "[gdscript] StringName &\"name\" と NodePath ^\"path\" の記号（$Label の $ と同じ色）",
+      "scope": "meta.literal.nodepath.gdscript variable.other.enummember.gdscript",
+      "settings": {
+        "foreground": "#ff6188",
+        "fontStyle": ""
+      }
+    },
+    {
       "name": "[python] 組み込み型 int, str など（Pylance の型ヒントの色）",
       "scope": [
         "support.type.python"
@@ -1346,7 +1372,9 @@
         "support.variable.automatic.powershell",
         "support.variable.automatic.powershell punctuation.definition.variable",
         "variable.other.readwrite.global.pre-defined.ruby",
-        "variable.other.readwrite.global.pre-defined.ruby punctuation.definition.variable"
+        "variable.other.readwrite.global.pre-defined.ruby punctuation.definition.variable",
+        // Godot のシェーダーの組み込みの変数 COLOR、UV、TIME など（文法は、大文字だけの名前をすべてこれにする）
+        "variable.language.gdshader"
       ],
       "settings": {
         "foreground": "#cfcfcf",
