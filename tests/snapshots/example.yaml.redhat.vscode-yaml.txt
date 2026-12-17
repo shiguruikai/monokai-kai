@@ -3,27 +3,27 @@
 > ---
   ...
 > name: Monokai Kai
-  bbbb. YYYYYYY YYY
+  bbbbR YYYYYYY YYY
 > version: !!str 1.2.3
-  bbbbbbb. RRRRR YYYYY
+  bbbbbbbR RRRRR YYYYY
 > private: true
-  bbbbbbb. RRRR
+  bbbbbbbR RRRR
 > maxCount: 255
-  bbbbbbbb. PPP
+  bbbbbbbbR PPP
 > ratio: 1.5e-3
-  bbbbb. PPPPPP
+  bbbbbR PPPPPP
 > homepage: "https://example.com"
-  bbbbbbbb. YYYYYYYYYYYYYYYYYYYYY
+  bbbbbbbbR YYYYYYYYYYYYYYYYYYYYY
 > released: 2026-05-14T10:51:09+09:00
-  bbbbbbbb. YYYYYYYYYYYYYYYYYYYYYYYYY
+  bbbbbbbbR YYYYYYYYYYYYYYYYYYYYYYYYY
 > description: |
-  bbbbbbbbbbb. R
+  bbbbbbbbbbbR R
 >   A dark theme
     Y YYYY YYYYY
 >   with "Monokai" colors.
     YYYY YYYYYYYYY YYYYYYY
 > tags: [
-  bbbb. .
+  bbbbR .
 >   dark,
     YYYY.
 >   monokai
@@ -31,20 +31,20 @@
 > ]
   .
 > defaults: &defaults
-  bbbbbbbb. AAAAAAAAA
+  bbbbbbbbR AAAAAAAAA
 >   status: active
-    bbbbbb. YYYYYY
+    bbbbbbR YYYYYY
 > users:
-  bbbbb.
+  bbbbbR
 >   - id: 1
-    . bb. P
+    . bbR P
 >     name: Kai
-      bbbb. YYY
+      bbbbR YYY
 >     <<: *defaults
-      RR. AAAAAAAAA
+      RRR AAAAAAAAA
 >   - id: 2
-    . bb. P
+    . bbR P
 >     name: 'Legacy'
-      bbbb. YYYYYYYY
+      bbbbR YYYYYYYY
 >     status: ~
-      bbbbbb. R
+      bbbbbbR R

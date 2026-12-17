@@ -1,23 +1,23 @@
 > {
   .
 >   "name": "Monokai Kai",
-    bbbbbb. YYYYYYYY YYYY.
+    bbbbbbR YYYYYYYY YYYY.
 >   "version": "1.2.3",
-    bbbbbbbbb. YYYYYYY.
+    bbbbbbbbbR YYYYYYY.
 >   "private": true,
-    bbbbbbbbb. RRRR.
+    bbbbbbbbbR RRRR.
 >   "maxCount": 255,
-    bbbbbbbbbb. PPP.
+    bbbbbbbbbbR PPP.
 >   "ratio": 1.5e-3,
-    bbbbbbb. PPPPPP.
+    bbbbbbbR PPPPPP.
 >   "homepage": "https://example.com",
-    bbbbbbbbbb. YYYYYYYYYYYYYYYYYYYYY.
+    bbbbbbbbbbR YYYYYYYYYYYYYYYYYYYYY.
 >   "released": "2026-05-14T10:51:09+09:00",
-    bbbbbbbbbb. YYYYYYYYYYYYYYYYYYYYYYYYYYY.
+    bbbbbbbbbbR YYYYYYYYYYYYYYYYYYYYYYYYYYY.
 >   "description": "A dark theme\nwith \"Monokai\" colors.",
-    bbbbbbbbbbbbb. YY YYYY YYYYYPPYYYY PPYYYYYYYPP YYYYYYYY.
+    bbbbbbbbbbbbbR YY YYYY YYYYYPPYYYY PPYYYYYYYPP YYYYYYYY.
 >   "tags": [
-    bbbbbb. .
+    bbbbbbR .
 >     "dark",
       YYYYYY.
 >     "monokai"
@@ -25,31 +25,31 @@
 >   ],
     ..
 >   "defaults": {
-    bbbbbbbbbb. .
+    bbbbbbbbbbR .
 >     "status": "active"
-      bbbbbbbb. YYYYYYYY
+      bbbbbbbbR YYYYYYYY
 >   },
     ..
 >   "users": [
-    bbbbbbb. .
+    bbbbbbbR .
 >     {
       .
 >       "id": 1,
-        bbbb. P.
+        bbbbR P.
 >       "name": "Kai",
-        bbbbbb. YYYYY.
+        bbbbbbR YYYYY.
 >       "status": "active"
-        bbbbbbbb. YYYYYYYY
+        bbbbbbbbR YYYYYYYY
 >     },
       ..
 >     {
       .
 >       "id": 2,
-        bbbb. P.
+        bbbbR P.
 >       "name": "Legacy",
-        bbbbbb. YYYYYYYY.
+        bbbbbbR YYYYYYYY.
 >       "status": null
-        bbbbbbbb. RRRR
+        bbbbbbbbR RRRR
 >     }
       .
 >   ]

@@ -612,6 +612,9 @@
         "punctuation.section.embedded.begin",
         "punctuation.section.embedded.end",
         "punctuation.separator.key-value",
+        // JSON（JSONC、JSONL を含む）、YAML（標準文法）の :
+        "punctuation.separator.dictionary.key-value.json",
+        "punctuation.separator.map.value.yaml",
         // Godot のシーンとリソース（.tscn、.tres）の =
         "punctuation.definition.keyValue.gdresource",
         // Ruby のハッシュのキーとキーワード引数の :、三項演算子の :、ブロック引数を囲む |
@@ -938,8 +941,6 @@
         "punctuation.accessor.colons.r",
         "support.namespace.r",
         "punctuation.access.module",
-        // YAML の拡張機能の文法の :
-        "punctuation.separator.key-value.mapping.yaml",
         // Rust の属性の中の括弧と区切り（属性の色を引き継がない）
         "meta.attribute.rust punctuation.brackets.round",
         "meta.attribute.rust punctuation.comma"

@@ -58,7 +58,6 @@ const PROGRAMS = "cpp cs go groovy java js kt php py rs ts";
 const CHECKS = [
   // 文字色
   ['デフォルト', 'cshtml', /(?<=Model|User)\.(?=User|Id|Status|Count)/],
-  ['デフォルト', 'yaml', /(?<=\w):(?= |$)/],
   ['ローカル変数名', 'cs dart gd go groovy java kt lua php py rb rs swift', /\$?\blabel(?= :?=)/],
   ['ローカル変数名', 'gdshader', /\bcolor(?= =)/],
   ['ローカル変数名', 'dart', /(?<=\$)(?:_name|label)\b|(?<=\$\{)value\b/],
@@ -94,6 +93,8 @@ const CHECKS = [
   ['演算子', 'mojo py', /(?<=[\w"]):(?= )|(?<=\[):(?=\d)|:$|(?<= )->(?= )/],
   ['演算子', 'gd gdshader', /(?<= )(?:=|:=|%|!=|<|->|:)(?= )|(?<=\w)(?<!\bfor \w+):(?= (?:[A-Z]\w*|int|bool)\b)|(?<=\) -> \w+|set\(\w+\)|var level := 1):$/],
   ['演算子', 'tscn', /(?<!^(?:code|script\/source) )(?<= )=(?= )|(?<=\w)=(?=["\d])/],
+  ['演算子', 'json', /(?<="):(?= )/],
+  ['演算子', 'yaml', /(?<=[\w<]):(?= |$)/],
   ['演算子', 'bat sh', /&&|\|\||(?<= )&(?= ver|$)/],
   ['演算子', 'ps1', /-(?:and|or|not|gt|notlike)\b|\?\?|&&|\|\|/],
   ['プリミティブ型', 'c cpp cs dart go groovy java php rs ts', /\b(?:int|bool|void|number|u32)\b/, 'dart'],
