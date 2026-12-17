@@ -145,6 +145,14 @@
       .
 >   }
     .
+>   switch (user.status) {
+    RRRRRR ......bbbbbb. .
+>     case STATUS_ACTIVE: break;
+      RRRR .............R RRRRR.
+>     default: break;
+      RRRRRRRR RRRRR.
+>   }
+    .
 >   printf("%s %d %g\n", example.name, user.status == STATUS_ACTIVE && true, fmax(MAX_COUNT, (double)count));
     GGGGGG.YPP PP PPPPY. ........bbbb. .....bbbbbb RR ............. RR RRRR. GGGG........... .RRRRRR.........
 >   return 0;

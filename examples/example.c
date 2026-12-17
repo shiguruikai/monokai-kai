@@ -69,6 +69,10 @@ int main(void) {
       legacyPrint(&example, &(User){.id = id, .name = user.name, .status = user.status});
     }
   }
+  switch (user.status) {
+    case STATUS_ACTIVE: break;
+    default: break;
+  }
   printf("%s %d %g\n", example.name, user.status == STATUS_ACTIVE && true, fmax(MAX_COUNT, (double)count));
   return 0;
 }

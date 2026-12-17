@@ -161,10 +161,20 @@
 ~             bbbb
 > const example = Example.create();
   RRRRR PPPPPPP R ........GGGGGG...
-> for (const id of [1, 2, 3].filter((n) => n % 2 !== 0)) {
-  RRR .RRRRR PP RR .P. P. P..GGGGGG..O. RR . R P RRR P.. .
+> loop: for (const id of [1, 2, 3].filter((n) => n % 2 !== 0)) {
+  ....R RRR .RRRRR PP RR .P. P. P..GGGGGG..O. RR . R P RRR P.. .
 >   example.legacyPrint({ ...user, id });
     ........GGGGGGGGGGG.. RRR..... .. ...
+>   if (id === 3) break loop;
+    RR ... RRR P. RRRRR .....
+> }
+  .
+> switch (user.status) {
+  RRRRRR ......bbbbbb. .
+>   case Status.Active: break;
+    RRRR .......bbbbbbR RRRRR.
+>   default: break;
+    RRRRRRRR RRRRR.
 > }
   .
 > console.log(user.status?.toUpperCase() ?? null, Math.max(MAX_COUNT, Example.count), true, undefined, 1n);

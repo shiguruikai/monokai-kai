@@ -612,6 +612,22 @@
         "punctuation.section.embedded.begin",
         "punctuation.section.embedded.end",
         "punctuation.separator.key-value",
+        // C/C++、C#、PHP、Python/Mojo などの :
+        "punctuation.separator.colon",
+        // C++ のコンストラクタ初期化子リストの :
+        "punctuation.separator.initializers",
+        // JS/TS、C++ のラベル（TS の名前付きタプルを含む）の :
+        "punctuation.separator.label",
+        // JS/TS の switch / case / default の :
+        "punctuation.definition.section.case-statement",
+        // Go の :（構造体リテラル、マップ、スライス、case、default、ラベル）
+        "punctuation.other.colon.go",
+        // Groovy の名前付き引数・マップ・ラベルと case の :（文法側の綴りは seperator）
+        "punctuation.definition.seperator.key-value.groovy",
+        "punctuation.definition.case-terminator.groovy",
+        // Swift の継承と引数ラベルの :
+        "punctuation.separator.inheritance-clause.swift",
+        "punctuation.separator.argument-label",
         // JSON（JSONC、JSONL を含む）、YAML（標準文法）の :
         "punctuation.separator.dictionary.key-value.json",
         "punctuation.separator.map.value.yaml",
@@ -635,8 +651,7 @@
         // GDScript の型注釈と get:/set(v): の :（引数の p := 1 は文法が : と = に分ける）、関数の宣言の末尾の :
         "punctuation.separator.annotation.gdscript",
         "punctuation.section.function.begin.gdscript",
-        // Python、Mojo の :（型注釈、ブロックの末尾、lambda、辞書、スライス）と戻り値の型の ->
-        "punctuation.separator.colon.python",
+        // Python、Mojo の :（型注釈、ブロックの末尾、lambda、辞書、スライス。colon.python は上と共通）と戻り値の型の ->
         "punctuation.separator.annotation.python",
         "punctuation.separator.annotation.result.python",
         "punctuation.section.class.begin.python",

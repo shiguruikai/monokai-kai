@@ -33,8 +33,8 @@
 > /// Status of a User.
   DDD DDDDDD DD D DDDDD
 ~ iii iiiiii ii i iiiii
-> enum class Status {
-  RRRR RRRRR BBBBBB .
+> enum class Status : int {
+  RRRR RRRRR BBBBBB R RRR .
 ~            BBBBBB
 >   Active,
     PPPPPP.
@@ -118,16 +118,16 @@
   RRRRRRRR .RRRRRRRR B.
 ~                    b
 > class Example : public Base, public Printable<T> {
-  RRRRR BBBBBBB . RRRRRR BBBB. RRRRRR BBBBBBBBB.B. .
+  RRRRR BBBBBBB R RRRRRR BBBB. RRRRRR BBBBBBBBB.B. .
 ~       bbbbbbb          bbbb         bbbbbbbbb b
 >  public:
-   RRRRRR.
+   RRRRRRR
 >   static constexpr const char* VERSION = "1.2.3";
     RRRRRR RRRRRRRRR RRRRR RRRRR ....... R YYYYYYY.
 >   static inline int count = 0;
     RRRRRR RRRRRR RRR ..... R P.
 >   explicit Example(const std::string& name) : name_(name) { ++count; }
-    RRRRRRRR GGGGGGG.RRRRR .....BBBBBBR OOOO. . GGGGG...... . RR...... .
+    RRRRRRRR GGGGGGG.RRRRR .....BBBBBBR OOOO. R GGGGG...... . RR...... .
 ~                               bbbbbb
 >
 >   std::string print(const T& value) const override {
@@ -156,7 +156,7 @@
     RRRRRR BBBBBBB.BBBB. GGGGGG.. . RRRRRR GGGGGGG.BBBB...................GGGG.YYYYYYYYYYYYYY..GGGGGGGG...GGGGGG.... .
 ~          bbbbbbb bbbb                            bbbb
 >  private:
-   RRRRRRR.
+   RRRRRRRR
 >   std::string name_;
     .....BBBBBB ......
 ~        bbbbbb
@@ -179,13 +179,21 @@
     RRRRR RRRR ....... R ........BBBB...GGGGGG...
 ~                                bbbb
 >   for (int id : std::vector{1, 2, 3} | std::views::filter([](int n) { return n % 2 != 0; })) {
-    RRR .RRR .. . ............P. P. P. R ............GGGGGG....RRR O. . RRRRRR . R P RR P. ... .
+    RRR .RRR .. R ............P. P. P. R ............GGGGGG....RRR O. . RRRRRR . R P RR P. ... .
 >     example.legacyPrint(User{id, user.name, user.status});
       ........GGGGGGGGGGG......... .....bbbb. .....bbbbbb...
 >   }
     .
->   std::cout << nullptr << ' ' << true << ' ' << std::max(MAX_COUNT, Example<User>::count) << '\n';
-    ......... RR RRRRRRR RR Y Y RR RRRR RR Y Y RR .....GGG........... ........BBBB......... RR YPPY.
-~                                                                             bbbb
+>   switch (user.status) {
+    RRRRRR ......bbbbbb. .
+>     case Status::Active: goto done;
+      RRRR ..............R RRRR .....
+>     default: break;
+      RRRRRRRR RRRRR.
+>   }
+    .
+>   done: std::cout << nullptr << ' ' << true << ' ' << std::max(MAX_COUNT, Example<User>::count) << '\n';
+    ....R ......... RR RRRRRRR RR Y Y RR RRRR RR Y Y RR .....GGG........... ........BBBB......... RR YPPY.
+~                                                                                   bbbb
 > }
   .

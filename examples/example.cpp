@@ -14,7 +14,7 @@ namespace example {
 constexpr int MAX_COUNT = 0xff;
 
 /// Status of a User.
-enum class Status {
+enum class Status : int {
   Active,
   /// @deprecated Use Status::Active instead.
   Legacy [[deprecated("Use Active instead.")]],
@@ -76,5 +76,9 @@ int main() {
   for (int id : std::vector{1, 2, 3} | std::views::filter([](int n) { return n % 2 != 0; })) {
     example.legacyPrint(User{id, user.name, user.status});
   }
-  std::cout << nullptr << ' ' << true << ' ' << std::max(MAX_COUNT, Example<User>::count) << '\n';
+  switch (user.status) {
+    case Status::Active: goto done;
+    default: break;
+  }
+  done: std::cout << nullptr << ' ' << true << ' ' << std::max(MAX_COUNT, Example<User>::count) << '\n';
 }

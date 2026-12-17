@@ -74,6 +74,10 @@ class Example<T> extends Base implements Printable<T> {
     for (id in [1, 2, 3].findAll { it % 2 != 0 }) {
       example.legacyPrint(new User(id: id, name: user.name, status: user.status))
     }
+    switch (user.status) {
+      case Status.ACTIVE: break
+      default: break
+    }
     println([user.status, null, true, Math.max(MAX_COUNT, count)])
   }
 }

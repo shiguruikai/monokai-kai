@@ -85,7 +85,7 @@
   DDD DDDDDDDD DDDD.TTTTTTTTTTTTTTTTTTTTTDD
 ~ iii iUUUUUUU iiii iiiiiiiiiiiiiiiiiiiiiii
 > public sealed class Example<T> : Base, IPrintable<T>
-  RRRRRR RRRRRR RRRRR BBBBBBB.I. . BBBB. BBBBBBBBBB.B.
+  RRRRRR RRRRRR RRRRR BBBBBBB.I. R BBBB. BBBBBBBBBB.B.
 ~                     bbbbbbb b    bbbb  bbbbbbbbbb b
 > {
   .

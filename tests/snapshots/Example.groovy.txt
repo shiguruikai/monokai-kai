@@ -166,15 +166,24 @@
 >     // Line comment: https://example.com
       CC CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
 >     def user = new User(id: 1, name: 'Kai', status: Status.ACTIVE)
-      RRR .... R RRR BBBB.... P. ..... YYYYY. ....... BBBBBB........
+      RRR .... R RRR BBBB...R P. ....R YYYYY. ......R BBBBBB........
 ~                    bbbb                             bbbbbb
 >     def example = create()
       RRR ....... R GGGGGG..
 >     for (id in [1, 2, 3].findAll { it % 2 != 0 }) {
       RRR ... RR .P. P. P......... . .. R P RR P .. .
 >       example.legacyPrint(new User(id: id, name: user.name, status: user.status))
-        ........GGGGGGGGGGG.RRR BBBB.... ... ..... .......... ....... .............
+        ........GGGGGGGGGGG.RRR BBBB...R ... ....R .......... ......R .............
 ~                               bbbb
+>     }
+      .
+>     switch (user.status) {
+      RRRRRR ............. .
+>       case Status.ACTIVE: break
+        RRRR BBBBBB.......R RRRRR
+~            bbbbbb
+>       default: break
+        RRRRRRR. RRRRR
 >     }
       .
 >     println([user.status, null, true, Math.max(MAX_COUNT, count)])

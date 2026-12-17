@@ -152,9 +152,9 @@
 >
 > // Line comment: https://example.com
   CC CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
-> $user = new User(1, $argv[1] ?? 'Kai', Status::Active);
-  ..... R RRR BBBB.P. ......P. RR YYYYY. BBBBBB..PPPPPP..
-~             bbbb     bbbb              bbbbbb
+> $user = new User(1, name: $argv[1] ?? 'Kai', status: Status::Active);
+  ..... R RRR BBBB.P. ....R ......P. RR YYYYY. ......R BBBBBB..PPPPPP..
+~             bbbb           bbbb                      bbbbbb
 > $example = Example::create();
   ........ R BBBBBBB..GGGGGG...
 ~            bbbbbbb

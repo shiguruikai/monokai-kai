@@ -67,7 +67,7 @@ final class Example extends Base implements Printable {
 }
 
 // Line comment: https://example.com
-$user = new User(1, $argv[1] ?? 'Kai', Status::Active);
+$user = new User(1, name: $argv[1] ?? 'Kai', status: Status::Active);
 $example = Example::create();
 /** @var int[] $ids */
 $ids = array_filter([1, 2, 3], fn (int $n): bool => $n % 2 !== 0);

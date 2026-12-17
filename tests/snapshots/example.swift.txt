@@ -28,7 +28,7 @@
   DDD DDDDDD DD D DDDDDDDDD
 ~ iii iiiiii ii i iiiiiiiii
 > enum Status: String {
-  RRRR BBBBBB. BBBBBB .
+  RRRR BBBBBBR BBBBBB .
 ~      BBBBBB  bbbbbb
 >   case active
     RRRR PPPPPP
@@ -95,7 +95,7 @@
   .
 >
 > final class Example<T>: Base, Printable {
-  RRRRR RRRRR BBBBBBB.I.. BBBB. BBBBBBBBB .
+  RRRRR RRRRR BBBBBBB.I.R BBBB. BBBBBBBBB .
 ~             bbbbbbb b   bbbb  bbbbbbbbb
 >   static var version: String { "1.2.3" }
     RRRRRR RRR ........ BBBBBB . YYYYYYY .
@@ -142,7 +142,7 @@
     RRRRRR RRRR GGGGGG.OOOO OOOO. BBBBBB R YYYYYYYYYYYYYY. RR ............. .
 ~                                 bbbbbb
 >     return Example<User>(name: URL(fileURLWithPath: path).lastPathComponent)
-      RRRRRR .......R....R.GGGG. GGG.GGGGGGGGGGGGGGG. ......bbbbbbbbbbbbbbbbb.
+      RRRRRR .......R....R.GGGGR GGG.GGGGGGGGGGGGGGGR ......bbbbbbbbbbbbbbbbb.
 >   }
     .
 > }
@@ -151,13 +151,13 @@
 > // Line comment: https://example.com
   CC CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
 > let user = User(id: 1, name: "Kai", status: .active)
-  RRR .... R GGGG.GG. P. GGGG. YYYYY. GGGGGG. .bbbbbb.
+  RRR .... R GGGG.GGR P. GGGGR YYYYY. GGGGGGR .bbbbbb.
 > let example = Example<User>.create()
   RRR ....... R .......R....R.GGGGGG..
 > for id in [1, 2, 3].filter({ $0 % 2 != 0 }) {
   RRR .. RR .P. P. P..GGGGGG.. OO R P RR P .. .
 >   example.legacyPrint(User(id: id, name: user.name, status: user.status))
-    ........GGGGGGGGGGG.GGGG.GG. ... GGGG. .....bbbb. GGGGGG. .....bbbbbb..
+    ........GGGGGGGGGGG.GGGG.GGR ... GGGGR .....bbbb. GGGGGGR .....bbbbbb..
 > }
   .
 > print(user.status?.rawValue ?? "none", user.status == nil, true, max(maxCount, Base.count))

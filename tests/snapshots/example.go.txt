@@ -113,7 +113,7 @@
 > 	count++
   	.....RR
 > 	return &Example[T]{name: name}
-  	RRRRRR RBBBBBBB.B..bbbb. .....
+  	RRRRRR RBBBBBBB.B..bbbbR .....
 ~ 	        bbbbbbb b
 > }
   .
@@ -166,14 +166,14 @@
 > 	active := StatusActive
   	...... RR ............
 > 	user := User{ID: 1, Name: "Kai", Status: &active}
-  	.... RR BBBB.bb. P. bbbb. YYYYY. bbbbbb. R.......
+  	.... RR BBBB.bbR P. bbbbR YYYYY. bbbbbbR R.......
 ~ 	        bbbb
 > 	example := Create()
   	....... RR GGGGGG..
 > 	for _, id := range slices.DeleteFunc([]int{1, 2, 3}, func(n int) bool { return n%2 == 0 }) {
   	RRR .. .. RR RRRRR .......GGGGGGGGGG...RRR.P. P. P.. RRRR.O RRR. RRRR . RRRRRR .RP RR P .. .
 > 		example.LegacyPrint(User{ID: id, Name: user.Name, Status: user.Status})
-  		........GGGGGGGGGGG.BBBB.bb. ... bbbb. .......... bbbbbb. .............
+  		........GGGGGGGGGGG.BBBB.bbR ... bbbbR .......... bbbbbbR .............
 ~ 		                    bbbb
 > 	}
   	.

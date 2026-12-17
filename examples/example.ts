@@ -69,7 +69,12 @@ export class Example<T> extends Base implements Printable<T> {
 // Line comment: https://example.com
 const user: User = { id: 1, name: "Kai", status: Status.Active };
 const example = Example.create();
-for (const id of [1, 2, 3].filter((n) => n % 2 !== 0)) {
+loop: for (const id of [1, 2, 3].filter((n) => n % 2 !== 0)) {
   example.legacyPrint({ ...user, id });
+  if (id === 3) break loop;
+}
+switch (user.status) {
+  case Status.Active: break;
+  default: break;
 }
 console.log(user.status?.toUpperCase() ?? null, Math.max(MAX_COUNT, Example.count), true, undefined, 1n);
