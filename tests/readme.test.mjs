@@ -135,6 +135,7 @@ const CHECKS = [
   ['文字列', 'log', /"Kai"|'text\/html'/],
   ['文字列', 'svelte', /"(?:badge|Name|button)"/],
   ['関数名', `c dart gd lua R rb swift ${PROGRAMS}`, /\b(?:legacy_?print|create)(?=[(<])/i, 'kt'],
+  ['関数名', 'gd', /\bnew(?=\()/],
   ['関数名', 'gdshader tscn', /\b(?:wave|vertex|fragment|sin|texture)(?=\()/],
   ['関数名', 'bat', /(?<=^ *)(?:echo|set|type|shift)\b/],
   ['関数名', 'R', /\b(?:new_user|format_value|list|median|new)(?=\()/],
@@ -207,7 +208,6 @@ const CHECKS = [
   ['コメント', `c dart lua R rb swift ${PROGRAMS}`, /(?:\/\/|#|--) Line comment.*/],
   ['コメント', 'bat', /rem Line comment.*/],
   ['コメント', 'gd gdshader hs mojo zig', /(?:\/\/|#|--) Line comment.*/],
-  ['コメント', 'gd', /^#(?:end)?region.*/],
   ['コメント', 'tscn', /; Scene for the sample.*/],
   ['コメント', 'cshtml', /\/\/ Line comment.*/],
   ['コメント', 'less', /\/\/ Line comment.*/],
@@ -275,6 +275,8 @@ const CHECKS = [
   ['Zig: ラベル', 'zig', /\bouter\b/],
   ['GDScript: ノードの参照', 'gd', /\$(?=Label)|[&^](?=")/],
   ['GDScript: ノードのパス', 'gd', /(?<=\$)Label\b|(?<=&)"ui_accept"|(?<=\^)"Label"/],
+  ['GDScript: `#region`', 'gd', /^#(?:end)?region.*/],
+  ['Godot のシェーダー: `shader_type`', 'gdshader tscn', /\b(?:canvas_item|unshaded|blend_mix)\b/],
   ['Godot のシーン: ノードの名前とパス', 'tscn', /(?<=(?:name|parent)=)"[\w.]+"/],
   ['Godot のシーン: リソースのパス', 'tscn', /"res:\/\/[\w.]+"/],
   // ログレベルの色
@@ -288,12 +290,11 @@ const CHECKS = [
 // ---- テスト ----
 
 // ログの文法は、コメントではない日時やトレースにも comment を付ける。
-// Mojo の文法はドキュメント文字列に docstring を付けず、GDScript の文法は #region に comment を付けない。
+// Mojo の文法はドキュメント文字列に docstring を付けない。
 const isComment = ({ scopes }) =>
   scopes[0] !== "text.log" &&
   (scopes.some((scope) => /^comment|^string\.quoted\.docstring/.test(scope)) ||
-    (scopes[0] === "source.mojo" && scopes[1] === "string.quoted.multi.python") ||
-    scopes.includes("keyword.language.region.gdscript"));
+    (scopes[0] === "source.mojo" && scopes[1] === "string.quoted.multi.python"));
 
 /** 語に当たる部分の色と書体を調べ、期待と異なるものを返す。 */
 function inspect({ name, lines }, pattern, expected, inComment) {

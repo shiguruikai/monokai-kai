@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### 修正
+
+- GDScriptの小文字の変数に対する`.new()`の`new`を関数の緑にし、`#region`／`#endregion`をコメントの灰の太字にする。
+- Godotのシェーダーの`shader_type`の種類と`render_mode`のモードを橙にする。
+
 ## [1.6.0] - 2026-12-18
 
 ### 追加

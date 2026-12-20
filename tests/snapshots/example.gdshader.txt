@@ -8,11 +8,9 @@
    DD
 ~  ii
 > shader_type canvas_item;
-  RRRRRRRRRRR BBBBBBBBBBB.
-~             bbbbbbbbbbb
+  RRRRRRRRRRR OOOOOOOOOOO.
 > render_mode unshaded, blend_mix;
-  RRRRRRRRRRR BBBBBBBB. BBBBBBBBB.
-~             bbbbbbbb  bbbbbbbbb
+  RRRRRRRRRRR OOOOOOOO. OOOOOOOOO.
 >
 > const int MAX_COUNT = 0xff;
   RRRRR RRR WWWWWWWWW R PPPP.

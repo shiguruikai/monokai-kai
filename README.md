@@ -103,6 +103,8 @@ VSCode同梱の「Dark (Visual Studio)」をベースにしたMonokai風のテ�
 | Zig | ラベル `outer:` | 金 | ![#e6b422](assets/colors/e6b422.png) | `#e6b422` | |
 | GDScript | ノードの参照 `$Label`、`&"name"`、`^"path"` の記号 | 赤 | ![#ff6188](assets/colors/ff6188.png) | `#ff6188` | |
 | GDScript | ノードのパス、StringName の文字列 | 紫 | ![#ab9df2](assets/colors/ab9df2.png) | `#ab9df2` | |
+| GDScript | `#region`、`#endregion` | 灰 | ![#858585](assets/colors/858585.png) | `#858585` | 太字 |
+| Godot のシェーダー | `shader_type` の種類、`render_mode` のモード | 橙 | ![#fc9867](assets/colors/fc9867.png) | `#fc9867` | |
 | Godot のシーン | ノードの名前とパス `name="Label"` | 紫 | ![#ab9df2](assets/colors/ab9df2.png) | `#ab9df2` | |
 | Godot のシーン | リソースのパス `"res://example.gd"` | 緑 | ![#a9dc76](assets/colors/a9dc76.png) | `#a9dc76` | |
 

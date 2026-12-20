@@ -93,6 +93,7 @@
 >
 > #region Printing
   CCCCCCC CCCCCCCC
+~ bbbbbbb bbbbbbbb
 > ## Formats a value.
   CC CCCCCCC C CCCCCC
 > func print_value(value: Variant) -> String:
@@ -124,6 +125,7 @@
   	GGGGG......
 > #endregion
   CCCCCCCCCC
+~ bbbbbbbbbb
 >
 >
 > static func create() -> Example:
@@ -139,9 +141,12 @@
 ~                  bbbb
 > 	# Line comment: https://example.com
   	C CCCC CCCCCCCC CCCCCCCCCCCCCCCCCCC
-> 	var user := User.new(1, "Kai", Status.ACTIVE)
-  	RRR .... RR BBBB.GGG.P. YYYYY. BBBBBB.RRRRRR.
-~ 	            bbbb               bbbbbb
+> 	var user_class = User
+  	RRR .......... R BBBB
+~ 	                 bbbb
+> 	var user: User = user_class.new(1, "Kai", Status.ACTIVE)
+  	RRR ....R BBBB R BBBBBBBBBB.GGG.P. YYYYY. BBBBBB.RRRRRR.
+~ 	          bbbb   bbbbbbbbbb               bbbbbb
 > 	var example := Example.create()
   	RRR ....... RR BBBBBBB.GGGGGG..
 ~ 	               bbbbbbb

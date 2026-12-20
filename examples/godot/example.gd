@@ -69,7 +69,8 @@ static func create() -> Example:
 
 func _ready() -> void:
 	# Line comment: https://example.com
-	var user := User.new(1, "Kai", Status.ACTIVE)
+	var user_class = User
+	var user: User = user_class.new(1, "Kai", Status.ACTIVE)
 	var example := Example.create()
 	for id: int in [1, 2, 3].filter(func(n: int) -> bool: return n % 2 != 0):
 		example.legacy_print(User.new(id, user.name))

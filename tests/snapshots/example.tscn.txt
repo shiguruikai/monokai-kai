@@ -11,8 +11,7 @@
   .RRRRRRRRRRRR bbbbRBBBBBBBB bbRYYYYYYYYYYYY.
 ~                    bbbbbbbb
 > code = "shader_type canvas_item;
-  bbbb . .RRRRRRRRRRR BBBBBBBBBBB.
-~                     bbbbbbbbbbb
+  bbbb . .RRRRRRRRRRR OOOOOOOOOOO.
 >
 > uniform vec4 tint : source_color = vec4(1.0);
   RRRRRRR RRRR .... R AAAAAAAAAAAA R RRRR.PPP..

@@ -354,9 +354,7 @@
         "comment.line",
         "punctuation.definition.comment",
         // バッチファイルの rem
-        "keyword.command.rem.batchfile",
-        // GDScript の #region、#endregion
-        "keyword.language.region.gdscript"
+        "keyword.command.rem.batchfile"
       ],
       "settings": {
         "foreground": "#858585",
@@ -750,7 +748,9 @@
         "meta.function-call.r",
         "storage.type.r",
         // バッチファイルのコマンド echo, set など
-        "keyword.command.batchfile"
+        "keyword.command.batchfile",
+        // GDScript の小文字の変数に対する .new()（script.new() など）
+        "storage.type.new.gdscript"
       ],
       "settings": {
         "foreground": "#a9dc76",
@@ -1378,6 +1378,23 @@
       "scope": "meta.literal.nodepath.gdscript variable.other.enummember.gdscript",
       "settings": {
         "foreground": "#ff6188",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "[gdscript] #region、#endregion",
+      "scope": "keyword.language.region.gdscript",
+      "settings": {
+        "foreground": "#858585",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      // 文法は、shader_type や render_mode の値に継承クラスのスコープを付ける。
+      "name": "[gdshader] shader_type の種類、render_mode のモード",
+      "scope": "entity.other.inherited-class.gdshader",
+      "settings": {
+        "foreground": "#fc9867",
         "fontStyle": ""
       }
     },
